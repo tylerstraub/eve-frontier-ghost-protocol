@@ -2,7 +2,13 @@
 
 [Home](../README.md) · [Local transport](transport.md) · [Permissions](permissions.md) · [Ghosts and Chista](companion.md)
 
-**Static evidence · 3847335.** These options appear in the Windows companion's embedded help. We have not observed an MCP session. Check the locally installed help and inspect the actual tools advertised by your server.
+## Observed before pairing
+
+**December 15, 2026 · Stillness 3847335 · Linux x86-64.** The bundled Windows companion initialized over standard input and output on both a modified Proton runner and stock Proton Experimental 11.0 (20261209) on one machine. Tests used a disposable prefix, isolated networking and a synthetic game process. The companion had no paired character. No game command was invoked.
+
+Both `mcp --program Example` and `mcp --program Example --meta` negotiated MCP version `2025-06-18` when requested. Each returned the same five names in response to `tools/list` after initialization. This verifies local communication with the companion. The game pipe, live catalog, pairing, authenticated calls and event delivery still require separate tests.
+
+Linux users can try the [experimental native Steam guide](https://github.com/tylerstraub/eve-frontier-linux/blob/main/guides/ghost-protocol.md). The direct Steam workflow remains unverified.
 
 ## Why you might see five tools instead of hundreds
 
@@ -13,7 +19,7 @@ The companion describes both a full layout, where individual commands appear as 
 | Compact, advertised as `mcp --meta` | Discover commands on demand. Integration help names the five tools below. | Fewer initial definitions. More lookups before a first call. |
 | Full, advertised via `connect --full` | One tool per exposed command. | More definitions for the host to handle. Group selection can narrow the list. |
 
-The help includes both a three-tool description and a five-tool description. Treat the five as a checklist, not a guaranteed count. A client may also offer additional management tools. The command directory counts game declarations, not MCP tools.
+The compact help mentions three tools. In the unpaired tests, both modes also returned `use_character` and `wait_for_event`. Treat the table as an observed list for this setup. A paired session or another build may differ. We did not run `connect --full`.
 
 | Tool | Question it answers |
 | --- | --- |

@@ -12,6 +12,7 @@
 
 | Goal | Start with |
 | --- | --- |
+| Run the Windows companion on Linux | [Native Steam launcher](https://github.com/tylerstraub/eve-frontier-linux/blob/main/guides/ghost-protocol.md) · [Unpaired MCP results](docs/mcp.md#observed-before-pairing) |
 | Find an ID or see where a result is used | [Worked examples](docs/lookups.md) · [Read map](reference/reads.md) · [Reverse index](reference/consumers.md) |
 | Diagnose a refusal or find the right argument | [Availability](docs/availability.md) and [condition index](reference/conditions.md) |
 | Decide whether more results can be fetched | [Truncation and pagination](docs/results.md#truncation-and-pagination) |

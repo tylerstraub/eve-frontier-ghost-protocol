@@ -4,6 +4,8 @@
 
 The Windows build includes `bin64/ghostprotocol.exe`. Its help text describes a command-line interface and an MCP server. The following is a proposed first check based on shipped help and client declarations. We have yet to test the sequence in a live session.
 
+For Linux, see the [native Steam guide](https://github.com/tylerstraub/eve-frontier-linux/blob/main/guides/ghost-protocol.md) and [unpaired MCP observations](mcp.md#observed-before-pairing).
+
 ## 1. Check the game first
 
 Use the game launcher to update. Note the game build, operating system and whether you are at character selection, docked or in space. Launch the game normally. Use only the companion supplied with that installation.

@@ -1,5 +1,9 @@
 # Change history
 
+## 2026-12-15 · Unpaired companion under Proton
+
+Recorded [runtime observations](docs/mcp.md#observed-before-pairing) for both MCP modes and linked the [native Steam launcher](https://github.com/tylerstraub/eve-frontier-linux/blob/main/guides/ghost-protocol.md). No game session or pairing was used.
+
 ## 2026-12-15 · Offline observer corrections
 
 Fixed a mock lookup that matched floating-point IDs to integer samples. Both [observer examples](docs/results.md#try-a-mock-observer) now share checks for ambiguous IDs and incomplete snapshots.
