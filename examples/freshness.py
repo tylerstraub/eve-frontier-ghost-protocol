@@ -11,6 +11,26 @@ def exact_id(value):
     raise ValueError("Expected an exact identifier")
 
 
+def complete_contacts(result):
+    """Return an ID index for one decoded query, or None for uncertain coverage."""
+    if not isinstance(result, dict) or result.get("truncated") is not False:
+        return None
+    if not isinstance(result.get("objects"), list):
+        return None
+    contacts = {}
+    for row in result["objects"]:
+        if not isinstance(row, dict):
+            return None
+        try:
+            key = exact_id(row.get("ball_id"))
+        except ValueError:
+            return None
+        if key in contacts:
+            return None
+        contacts[key] = row
+    return contacts
+
+
 class Nearby:
     """One fixed query, one serialized event loop. None means unknown."""
 
@@ -37,16 +57,9 @@ class Nearby:
         if request is None or request is not self.pending:
             return False
         self.pending = None
-        if result.get("truncated") is not False or not isinstance(result.get("objects"), list):
-            return False
-        keys = set()
-        for row in result["objects"]:
-            key = exact_id(row["ball_id"])
-            if key in keys:
-                return False
-            keys.add(key)
-        self.contacts = keys
-        return True
+        contacts = complete_contacts(result)
+        self.contacts = None if contacts is None else set(contacts)
+        return self.contacts is not None
 
 
 def main():

@@ -1,5 +1,9 @@
 # Change history
 
+## 2026-12-15 · Offline observer corrections
+
+Fixed a mock lookup that matched floating-point IDs to integer samples. Both [observer examples](docs/results.md#try-a-mock-observer) now share checks for ambiguous IDs and incomplete snapshots.
+
 ## 2026-12-15 · Metadata coverage for 3847335
 
 Cross-checked command templates against result notes and added a [nested array example](docs/decoding.md#check-paths-before-selecting-fields) showing how filtering can change marker addresses.

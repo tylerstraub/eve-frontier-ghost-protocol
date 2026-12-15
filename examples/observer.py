@@ -4,8 +4,10 @@ from pathlib import Path
 
 if __package__:
     from .arguments import check
+    from .freshness import Nearby, complete_contacts, exact_id
 else:
     from arguments import check
+    from freshness import Nearby, complete_contacts, exact_id
 
 HERE = Path(__file__).resolve().parent
 
@@ -14,10 +16,16 @@ class Observer:
     def __init__(self, fixture):
         if fixture.get("synthetic") is not True:
             raise ValueError("Expected a synthetic fixture")
+        rows = json.loads((HERE.parent / "data/3847335.json").read_text())["entries"]
+        self.index = {(r["kind"], r["name"]): r for r in rows}
         self.calls = fixture["calls"]
+        for sample in self.calls:
+            check(self.index["command", sample["command"]], sample["arguments"])
         self.objects = None
 
     def read(self, command, **arguments):
+        # Python dictionary equality alone accepts 42.0 for 42.
+        check(self.index["command", command], arguments)
         for sample in self.calls:
             if sample["command"] == command and sample["arguments"] == arguments:
                 return sample["result"]
@@ -27,15 +35,14 @@ class Observer:
         if record.get("gap"):
             self.objects = None
         elif "snapshot" in record:
-            snapshot = record["snapshot"]
-            # This tiny example only counts contacts in its fictional scene.
-            # A capped snapshot would not establish a complete set.
-            self.objects = None if snapshot["truncated"] else {
-                str(row["ball_id"]): row for row in snapshot["objects"]
-            }
+            self.objects = complete_contacts(record["snapshot"])
         elif self.objects is not None:
             row = record["payload"]
-            key = str(row["ball_id"])
+            try:
+                key = exact_id(row["ball_id"])
+            except (KeyError, TypeError, ValueError):
+                self.objects = None
+                return None
             if record["event"] == "object_added":
                 self.objects[key] = row
             elif record["event"] == "object_removed":
@@ -50,12 +57,9 @@ def main():
     observer = Observer(fixture)
     root = HERE.parent / "data"
     notes = json.loads((root / "3847335-notes.json").read_text())["commands"]
-    rows = json.loads((root / "3847335.json").read_text())["entries"]
-    index = {(r["kind"], r["name"]): r for r in rows}
+    index = observer.index
     for sample in fixture["calls"]:
         name = sample["command"]
-        command = index["command", name]
-        check(command, sample["arguments"])
         assert any(set(keys) == sample["result"].keys() for keys in notes[name]["key_sets"])
     for record in fixture["stream"]:
         if "event" in record:
@@ -66,7 +70,25 @@ def main():
     assert observer.read("get_jump_drive_range", solar_system_id=101)["in_range"] is False
     counts = [observer.apply(record) for record in fixture["stream"]]
     assert counts == [0, 1, 2, 1, None, None, 0]
-    assert observer.apply({"snapshot": {"truncated": True}}) is None
+    try:
+        observer.read("get_direction", ball_id=42.0)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Float matched integer ID")
+    assert observer.read("get_direction", ball_id=42)["ball_id"] == 42
+    view = Nearby()
+    empty = {"truncated": False, "objects": []}
+    for bad in ({"objects": []}, {"truncated": True}, dict(empty, truncated=None),
+                dict(empty, truncated=0), dict(empty, objects=[{}]),
+                dict(empty, objects=[{"ball_id": True}]),
+                dict(empty, objects=[{"ball_id": "42"}, {"ball_id": 42}])):
+        assert observer.apply({"snapshot": empty}) == 0
+        assert view.finish(view.begin(), empty)
+        assert observer.apply({"snapshot": bad}) is None
+        assert not view.finish(view.begin(), bad) and view.contacts is None
+    assert observer.apply({"snapshot": empty}) == 0
+    assert observer.apply({"event": "object_added", "payload": {"ball_id": 42.0}}) is None
     print("Synthetic contact counts:", counts)
     print("Missing range field, explicit false, exact IDs and gap recovery passed.")
 

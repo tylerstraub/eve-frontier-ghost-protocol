@@ -34,7 +34,7 @@ python3 examples/observer.py
 
 The local [fixture](../examples/observer.json) invents a small scene. Two contacts have adjacent IDs beyond the safe JavaScript integer range. Both have a withheld item ID. A reader using floating-point IDs or using item ID as the key could collapse them into one contact.
 
-Expected counts are `0, 1, 2, 1, None, None, 0`. The first None follows a delivery gap. A later removal cannot establish a complete view. Only the final snapshot establishes an empty scene again. The example also refuses to count a truncated snapshot as complete.
+Expected counts are `0, 1, 2, 1, None, None, 0`. The first None follows a delivery gap. A later removal cannot establish a complete view. Only the final snapshot establishes an empty scene again. Both offline observers require an explicit boolean false for `truncated`. Missing, null or numeric zero leaves coverage unknown. They also reject duplicate contact IDs in a snapshot, including an integer and its equivalent decimal string. The mock lookup checks arguments before matching samples because Python treats `42.0` and `42` as equal.
 
 The fixture's `calls`, `stream`, `gap` and `snapshot` wrappers belong to this exercise. It simulates neither authentication nor transport. Its checks cover selected keys and example behavior. A live observer also needs subscription acknowledgement, buffering during refresh, range and category reconciliation and a policy for stale measurements. See [events](events.md).
 
