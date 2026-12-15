@@ -15,6 +15,7 @@
 | Find an ID or see where a result is used | [Worked examples](docs/lookups.md) · [Read map](reference/reads.md) · [Reverse index](reference/consumers.md) |
 | Diagnose a refusal or find the right argument | [Availability](docs/availability.md) and [condition index](reference/conditions.md) |
 | Handle batches, errors and untrusted fields | [Decoding replies and events](docs/decoding.md) |
+| Check current state after an event | [All 43 events](reference/reconciliation.md) · [Stale replies and identifiers](docs/freshness.md) |
 | Investigate a silent event stream | [Connection health](docs/health.md) |
 | Distinguish messages, questions and game decisions | [Player interaction](docs/prompts.md) |
 | Decode a result and run a synthetic example | [Return fields and common mistakes](docs/results.md) |

@@ -180,6 +180,45 @@ def lookup_pages(commands, links, notes):
     yield "consumers.md", "\n".join(lines) + "\n"
 
 
+def reconciliation_page(rows, commands, notes):
+    plan = json.loads(DATA.with_name("3847335-reconciliation.json").read_text())
+    events = {row["name"]: row for row in rows if row["kind"] == "event"}
+    if (plan["build"], plan["evidence"]) != (3847335, "proposed") or plan["events"].keys() != events.keys():
+        raise ValueError("Mismatched reconciliation plan")
+    lines = ["# After an event", "",
+             "Build 3847335 · Proposed checks from static declarations · [Handling stale replies](../docs/freshness.md)", "",
+             "These are leads for checking current state or recent history. A later read cannot prove "
+             "delivery, ordering or the original cause. Fields may be absent. Check availability first.", "",
+             "Group related changes into one refresh where possible. Keep separate requests for "
+             "different modules. Never fetch every row just to diagnose a quiet stream.", "",
+             "| Event | Candidate read and required inputs | Possible result fields | Interpretation |",
+             "|---|---|---|---|"]
+    for name, event in sorted(events.items()):
+        entry = plan["events"][name]
+        read, fields = entry["read"], entry["fields"]
+        target = "No direct check identified"
+        if read is None:
+            if fields:
+                raise ValueError("Fields without read for " + name)
+        else:
+            row = commands[read]
+            note = notes[read]
+            known = set(note.get("partial_keys", []))
+            for keys in note.get("key_sets", []):
+                known.update(keys)
+            if (row["scope"], row["effect"]) != ("observe", "read") or not fields or not set(fields) <= known:
+                raise ValueError("Invalid reconciliation read or field for " + name)
+            target = f'[{code(read)}]({row["group"]}.md#command-{read})'
+            for key, spec in row["fields"].items():
+                if "default" not in spec:
+                    if key not in event["fields"] or event["fields"][key]["type"] != spec["type"]:
+                        raise ValueError("Unmatched input for " + name)
+                    target += " with " + code(key)
+        source = f'[{code(name)}]({event["group"]}.md#event-{name})'
+        lines.append(f'| {source} | {target} | {", ".join(map(code, fields)) or "—"} | {entry["guidance"]} |')
+    return "\n".join(lines) + "\n"
+
+
 def pages():
     data = json.loads(DATA.read_text())
     rows = data["entries"]
@@ -231,11 +270,12 @@ def pages():
                 for names in fields.values():
                     if not names or any(commands[n]["effect"] != "read" for n in names):
                         raise ValueError("Expected a read for " + name)
+    yield "reconciliation.md", reconciliation_page(rows, commands, notes["commands"])
     yield from lookup_pages(commands, context["argument_reads"], notes["commands"])
     yield "conditions.md", condition_page(checks, commands)
     note = "Build 3847335 · Static declarations · [How to read the tables](../docs/catalog.md)"
     index = ["# Command and event directory", "", note, "",
-             "[Read lookup map](reads.md) · [Reverse index](consumers.md) · "
+             "[Event checks](reconciliation.md) · [Read lookup map](reads.md) · [Reverse index](consumers.md) · "
              "[Condition index](conditions.md) · [Argument notes](../docs/availability.md)", "",
              "Find a name on this page, then follow its link for fields and limits. "
              "The same name can be both a command and an event.", "",

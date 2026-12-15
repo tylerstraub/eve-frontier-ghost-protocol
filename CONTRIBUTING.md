@@ -22,6 +22,7 @@ python3 tools/reference.py
 python3 tools/reference.py --check
 python3 examples/observer.py
 python3 examples/decoding.py
+python3 examples/freshness.py
 git diff --check
 ```
 

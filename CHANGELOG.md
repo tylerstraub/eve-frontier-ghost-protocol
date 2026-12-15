@@ -1,5 +1,9 @@
 # Change history
 
+## 2026-12-15 · Event reconciliation for 3847335
+
+Reviewed all events and added [proposed follow-up checks](reference/reconciliation.md) for 39 of them and an [offline stale-reply example](docs/freshness.md). Candidate fields come from static notes. No live timing or delivery claims.
+
 ## 2026-12-15 · Read lookups for 3847335
 
 Added a [map of all 105 reads](reference/reads.md), a [reverse index](reference/consumers.md) of 251 argument references and [three worked examples](docs/lookups.md). Derived from the existing static data. Live field compatibility remains open.
