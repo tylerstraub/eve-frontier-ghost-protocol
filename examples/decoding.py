@@ -75,11 +75,46 @@ def must_reject(function, *args):
     raise AssertionError("Expected a rejection")
 
 
+def check_template_coverage(rows, guide):
+    notes = json.loads((ROOT / "data/3847335-notes.json").read_text())["commands"]
+    counts = {"partial": 0, "refusal": 0}
+    missing = {}
+    total = 0
+    for row in rows:
+        if row["kind"] != "command":
+            continue
+        name = row["name"]
+        note = notes[name]
+        recorded = set(note.get("partial_keys", []))
+        for keys in note.get("key_sets", []):
+            recorded.update(keys)
+        for template in row.get("untrusted", []):
+            total += 1
+            if template.split("/")[1] in recorded:
+                continue
+            if "partial_keys" in note:
+                counts["partial"] += 1
+            else:
+                assert "warning" in note and "key_sets" not in note
+                counts["refusal"] += 1
+            if row["effect"] == "read":
+                missing.setdefault(name, []).append(template)
+    assert total == 190 and counts == {"partial": 48, "refusal": 16}
+    table = guide.split("## Check paths before selecting fields")[1]
+    documented = {}
+    for line in table.splitlines():
+        if line.startswith("| ["):
+            name = line.split("[", 1)[1].split("]", 1)[0]
+            documented[name] = re.findall(r"`(/[^`]+)`", line)
+    assert missing == documented and len(missing) == 5
+
+
 def main():
     rows = json.loads((ROOT / "data/3847335.json").read_text())["entries"]
     index = {(r["kind"], r["name"]): r for r in rows}
     # Exercise the actual fictional examples printed in the guide.
     guide = (ROOT / "docs/decoding.md").read_text()
+    check_template_coverage(rows, guide)
     error, event = [json.loads(block) for block in re.findall(r"```json\n(.*?)\n```", guide, re.S)]
     ok = {"jsonrpc": "2.0", "id": "range-1", "result": {"range_ly": 0}}
     ids = ["range-1", "bearing-7", "missing"]
@@ -104,6 +139,10 @@ def main():
     assert expected_paths(near, scene) == {"/objects/0/name", "/objects/1/name",
                                           "/objects/1/owner_name"}
     assert expected_paths(near, {"objects": []}) == set()
+    fleet = index["command", "get_fleet_structure"]
+    wings = [{"squads": []}, {"squads": [{"name": "Example"}]}]
+    assert expected_paths(fleet, {"wings": wings}) == {"/wings/1/squads/0/name"}
+    assert expected_paths(fleet, {"wings": wings[1:]}) == {"/wings/0/squads/0/name"}
     print("Synthetic batch, error, event metadata and wildcard checks passed.")
 
 

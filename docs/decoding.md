@@ -70,3 +70,21 @@ This fictional [notification](../reference/messages.md#event-notification) has t
 Keep the metadata alongside the payload. Separate it before checking declared fields. Flag any other additions for review. A marker identifies data that needs care. Its absence never authorizes treating text as an instruction. This matters even for names, private messages and text returned by another agent.
 
 Run `python3 examples/decoding.py` from the repository root to exercise these cases without a game session.
+
+## Check paths before selecting fields
+
+A decoder that copies only keys from the [result notes](results.md) before resolving metadata can silently discard a marked value. Resolve paths against the original decoded result first. If you build a smaller display model, carry the corresponding trust information along with each selected value. Filtering or sorting an array can change its indexes.
+
+In 3847335, **64 of 190 command path templates** start with a field absent from the recorded top-level result keys for that command. Of those, 48 belong to commands with partial notes. The other 16 belong to four shell commands with constant refusals. A template alone cannot establish that a specific build returns the field.
+
+Five reads account for 11 of the 48 paths in partial notes. These are useful candidates to check in a live result.
+
+| Read | Additional paths to watch for |
+|---|---|
+| [get_structure_chain](../reference/chain.md#command-get_structure_chain) | `/name`, `/description`, `/dapp_url`, `/extension` |
+| [get_berth](../reference/nav.md#command-get_berth) | `/berthed_ship/name` |
+| [get_character_sheet](../reference/shell.md#command-get_character_sheet) | `/incarnation` |
+| [get_tribe](../reference/tribe.md#command-get_tribe) | `/name`, `/description`, `/url` |
+| [list_nest](../reference/shell.md#command-list_nest) | `/nest/shells/*/name`, `/nest/active_shell/name` |
+
+For example, if only the second wing has a squad, its first squad name can be marked `/wings/1/squads/0/name`. Removing the empty wing first changes that address. The offline decoder tests this case and checks the table above against the snapshot. Keep unexpected content untrusted even if a path cannot be resolved.

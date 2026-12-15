@@ -1,5 +1,9 @@
 # Change history
 
+## 2026-12-15 · Metadata coverage for 3847335
+
+Cross-checked command templates against result notes and added a [nested array example](docs/decoding.md#check-paths-before-selecting-fields) showing how filtering can change marker addresses.
+
 ## 2026-12-15 · Observer argument checks and partial results
 
 The [offline checker](examples/arguments.py) now exercises the guide inputs and rejects invalid types, missing fields, out-of-range filters and commands outside the observer subset. Compared [continuation options](docs/results.md#truncation-and-pagination) for six reads that can report truncation.
