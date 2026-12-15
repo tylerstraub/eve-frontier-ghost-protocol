@@ -98,6 +98,88 @@ def detail(row, notes, groups, context):
     return lines
 
 
+def lookup_pages(commands, links, notes):
+    """Index explicit parameter references, never infer links from similar IDs."""
+    def link(name):
+        return f'[{code(name)}]({commands[name]["group"]}.md#command-{name})'
+
+    def required(name):
+        return [f for f, spec in commands[name]["fields"].items() if "default" not in spec]
+
+    reverse = {}
+    for name, params in links.items():
+        for field, sources in params.items():
+            if len(set(sources)) != len(sources):
+                raise ValueError(f"Duplicate reference for {name}.{field}")
+            for source in sources:
+                reverse.setdefault(source, {}).setdefault(name, []).append(field)
+
+    reads = sorted(n for n, row in commands.items() if row["effect"] == "read")
+    # A level measures annotation depth. Every required field needs at least
+    # one candidate from an earlier level. Cycles without a starting point stop.
+    depths = {n: 0 for n in reads if not required(n)}
+    level = 1
+    while True:
+        found = [n for n in reads if n not in depths and all(
+            any(s in depths for s in links.get(n, {}).get(f, [])) for f in required(n))]
+        if not found:
+            break
+        depths.update(dict.fromkeys(found, level))
+        level += 1
+
+    intro = ["Build 3847335 · Static · [Worked examples and limits](../docs/lookups.md)", ""]
+    lines = ["# Read lookup map", ""] + intro + [
+        f"{len(reads)} reads. The levels count references in required argument notes. "
+        "They do not predict successful calls. A dash means no recorded entry.", "",
+        "[Reverse index](consumers.md) · [Condition index](conditions.md)", ""]
+    for depth in [*sorted(set(depths.values())), None]:
+        names = [n for n in reads if depths.get(n) == depth]
+        if not names:
+            continue
+        label = "No complete lookup path" if depth is None else (
+            "No required arguments" if depth == 0 else f"Lookup depth {depth}")
+        lines += [f"## {label}", "", f"{len(names)} read" + ("s" if len(names) != 1 else ""), "",
+                  "| Read | Scope | Required arguments and related reads | Conditions | Possible errors |",
+                  "|---|---|---|---|---|"]
+        for n in names:
+            row = commands[n]
+            fields = []
+            for f in required(n):
+                sources = links.get(n, {}).get(f, [])
+                fields.append(code(f) + " ← " + (" or ".join(map(link, sources)) or "unspecified"))
+            conditions = ", ".join(map(code, row.get("requires", [])))
+            errors = ", ".join(map(code, notes[n].get("game_errors", [])))
+            lines.append(f'| {link(n)} | {row["scope"]} | {"<br>".join(fields) or "—"} | '
+                         f'{conditions or "—"} | {errors or "—"} |')
+        lines.append("")
+    yield "reads.md", "\n".join(lines)
+
+    count = sum(len(fields) for users in reverse.values() for fields in users.values())
+    lines = ["# Which arguments mention this read?", ""] + intro + [
+        f"{count} mentions across {len(reverse)} reads. These are documentation links. "
+        "A mention can explain units or context. Check the result before reusing a value.", "",
+        "[Read lookup map](reads.md) · [Permissions](../docs/permissions.md)", "",
+        "| Referenced read | Distinct commands | Read | Act | Value |", "|---|---:|---:|---:|---:|"]
+    order = sorted(reverse, key=lambda n: (-len(reverse[n]), n))
+    for source in order:
+        users = reverse[source]
+        counts = [sum(commands[n]["effect"] == effect for n in users)
+                  for effect in ("read", "act", "value")]
+        lines.append(f"| [{code(source)}](#{source}) | {len(users)} | "
+                     + " | ".join(map(str, counts)) + " |")
+    for source in order:
+        lines += ["", "## " + source, "", "See " + link(source) + " for the source read.", "",
+                  "| Command | Effect | Scope | Required fields mentioning it | Optional fields mentioning it |",
+                  "|---|---|---|---|---|"]
+        for n, fields in sorted(reverse[source].items()):
+            row = commands[n]
+            req = required(n)
+            cols = [", ".join(code(f) for f in fields if (f in req) == flag) or "—"
+                    for flag in (True, False)]
+            lines.append(f'| {link(n)} | {row["effect"]} | {row["scope"]} | {cols[0]} | {cols[1]} |')
+    yield "consumers.md", "\n".join(lines) + "\n"
+
+
 def pages():
     data = json.loads(DATA.read_text())
     rows = data["entries"]
@@ -149,9 +231,11 @@ def pages():
                 for names in fields.values():
                     if not names or any(commands[n]["effect"] != "read" for n in names):
                         raise ValueError("Expected a read for " + name)
+    yield from lookup_pages(commands, context["argument_reads"], notes["commands"])
     yield "conditions.md", condition_page(checks, commands)
     note = "Build 3847335 · Static declarations · [How to read the tables](../docs/catalog.md)"
     index = ["# Command and event directory", "", note, "",
+             "[Read lookup map](reads.md) · [Reverse index](consumers.md) · "
              "[Condition index](conditions.md) · [Argument notes](../docs/availability.md)", "",
              "Find a name on this page, then follow its link for fields and limits. "
              "The same name can be both a command and an event.", "",

@@ -2,7 +2,7 @@
 
 Build 3847335 · Static declarations · [How to read the tables](../docs/catalog.md)
 
-[Condition index](conditions.md) · [Argument notes](../docs/availability.md)
+[Read lookup map](reads.md) · [Reverse index](consumers.md) · [Condition index](conditions.md) · [Argument notes](../docs/availability.md)
 
 Find a name on this page, then follow its link for fields and limits. The same name can be both a command and an event.
 

@@ -1,5 +1,9 @@
 # Change history
 
+## 2026-12-15 · Read lookups for 3847335
+
+Added a [map of all 105 reads](reference/reads.md), a [reverse index](reference/consumers.md) of 251 argument references and [three worked examples](docs/lookups.md). Derived from the existing static data. Live field compatibility remains open.
+
 ## 2026-12-15 · Availability and response handling for 3847335
 
 Mapped 51 [conditions](reference/conditions.md) across 207 commands, linked 241 arguments to related reads and added 60 usage notes. Added [batch and metadata checks](docs/decoding.md), [connection diagnostics](docs/health.md) and [player interaction guidance](docs/prompts.md). Static evidence and fictional examples only.
