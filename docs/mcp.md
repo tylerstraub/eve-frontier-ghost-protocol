@@ -8,6 +8,8 @@
 
 Both `mcp --program Example` and `mcp --program Example --meta` negotiated MCP version `2025-06-18` when requested. Each returned the same five names in response to `tools/list` after initialization. This verifies local communication with the companion. The game pipe, live catalog, pairing, authenticated calls and event delivery still require separate tests.
 
+See the [five input schemas and approval hints](mcp-inputs.md) for required fields, version checks and the difference between a direct and nested call.
+
 Linux users can try the [experimental native Steam guide](https://github.com/tylerstraub/eve-frontier-linux/blob/main/guides/ghost-protocol.md). The direct Steam workflow remains unverified.
 
 ## Why you might see five tools instead of hundreds

@@ -1,5 +1,9 @@
 # Change history
 
+## 2026-12-15 · Observed MCP inputs
+
+Published [five unpaired input schemas](data/3847335-mcp.json) and [examples](docs/mcp-inputs.md) covering nested calls, wait bounds, approval hints and four initialization dates. No tools were called.
+
 ## 2026-12-15 · Unpaired companion under Proton
 
 Recorded [runtime observations](docs/mcp.md#observed-before-pairing) for both MCP modes and linked the [native Steam launcher](https://github.com/tylerstraub/eve-frontier-linux/blob/main/guides/ghost-protocol.md). No game session or pairing was used.

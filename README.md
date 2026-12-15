@@ -12,6 +12,7 @@
 
 | Goal | Start with |
 | --- | --- |
+| Validate MCP inputs and waits | [Argument examples](docs/mcp-inputs.md) · [Five tool schemas](data/3847335-mcp.json) |
 | Run the Windows companion on Linux | [Native Steam launcher](https://github.com/tylerstraub/eve-frontier-linux/blob/main/guides/ghost-protocol.md) · [Unpaired MCP results](docs/mcp.md#observed-before-pairing) |
 | Find an ID or see where a result is used | [Worked examples](docs/lookups.md) · [Read map](reference/reads.md) · [Reverse index](reference/consumers.md) |
 | Diagnose a refusal or find the right argument | [Availability](docs/availability.md) and [condition index](reference/conditions.md) |
