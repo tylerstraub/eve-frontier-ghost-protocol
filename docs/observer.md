@@ -37,3 +37,18 @@ The ID is fictional. Use a current `ball_id` from your own result. Preserve deci
 - [get_vitals](../reference/ship.md#command-get_vitals) lists clues for hull, capacitor, power, fuel and cargo. Check units and unavailable fields in game.
 - [list_abilities](../reference/ship.md#command-list_abilities) relates fitted modules to available actions. A module can be present but unusable.
 - [list_nearby](../reference/nav.md#command-list_nearby) and [list_overview](../reference/nav.md#command-list_overview) serve different purposes. See [space](space.md) before comparing their counts.
+
+## Check a fictional call offline
+
+Run `python3 examples/arguments.py` from the checkout root. The [checker](../examples/arguments.py) reads the argument examples above and the nearby filter in the [event guide](events.md). The [observer fixture](../examples/observer.json) uses the same checks when run with `python3 examples/observer.py`. Its stream contains selected decoded fields, with transport metadata omitted. See [decoding](decoding.md) for the separate metadata checks.
+
+Two filters that look similar have different constraints in this build.
+
+| Read | Filter | Declared limits |
+|---|---|---|
+| [list_nearby](../reference/nav.md#command-list_nearby) | `category_ids` | Up to 50 distinct integers. No declared minimum length. |
+| [list_overview](../reference/nav.md#command-list_overview) | `ball_ids` | 1 to 500 distinct integers when supplied. Each must be at least 1. |
+
+Omit an unused filter. An empty list can be invalid and explicit null can fail type checking. The example treats `42` and `"42"` as the same integer for uniqueness. It accepts only canonical decimal strings in integer fields and rejects floats there even when the value looks integral.
+
+This is a local policy for static examples. It cannot recover precision already lost in parsing, enforce business rules, verify a target or decide whether to grant access. Keep a separate reviewed list of allowed reads and check live availability.

@@ -14,6 +14,7 @@
 | --- | --- |
 | Find an ID or see where a result is used | [Worked examples](docs/lookups.md) · [Read map](reference/reads.md) · [Reverse index](reference/consumers.md) |
 | Diagnose a refusal or find the right argument | [Availability](docs/availability.md) and [condition index](reference/conditions.md) |
+| Decide whether more results can be fetched | [Truncation and pagination](docs/results.md#truncation-and-pagination) |
 | Handle batches, errors and untrusted fields | [Decoding replies and events](docs/decoding.md) |
 | Check current state after an event | [All 43 events](reference/reconciliation.md) · [Stale replies and identifiers](docs/freshness.md) |
 | Investigate a silent event stream | [Connection health](docs/health.md) |

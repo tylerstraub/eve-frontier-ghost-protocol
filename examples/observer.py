@@ -2,6 +2,11 @@
 import json
 from pathlib import Path
 
+if __package__:
+    from .arguments import check
+else:
+    from arguments import check
+
 HERE = Path(__file__).resolve().parent
 
 
@@ -50,8 +55,7 @@ def main():
     for sample in fixture["calls"]:
         name = sample["command"]
         command = index["command", name]
-        assert (command["scope"], command["effect"]) == ("observe", "read")
-        assert sample["arguments"].keys() <= command["fields"].keys()
+        check(command, sample["arguments"])
         assert any(set(keys) == sample["result"].keys() for keys in notes[name]["key_sets"])
     for record in fixture["stream"]:
         if "event" in record:

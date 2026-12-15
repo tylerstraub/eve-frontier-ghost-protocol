@@ -1,5 +1,9 @@
 # Change history
 
+## 2026-12-15 · Observer argument checks and partial results
+
+The [offline checker](examples/arguments.py) now exercises the guide inputs and rejects invalid types, missing fields, out-of-range filters and commands outside the observer subset. Compared [continuation options](docs/results.md#truncation-and-pagination) for six reads that can report truncation.
+
 ## 2026-12-15 · Event reconciliation for 3847335
 
 Reviewed all events and added [proposed follow-up checks](reference/reconciliation.md) for 39 of them and an [offline stale-reply example](docs/freshness.md). Candidate fields come from static notes. No live timing or delivery claims.

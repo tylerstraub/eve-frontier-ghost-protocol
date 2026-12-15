@@ -37,3 +37,22 @@ The local [fixture](../examples/observer.json) invents a small scene. Two contac
 Expected counts are `0, 1, 2, 1, None, None, 0`. The first None follows a delivery gap. A later removal cannot establish a complete view. Only the final snapshot establishes an empty scene again. The example also refuses to count a truncated snapshot as complete.
 
 The fixture's `calls`, `stream`, `gap` and `snapshot` wrappers belong to this exercise. It simulates neither authentication nor transport. Its checks cover selected keys and example behavior. A live observer also needs subscription acknowledgement, buffering during refresh, range and category reconciliation and a policy for stale measurements. See [events](events.md).
+
+## Truncation and pagination
+
+Six reads have a top-level `truncated` field in the static result notes. Their inputs support different recovery strategies. A missing flag in a partial result leaves coverage unknown.
+
+| Read | Continuation evidence | Conservative handling |
+|---|---|---|
+| [list_overview](../reference/nav.md#command-list_overview) | `offset` and `limit` inputs, with `offset`, `total` and `objects` in the result | Keep filters and ordering fixed. Check returned offset and progress. Moving objects can produce gaps or duplicates. |
+| [list_cast_targets](../reference/nav.md#command-list_cast_targets) | `offset` input, with `count` and `targets` in the result | Check what count means in a live sample before using it as a page size. No limit argument is declared. |
+| [get_collision_shapes](../reference/nav.md#command-get_collision_shapes) | Dedicated `next_skip_triangles` for a single object | Follow the [geometry instructions](geometry.md). Never advance by counting objects. |
+| [list_nearby](../reference/nav.md#command-list_nearby) | Radius and filters only | Narrow the query and label its coverage. Two capped subsets can overlap or miss objects. |
+| [read_dapp_page](../reference/chain.md#command-read_dapp_page) | Only `ball_id` is declared | Treat text as an incomplete excerpt. There is no declared page or byte offset. |
+| [get_chain_account](../reference/chain.md#command-get_chain_account) | No inputs | Keep the response private. An omitted entry cannot prove absence. |
+
+A `limit` alone also gives no way to request the next slice. [Known systems](../reference/nav.md#command-list_known_systems) returns `total_matching` and accepts a limit up to 25. [Wallet transactions](../reference/wallet.md#command-list_wallet_transactions) returns `total` and accepts up to 500. Changing the month changes the time window. The current rolling 30 days and the previous calendar month can overlap.
+
+### Why counts can agree while the list is wrong
+
+Imagine two overview pages of two rows each. At first the order is A, B, C, D. You read A and B. Then A leaves and E arrives. The order becomes B, C, D, E. Offset 2 now returns D and E. You have four distinct IDs, both totals read four, and C was never observed. Deduplication alone cannot repair this. For a changing list, show when each page was sampled and refresh important individual contacts before relying on them.
