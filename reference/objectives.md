@@ -8,11 +8,19 @@
 
 No arguments.
 
+**Return path** `marks`
+
+**Related names** [`collect_output`](industry.md#command-collect_output) · [`list_objectives`](objectives.md#command-list_objectives) · [`list_recipes`](industry.md#command-list_recipes) · [`select_industry_module`](industry.md#command-select_industry_module) · [`start_job`](industry.md#command-start_job) · [`undock`](nav.md#command-undock)
+
 ## Command list_markers
 
 `observe` scope · `read` effect · 10 s budget
 
 No arguments.
+
+**Return path** `markers`
+
+**Related names** [`approach`](nav.md#command-approach) · [`fly_to`](nav.md#command-fly_to) · [`get_ship_state`](nav.md#command-get_ship_state) · [`list_nearby`](nav.md#command-list_nearby) · [`list_objectives`](objectives.md#command-list_objectives) · [`lock_target`](combat.md#command-lock_target)
 
 ## Command list_objectives
 
@@ -20,11 +28,19 @@ No arguments.
 
 No arguments.
 
+**Return path** `objectives`, `completed`, `total`
+
+**Related names** [`list_keys`](api.md#command-list_keys) · [`open_view`](api.md#command-open_view) · [`press_key`](api.md#command-press_key)
+
 ## Command restart_tutorial
 
 `observe` scope · `act` effect · 10 s budget
 
 No arguments.
+
+**Return path** `active`, `completed`, `total`
+
+**Related names** [`list_objectives`](objectives.md#command-list_objectives)
 
 ## Command skip_objective
 
@@ -34,8 +50,20 @@ No arguments.
 |---|---|---|---|
 | `key` | `str` | Required | — |
 
+**Return path** `skipped`, `completed`, `total`
+
+**Possible game errors** `no_objective`, `not_skipped`
+
+**Related names** [`list_objectives`](objectives.md#command-list_objectives)
+
 ## Command skip_tutorial
 
 `observe` scope · `act` effect · 10 s budget
 
 No arguments.
+
+**Return path** `active`
+
+**Possible game errors** `no_tutorial`, `not_skipped`
+
+**Related names** [`restart_tutorial`](objectives.md#command-restart_tutorial)

@@ -17,6 +17,12 @@
 | `y` | `float` | `0.0` | — |
 | `z` | `float` | `0.0` | — |
 
+**Return path** `issued`, `module_id`, `angle`, `direction`
+
+**Possible game errors** `unknown_signature`, `no_ship`
+
+**Related names** [`list_nearby`](nav.md#command-list_nearby) · [`list_signatures`](scan.md#command-list_signatures)
+
 ## Command list_signatures
 
 `observe` scope · `read` effect · 10 s budget
@@ -25,9 +31,17 @@
 
 No arguments.
 
+**Return path** `signatures`
+
+**Inside `signatures[]`** `scan_id`, `title`, `distance`, `direction`, `radius`, `bars`, `count`
+
+**Related names** [`directional_scan`](scan.md#command-directional_scan) · [`jump`](nav.md#command-jump) · [`list_nearby`](nav.md#command-list_nearby)
+
 ## Event scan_finished
 
 `observe` scope · `read` effect
+
+Check outcome before using the count. A failed scan can still report the system's current signature count.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|

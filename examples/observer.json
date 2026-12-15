@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "calls": [
+    {"command": "get_jump_drive_range", "arguments": {}, "result": {"range_ly": 2.5}},
+    {"command": "get_jump_drive_range", "arguments": {"solar_system_id": 101}, "result": {"range_ly": 2.5, "solar_system_id": 101, "distance_ly": 3.0, "in_range": false}},
+    {"command": "get_direction", "arguments": {"ball_id": 42}, "result": {"ball_id": 42, "distance": 475.0, "centre_distance": 500.0, "direction": [0.6, 0.0, 0.8], "ahead": 0.8, "right": -0.6, "up": 0.0, "angle_off_nose": 36.86989765}}
+  ],
+  "stream": [
+    {"snapshot": {"distance": 100000.0, "count": 0, "truncated": false, "objects": []}},
+    {"event": "object_added", "payload": {"ball_id": "9007199254740993", "item_id": 0, "type_id": 12, "type_name": "Example A", "group_name": "Example group", "category_name": "Example category", "owner_id": 0, "distance": 850.0}},
+    {"event": "object_added", "payload": {"ball_id": "9007199254740992", "item_id": 0, "type_id": 13, "type_name": "Example B", "group_name": "Example group", "category_name": "Example category", "owner_id": 0, "distance": 915.0}},
+    {"event": "object_removed", "payload": {"ball_id": "9007199254740993", "type_id": 12, "type_name": "Example A"}},
+    {"gap": true},
+    {"event": "object_removed", "payload": {"ball_id": "9007199254740992", "type_id": 13, "type_name": "Example B"}},
+    {"snapshot": {"distance": 100000.0, "count": 0, "truncated": false, "objects": []}}
+  ]
+}

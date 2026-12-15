@@ -14,6 +14,8 @@
 
 For geometry, `list_collision_objects` helps narrow the selection before `get_collision_shapes`. Area queries reach up to 20 km. The latter defaults to 8,000 triangles with a 15,000 limit. For a truncated single-object result use `next_skip_triangles` as the next `skip_triangles`. The client describes minimum intervals of two seconds for area reads and half a second for a single object. Respect a returned `wait_s`.
 
+For coordinate frames, shape formats and continuation rules, see [interpreting collision geometry](geometry.md).
+
 ## A worked bearing
 
 Suppose a ship is at (100, 50, 200) metres and a landmark is at (400, 50, 600). The displacement is (300, 0, 400). The centre distance is 500 metres and the unit direction is (0.6, 0, 0.8).

@@ -11,11 +11,19 @@
 | `to` | `str` | Required | — |
 | `amount` | `float` | Required | `minimum=0` |
 
+**Partial result** `balance`, `eve_tokens`, `lux_per_eve_token`
+
+**Possible game errors** `unknown_currency`, `bad_amount`, `busy`, `not_exchanged`
+
+**Related names** [`get_wallet`](wallet.md#command-get_wallet)
+
 ## Command get_wallet
 
 `observe` scope · `read` effect · 10 s budget
 
 No arguments.
+
+**Return path** `balance`, `eve_tokens`, `lux_per_eve_token`
 
 ## Command get_wallet_overview
 
@@ -24,6 +32,8 @@ No arguments.
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `group_id` | `int` | `0` | `minimum=0` |
+
+**Partial result** `group`, `income`, `expenses`, `income_segments`, `expense_segments`
 
 ## Command give_money
 
@@ -34,6 +44,10 @@ No arguments.
 | `character_id` | `int` | Required | — |
 | `amount` | `float` | Required | `minimum=0.1` |
 | `reason` | `str` | `""` | `max_length=40` |
+
+**Return path** `balance`
+
+**Possible game errors** `not_sent`
 
 ## Command give_shares
 
@@ -46,6 +60,12 @@ No arguments.
 | `count` | `int` | Required | `minimum=1` |
 | `from_tribe` | `bool` | `false` | — |
 
+**Return path** `tribe_id`, `left`
+
+**Possible game errors** `not_moved`
+
+**Related names** [`list_shares`](wallet.md#command-list_shares)
+
 ## Command list_shares
 
 `wallet` scope · `read` effect · 10 s budget
@@ -55,6 +75,10 @@ No arguments.
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `view` | `str` | `"mine"` | `choices=["mine", "tribe", "shareholders"]` |
+
+**Return path** `view`, `shares`
+
+**Possible game errors** `unknown_view`
 
 ## Command list_wallet_transactions
 
@@ -66,3 +90,5 @@ No arguments.
 |---|---|---|---|
 | `months_ago` | `int` | `0` | `minimum=0`, `maximum=5` |
 | `limit` | `int` | `50` | `minimum=1`, `maximum=500` |
+
+**Return path** `transactions`, `total`

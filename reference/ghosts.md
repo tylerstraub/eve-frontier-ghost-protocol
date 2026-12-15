@@ -12,8 +12,18 @@
 | `start_mode` | `str` | Required | `choices=["creche", "solo"]` |
 | `group_id` | `int` | `0` | — |
 
+**Partial result** `outcome`, `name`, `start_mode`
+
+**Possible game errors** `invalid_name`, `cannot_create`, `unknown_start`, `unknown_region`
+
+**Related names** [`list_ghost_starts`](ghosts.md#command-list_ghost_starts)
+
 ## Command list_ghost_starts
 
 `observe` scope · `read` effect · 10 s budget
 
 No arguments.
+
+**Return path** `can_create`, `why_not`, `starts`, `regions`, `ghosts`, `max_ghosts`, `created_today`, `max_created_per_day`
+
+**Related names** [`create_ghost`](ghosts.md#command-create_ghost)

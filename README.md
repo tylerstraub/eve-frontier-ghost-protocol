@@ -12,6 +12,10 @@
 
 | Goal | Start with |
 | --- | --- |
+| Decode a result and run a synthetic example | [Return fields and common mistakes](docs/results.md) |
+| Choose compact or full MCP tools | [MCP layouts and character selection](docs/mcp.md) |
+| Understand Ghosts, Army of One, Swarm and Chista | [Companion architecture](docs/companion.md) |
+| Interpret hull shapes and paging | [Collision geometry](docs/geometry.md) |
 | Find the companion and understand pairing | [First connection](docs/start.md) |
 | Tell what a program can actually do | [Permissions and effects](docs/permissions.md) |
 | Build an observer or dashboard | [Five useful reads](docs/observer.md) |

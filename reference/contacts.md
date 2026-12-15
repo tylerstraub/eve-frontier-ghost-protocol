@@ -15,6 +15,10 @@
 | `notify` | `bool` | `false` | — |
 | `message` | `str` | `""` | `max_length=120` |
 
+**Partial result** `labels`, `personal`, `tribe`, `blocked`
+
+**Related names** [`answer_prompt`](prompts.md#command-answer_prompt)
+
 ## Command block_contact
 
 `social` scope · `act` effect · 20 s budget
@@ -25,6 +29,8 @@
 |---|---|---|---|
 | `character_id` | `int` | Required | — |
 | `blocked` | `bool` | `true` | — |
+
+**Partial result** `labels`, `personal`, `tribe`, `blocked`
 
 ## Command edit_contact
 
@@ -37,6 +43,8 @@
 | `character_id` | `int` | Required | — |
 | `watchlist` | `bool` | `false` | — |
 
+**Partial result** `labels`, `personal`, `tribe`, `blocked`
+
 ## Command find_character
 
 `observe` scope · `read` effect · 10 s budget
@@ -48,6 +56,12 @@
 | `name` | `str` | Required | `max_length=37` |
 | `exact` | `bool` | `false` | — |
 
+**Return path** `characters`
+
+**Possible game errors** `name_too_short`
+
+**Related names** [`add_contact`](contacts.md#command-add_contact) · [`give_money`](wallet.md#command-give_money)
+
 ## Command list_contacts
 
 `observe` scope · `read` effect · 10 s budget
@@ -55,6 +69,8 @@
 **Untrusted output paths** `/personal/*/name`, `/tribe/*/name`, `/blocked/*/name`, `/labels/*/name`, `/personal/*/labels`
 
 No arguments.
+
+**Return path** `labels`, `personal`, `tribe`, `blocked`
 
 ## Command manage_contact_labels
 
@@ -69,6 +85,12 @@ No arguments.
 | `name` | `str` | `""` | `max_length=100` |
 | `character_ids` | `list[int]` | Omit | `max_items=50`, `unique=true` |
 
+**Partial result** `labels`, `personal`, `tribe`, `blocked`
+
+**Possible game errors** `unknown_action`
+
+**Related names** [`list_contacts`](contacts.md#command-list_contacts)
+
 ## Command remove_contact
 
 `social` scope · `act` effect · 20 s budget
@@ -78,6 +100,8 @@ No arguments.
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `character_id` | `int` | Required | — |
+
+**Partial result** `labels`, `personal`, `tribe`, `blocked`
 
 ## Command set_tribe_contact
 
@@ -89,3 +113,5 @@ No arguments.
 |---|---|---|---|
 | `character_id` | `int` | Required | — |
 | `add` | `bool` | `true` | — |
+
+**Partial result** `labels`, `personal`, `tribe`, `blocked`

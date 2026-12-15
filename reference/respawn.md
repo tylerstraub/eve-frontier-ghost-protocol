@@ -8,6 +8,10 @@
 
 No arguments.
 
+**Return path** `phase`, `death`, `locations`
+
+**Related names** [`respawn_at`](respawn.md#command-respawn_at) · [`sever_connection`](respawn.md#command-sever_connection)
+
 ## Command respawn_at
 
 `character` scope · `act` effect · 10 s budget
@@ -20,6 +24,12 @@ No arguments.
 | `spawn_index` | `int` | `0` | `minimum=0` |
 | `method_index` | `int` | `-1` | `minimum=-1` |
 
+**Return path** `issued`, `pending`, `solar_system_name`
+
+**Possible game errors** `not_choosing`, `unknown_location`, `unavailable`
+
+**Related names** [`get_respawn_state`](respawn.md#command-get_respawn_state)
+
 ## Command sever_connection
 
 `character` scope · `act` effect · 10 s budget
@@ -28,11 +38,19 @@ No arguments.
 
 No arguments.
 
+**Return path** `issued`, `pending`
+
+**Possible game errors** `no_death_screen`
+
+**Related names** [`get_respawn_state`](respawn.md#command-get_respawn_state)
+
 ## Event death_screen
 
 `observe` scope · `read` effect
 
 **Untrusted output paths** `/cause`
+
+A loss screen appeared. Read get_respawn_state to distinguish this stage from selection of a new location.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -43,6 +61,8 @@ No arguments.
 ## Event respawn_map
 
 `observe` scope · `read` effect
+
+The location picker opened. The player has not necessarily selected a destination.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|

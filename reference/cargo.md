@@ -12,6 +12,10 @@
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
 
+**Partial result** `ball_id`
+
+**Related names** [`get_relay`](cargo.md#command-get_relay) · [`get_trader`](cargo.md#command-get_trader) · [`put_in_storage`](cargo.md#command-put_in_storage)
+
 ## Command buy_from_trader
 
 `wallet` scope · `value` effect · 20 s budget
@@ -24,6 +28,12 @@
 | `item_id` | `int` | Required | — |
 | `quantity` | `int` | Required | `minimum=1` |
 
+**Return path** `issued`, `pending`, `type_id`, `bought`
+
+**Possible game errors** `unknown_item`, `not_enough`, `not_bought`
+
+**Related names** [`get_trader`](cargo.md#command-get_trader)
+
 ## Command buy_lenses
 
 `wallet` scope · `value` effect · 60 s budget
@@ -35,11 +45,23 @@
 | `ball_id` | `int` | Required | — |
 | `quantity` | `int` | Required | `minimum=1`, `maximum=100` |
 
+**Partial result** `ball_id`
+
+**Possible game errors** `not_bought`
+
+**Related names** [`get_relay`](cargo.md#command-get_relay) · [`take_from_storage`](cargo.md#command-take_from_storage)
+
 ## Command get_dock_services
 
 `observe` scope · `read` effect · 10 s budget
 
 No arguments.
+
+**Partial result** `point_id`, `point_type_id`, `services`, `fuel_types`
+
+**Possible game errors** `not_docked`
+
+**Related names** [`dock`](nav.md#command-dock) · [`list_dock_hold`](cargo.md#command-list_dock_hold) · [`refuel_at_dock`](cargo.md#command-refuel_at_dock) · [`take_from_dock`](cargo.md#command-take_from_dock)
 
 ## Command get_relay
 
@@ -51,6 +73,10 @@ No arguments.
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
 
+**Partial result** `ball_id`, `online`, `in_reach`
+
+**Related names** [`buy_lenses`](cargo.md#command-buy_lenses) · [`put_in_storage`](cargo.md#command-put_in_storage) · [`sell_feral_data`](cargo.md#command-sell_feral_data)
+
 ## Command get_trader
 
 `observe` scope · `read` effect · 10 s budget
@@ -60,6 +86,8 @@ No arguments.
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Return path** `ball_id`, `access_range`, `distance`, `for_sale`, `wanted`, `wealth`
 
 ## Command jettison
 
@@ -72,6 +100,14 @@ No arguments.
 | `item_id` | `int` | `0` | `minimum=0` |
 | `item_ids` | `list[int]` | Omit | `max_items=200`, `unique=true` |
 
+**Return path** `issued`, `pending`, `item_id`
+
+**Return path** `issued`, `pending`, `item_ids`
+
+**Possible game errors** `unknown_item`, `not_jettisoned`
+
+**Related names** [`loot`](cargo.md#command-loot) · [`stack_all`](cargo.md#command-stack_all)
+
 ## Command launch_item
 
 `build` scope · `act` effect · 10 s budget
@@ -83,6 +119,12 @@ No arguments.
 | `item_id` | `int` | Required | — |
 | `target_id` | `int` | `0` | — |
 
+**Return path** `launched`, `item_id`, `type_id`, `type_name`, `creation_id`, `message`
+
+**Possible game errors** `unknown_item`, `not_launchable`, `needs_target`
+
+**Related names** [`deploy`](ship.md#command-deploy) · [`list_cast_targets`](nav.md#command-list_cast_targets) · [`list_nearby`](nav.md#command-list_nearby)
+
 ## Command list_cargo
 
 `observe` scope · `read` effect · 10 s budget
@@ -90,6 +132,12 @@ No arguments.
 **Declared conditions** `SHIP`
 
 No arguments.
+
+**Return path** `items`, `containers`
+
+**Inside `items[]`** `item_id`, `type_id`, `type_name`, `quantity`, `unit`, `volume`, `is_fuel`, `container_id`
+
+**Related names** [`loot`](cargo.md#command-loot)
 
 ## Command list_container
 
@@ -101,6 +149,10 @@ No arguments.
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
 
+**Return path** `ball_id`, `items`
+
+**Related names** [`loot`](cargo.md#command-loot) · [`take_from_container`](cargo.md#command-take_from_container)
+
 ## Command list_dock_hold
 
 `observe` scope · `read` effect · 10 s budget
@@ -108,6 +160,10 @@ No arguments.
 **Declared conditions** `DOCK_HOLD`
 
 No arguments.
+
+**Return path** `items`
+
+**Related names** [`take_from_dock`](cargo.md#command-take_from_dock)
 
 ## Command list_storage
 
@@ -119,6 +175,8 @@ No arguments.
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
 
+**Return path** `ball_id`, `kind`, `items`
+
 ## Command loot
 
 `cargo` scope · `act` effect · 10 s budget
@@ -128,6 +186,12 @@ No arguments.
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Partial result** `issued`, `ball_id`, `contents`, `taken`, `cargo_full`, `prompt_id`
+
+**Possible game errors** `unknown_object`, `not_lootable`, `too_far`
+
+**Related names** [`answer_prompt`](prompts.md#command-answer_prompt) · [`approach`](nav.md#command-approach) · [`list_cargo`](cargo.md#command-list_cargo)
 
 ## Command move_to_container
 
@@ -141,6 +205,12 @@ No arguments.
 | `container_id` | `int` | Required | — |
 | `quantity` | `float` | `0` | `minimum=0` |
 
+**Partial result** `moved`, `item_id`, `container_id`, `container`, `quantity`
+
+**Possible game errors** `unknown_item`, `unknown_container`, `already_there`, `bad_quantity`, `does_not_fit`
+
+**Related names** [`list_cargo`](cargo.md#command-list_cargo)
+
 ## Command put_in_storage
 
 `cargo` scope · `act` effect · 25 s budget · **Wallet may be required**
@@ -153,6 +223,12 @@ No arguments.
 | `item_id` | `int` | Required | — |
 | `quantity` | `float` | `0` | `minimum=0` |
 
+**Return path** `issued`, `pending`, `ball_id`, `type_id`, `quantity`, `stored`
+
+**Possible game errors** `unknown_item`, `refused`, `not_stored`
+
+**Related names** [`list_game_messages`](messages.md#command-list_game_messages)
+
 ## Command refuel_at_dock
 
 `ship` scope · `act` effect · 40 s budget
@@ -161,6 +237,12 @@ No arguments.
 |---|---|---|---|
 | `type_id` | `int` | `0` | — |
 | `amount` | `int` | `0` | `minimum=0` |
+
+**Return path** `issued`, `pending`, `type_id`, `fuel`, `fuel_capacity`
+
+**Possible game errors** `not_docked`, `no_refueling`, `wrong_fuel`, `tank_full`, `not_refuelled`
+
+**Related names** [`berth`](nav.md#command-berth) · [`dock`](nav.md#command-dock)
 
 ## Command repackage_item
 
@@ -174,6 +256,10 @@ No arguments.
 | `confirm` | `bool` | `false` | — |
 | `destroy_upgrades` | `bool` | `false` | — |
 
+**Return path** `repackaged`, `item_id`, `type_name`
+
+**Possible game errors** `unknown_item`, `not_offered`, `damaged`, `confirm_needed`, `destroys_upgrades`
+
 ## Command sell_feral_data
 
 `cargo` scope · `value` effect · 25 s budget
@@ -184,6 +270,12 @@ No arguments.
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
 | `quantity` | `int` | Required | `minimum=1` |
+
+**Return path** `issued`, `pending`, `sold`, `feral_data_held`, `wallet`
+
+**Possible game errors** `not_enough`, `not_sold`
+
+**Related names** [`get_relay`](cargo.md#command-get_relay)
 
 ## Command sell_to_trader
 
@@ -197,6 +289,12 @@ No arguments.
 | `type_id` | `int` | Required | — |
 | `quantity` | `int` | Required | `minimum=1` |
 
+**Return path** `issued`, `pending`, `type_id`, `sold`
+
+**Possible game errors** `not_wanted`, `not_enough`, `not_sold`
+
+**Related names** [`get_trader`](cargo.md#command-get_trader)
+
 ## Command split_stack
 
 `cargo` scope · `act` effect · 10 s budget
@@ -208,6 +306,12 @@ No arguments.
 | `item_id` | `int` | Required | — |
 | `quantity` | `float` | Required | `minimum=0` |
 
+**Return path** `split`, `pending`, `item_id`, `left`, `new_item_id`, `quantity`, `unit`
+
+**Possible game errors** `unknown_item`, `not_split`, `cannot_split`
+
+**Related names** [`put_in_storage`](cargo.md#command-put_in_storage)
+
 ## Command stack_all
 
 `cargo` scope · `act` effect · 10 s budget
@@ -218,6 +322,10 @@ No arguments.
 |---|---|---|---|
 | `ball_id` | `int` | `0` | `minimum=0` |
 
+**Return path** `issued`, `pending`, `stacks_before`, `stacks_after`, `still_split`
+
+**Related names** [`loot`](cargo.md#command-loot)
+
 ## Command take
 
 `cargo` scope · `act` effect · 10 s budget
@@ -227,6 +335,12 @@ No arguments.
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Return path** `issued`, `pending`, `ball_id`, `type_name`
+
+**Possible game errors** `unknown_object`, `not_takeable`, `too_far`, `too_hot`
+
+**Related names** [`list_cargo`](cargo.md#command-list_cargo) · [`list_prompts`](prompts.md#command-list_prompts) · [`loot`](cargo.md#command-loot) · [`start_mining`](mining.md#command-start_mining)
 
 ## Command take_from_container
 
@@ -240,6 +354,12 @@ No arguments.
 | `item_id` | `int` | Required | — |
 | `quantity` | `int` | `0` | `minimum=0` |
 
+**Partial result** `issued`, `pending`, `ball_id`, `taken`
+
+**Possible game errors** `unknown_item`, `bad_quantity`, `does_not_fit`
+
+**Related names** [`list_cargo`](cargo.md#command-list_cargo) · [`loot`](cargo.md#command-loot)
+
 ## Command take_from_dock
 
 `cargo` scope · `act` effect · 10 s budget
@@ -249,6 +369,12 @@ No arguments.
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `item_id` | `int` | `0` | — |
+
+**Return path** `issued`, `pending`
+
+**Possible game errors** `unknown_item`
+
+**Related names** [`dock`](nav.md#command-dock)
 
 ## Command take_from_storage
 
@@ -262,3 +388,9 @@ No arguments.
 | `item_id` | `int` | `0` | — |
 | `type_id` | `int` | `0` | — |
 | `quantity` | `float` | `0` | `minimum=0` |
+
+**Return path** `issued`, `pending`, `ball_id`, `type_id`, `quantity`, `in_cargo`
+
+**Possible game errors** `no_stack`, `unknown_item`
+
+**Related names** [`list_storage`](cargo.md#command-list_storage)

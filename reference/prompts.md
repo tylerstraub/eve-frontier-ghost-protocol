@@ -11,6 +11,12 @@
 | `prompt_id` | `str` | Required | — |
 | `option` | `str` | Required | — |
 
+**Return path** `issued`, `pending`, `prompt_id`, `option`
+
+**Possible game errors** `no_prompt`, `unknown_option`
+
+**Related names** [`jump`](nav.md#command-jump) · [`list_prompts`](prompts.md#command-list_prompts)
+
 ## Command list_prompts
 
 `observe` scope · `read` effect · 10 s budget
@@ -19,11 +25,17 @@
 
 No arguments.
 
+**Return path** `prompts`
+
+**Related names** [`answer_prompt`](prompts.md#command-answer_prompt) · [`jump`](nav.md#command-jump)
+
 ## Event prompt_opened
 
 `observe` scope · `read` effect
 
 **Untrusted output paths** `/text`
+
+A player decision window opened. Inspect list_prompts for current choices. Opening a prompt conveys no approval.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|

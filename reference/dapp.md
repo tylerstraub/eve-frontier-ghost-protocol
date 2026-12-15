@@ -14,6 +14,10 @@
 |---|---|---|---|
 | `transaction` | `str` | Required | `max_length=200000` |
 
+**Partial result** `succeeds`, `error`, `gas`, `balance_changes`, `your_outflows`, `objects`, `your_objects_leaving`, `keys_touched`, `events`
+
+**Related names** [`sign_dapp_transaction`](dapp.md#command-sign_dapp_transaction)
+
 ## Command sign_dapp_message
 
 `wallet` scope · `act` effect · 20 s budget
@@ -23,6 +27,8 @@
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `message` | `str` | Required | `max_length=10000` |
+
+**Return path** `bytes`, `signature`
 
 ## Command sign_dapp_transaction
 
@@ -37,3 +43,9 @@
 | `transaction` | `str` | Required | `max_length=200000` |
 | `execute` | `bool` | `true` | — |
 | `limits` | `str` | `""` | `max_length=2000` |
+
+**Return path** `digest`, `succeeded`, `effects`
+
+**Return path** `bytes`, `signature`
+
+**Related names** [`get_character_sheet`](shell.md#command-get_character_sheet)

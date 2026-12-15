@@ -10,6 +10,8 @@
 
 No arguments.
 
+**Return path** `issued`, `pending`
+
 ## Command clear_spent_charges
 
 `ship` scope · `act` effect · 10 s budget
@@ -20,6 +22,12 @@ No arguments.
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
 
+**Return path** `issued`, `pending`, `module_id`
+
+**Possible game errors** `offline`, `nothing_spent`
+
+**Related names** [`list_charges`](ship.md#command-list_charges)
+
 ## Command deploy
 
 `ship` scope · `act` effect · 10 s budget
@@ -29,6 +37,12 @@ No arguments.
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
+
+**Return path** `issued`, `pending`, `module_id`, `deployed`
+
+**Possible game errors** `empty`
+
+**Related names** [`list_charges`](ship.md#command-list_charges) · [`load_charge`](ship.md#command-load_charge)
 
 ## Command detach_section
 
@@ -42,6 +56,12 @@ No arguments.
 | `connector_id` | `int` | Required | — |
 | `confirm` | `bool` | `false` | — |
 
+**Partial result** `detached`, `sections_leaving`, `modules_leaving`, `groups_lost`, `links_cut`
+
+**Possible game errors** `refused`
+
+**Related names** [`merge_section`](nav.md#command-merge_section)
+
 ## Command get_room_ammo
 
 `observe` scope · `read` effect · 10 s budget
@@ -52,6 +72,8 @@ No arguments.
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
 
+**Return path** `module_id`, `current`, `choices`
+
 ## Command get_ship_stats
 
 `observe` scope · `read` effect · 10 s budget
@@ -59,6 +81,10 @@ No arguments.
 **Declared conditions** `SHIP`
 
 No arguments.
+
+**Return path** `sections`
+
+**Related names** [`get_vitals`](ship.md#command-get_vitals)
 
 ## Command get_transponder_mode
 
@@ -70,6 +96,12 @@ No arguments.
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
 
+**Return path** `module_id`, `channel`, `code`, `channels`
+
+**Possible game errors** `no_ability`
+
+**Related names** [`activate_module`](combat.md#command-activate_module)
+
 ## Command get_vitals
 
 `observe` scope · `read` effect · 10 s budget
@@ -77,6 +109,16 @@ No arguments.
 **Declared conditions** `SHIP`
 
 No arguments.
+
+**Partial result** `docked_point_id`, `berth_host_id`, `warping`, `warp_scrambled`, `scrambler`, `fuel`, `fuel_capacity`, `fuel_offline`, `fuel_offline_capacity`, `fuel_tanks`, `fuel_burn_per_minute`, `fuel_minutes_left`, `warp_burn_per_second`, `shield`, `shield_max`, `armor`, `armor_max`, `hull_hp`, `hull_damage`, `capacitor`, `capacitor_capacity`, `power_load`, `power_output`, `engine_output`, `engine_output_max`, `fuel_energy_rating`, `cargo_used`, `cargo_capacity`
+
+**Inside `fuel_tanks[]`** `module_id`, `type_id`, `fuel`, `capacity`, `online`
+
+**Inside `scrambler`** `ball_id`, `distance`, `position`
+
+**Possible game errors** `no_ship`
+
+**Related names** [`set_module_online`](ship.md#command-set_module_online)
 
 ## Command install_exterior_module
 
@@ -93,6 +135,12 @@ No arguments.
 | `level` | `int` | Required | — |
 | `facing` | `str` | Required | — |
 | `quarter_turns` | `int` | `0` | `minimum=0`, `maximum=3` |
+
+**Partial result** `issued`, `item_id`
+
+**Possible game errors** `bad_facing`, `not_an_exterior_module`, `no_fit`
+
+**Related names** [`list_exterior_spots`](ship.md#command-list_exterior_spots) · [`list_modules`](ship.md#command-list_modules) · [`press_key`](api.md#command-press_key)
 
 ## Command install_module
 
@@ -111,6 +159,12 @@ No arguments.
 | `tip_x` | `int` | `0` | — |
 | `tip_y` | `int` | `0` | — |
 
+**Partial result** `issued`, `item_id`
+
+**Possible game errors** `not_an_interior_module`, `no_fit`
+
+**Related names** [`list_fit_spots`](ship.md#command-list_fit_spots) · [`list_modules`](ship.md#command-list_modules) · [`press_key`](api.md#command-press_key)
+
 ## Command link_modules
 
 `ship` scope · `act` effect · 10 s budget
@@ -123,6 +177,10 @@ No arguments.
 | `target_id` | `int` | Required | — |
 | `swap_off` | `int` | `0` | `minimum=0` |
 
+**Partial result** `committed`, `linked`, `link`
+
+**Related names** [`list_module_links`](ship.md#command-list_module_links)
+
 ## Command list_abilities
 
 `observe` scope · `read` effect · 10 s budget
@@ -130,6 +188,14 @@ No arguments.
 **Declared conditions** `SHIP`
 
 No arguments.
+
+**Return path** `ship_powered`, `modules`
+
+**Inside `modules[]`** `module_id`, `type_id`, `name`, `online`, `active`, `cooldown`, `slot_mode`, `fire_mode`, `auto_fire`, `carried_by`, `abilities`
+
+**Inside `modules[].abilities[]`** `ability`, `usable`, `commands`
+
+**Related names** [`activate_module`](combat.md#command-activate_module) · [`cast_abort`](nav.md#command-cast_abort) · [`cast_commit`](nav.md#command-cast_commit) · [`cast_plot`](nav.md#command-cast_plot) · [`deactivate_module`](combat.md#command-deactivate_module) · [`deploy`](ship.md#command-deploy) · [`directional_scan`](scan.md#command-directional_scan) · [`fire_weapon`](combat.md#command-fire_weapon) · [`get_cast_quote`](nav.md#command-get_cast_quote) · [`get_cast_status`](nav.md#command-get_cast_status) · [`list_cast_targets`](nav.md#command-list_cast_targets) · [`set_module_online`](ship.md#command-set_module_online) · [`start_mining`](mining.md#command-start_mining)
 
 ## Command list_charges
 
@@ -140,6 +206,12 @@ No arguments.
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
+
+**Partial result** `module_id`, `loaded`, `available`, `rack`
+
+**Inside `rack`** `slots`, `slots_used`, `capacity_m3`, `volume_used_m3`, `units`, `swap_worn`
+
+**Inside `rack.units[]`** `item_id`, `type_id`, `type_name`, `health`, `spent`, `turret_id`
 
 ## Command list_exterior_spots
 
@@ -152,6 +224,12 @@ No arguments.
 | `item_id` | `int` | Required | — |
 | `section_id` | `int` | `0` | `minimum=0` |
 | `offset` | `int` | `0` | `minimum=0` |
+
+**Return path** `item_id`, `count`, `spots`
+
+**Possible game errors** `not_an_exterior_module`
+
+**Related names** [`install_exterior_module`](ship.md#command-install_exterior_module)
 
 ## Command list_fit_spots
 
@@ -167,6 +245,12 @@ No arguments.
 | `offset` | `int` | `0` | `minimum=0` |
 | `tipped` | `bool` | `false` | — |
 
+**Partial result** `item_id`, `count`, `levels`, `spots`
+
+**Possible game errors** `not_an_interior_module`
+
+**Related names** [`install_module`](ship.md#command-install_module) · [`move_module`](ship.md#command-move_module)
+
 ## Command list_hardpoints
 
 `observe` scope · `read` effect · 10 s budget
@@ -176,6 +260,12 @@ No arguments.
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `item_id` | `int` | Required | — |
+
+**Compatibility** This build raises removed. For hull mounting positions see list_exterior_spots.
+
+**Possible game errors** `removed`
+
+**Related names** [`list_exterior_spots`](ship.md#command-list_exterior_spots)
 
 ## Command list_module_links
 
@@ -187,6 +277,12 @@ No arguments.
 |---|---|---|---|
 | `source_id` | `int` | `0` | `minimum=0` |
 
+**Return path** `modules`
+
+**Possible game errors** `unknown_module`
+
+**Related names** [`link_modules`](ship.md#command-link_modules) · [`unlink_modules`](ship.md#command-unlink_modules)
+
 ## Command list_modules
 
 `observe` scope · `read` effect · 10 s budget
@@ -195,11 +291,21 @@ No arguments.
 
 No arguments.
 
+**Return path** `modules`
+
+**Related names** [`activate_module`](combat.md#command-activate_module) · [`get_vitals`](ship.md#command-get_vitals) · [`list_dock_ports`](nav.md#command-list_dock_ports) · [`list_exterior_spots`](ship.md#command-list_exterior_spots) · [`list_fit_spots`](ship.md#command-list_fit_spots) · [`set_module_online`](ship.md#command-set_module_online)
+
 ## Command list_sections
 
 `observe` scope · `read` effect · 10 s budget
 
 No arguments.
+
+**Return path** `sections`, `section_count`, `interior_modules`, `exterior_modules`, `exterior_limit`
+
+**Possible game errors** `no_ship`
+
+**Related names** [`deliver_section`](industry.md#command-deliver_section) · [`dock`](nav.md#command-dock)
 
 ## Command load_charge
 
@@ -212,6 +318,12 @@ No arguments.
 | `module_id` | `int` | Required | — |
 | `type_id` | `int` | Required | — |
 
+**Return path** `issued`, `pending`, `module_id`, `type_id`
+
+**Possible game errors** `not_available`
+
+**Related names** [`list_charges`](ship.md#command-list_charges)
+
 ## Command load_turret_from_rack
 
 `ship` scope · `act` effect · 10 s budget
@@ -221,6 +333,10 @@ No arguments.
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
+
+**Return path** `issued`, `pending`, `module_id`, `rack_id`
+
+**Possible game errors** `not_held_empty`
 
 ## Command move_module
 
@@ -239,6 +355,12 @@ No arguments.
 | `tip_x` | `int` | `0` | — |
 | `tip_y` | `int` | `0` | — |
 
+**Return path** `issued`, `module_id`
+
+**Possible game errors** `not_an_interior_module`, `no_fit`, `refused`
+
+**Related names** [`list_fit_spots`](ship.md#command-list_fit_spots) · [`list_modules`](ship.md#command-list_modules)
+
 ## Command refuel
 
 `ship` scope · `act` effect · 10 s budget
@@ -251,6 +373,10 @@ No arguments.
 | `amount` | `int` | `0` | `minimum=0` |
 | `type_id` | `int` | `0` | `minimum=0` |
 
+**Partial result** `issued`, `pending`, `requested`, `amount`, `loads`
+
+**Possible game errors** `no_ship`, `unknown_item`, `not_fuel`, `other_fuel`, `tank_full`
+
 ## Command rename_ship
 
 `ship` scope · `act` effect · 10 s budget
@@ -258,6 +384,10 @@ No arguments.
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `name` | `str` | Required | `max_length=20` |
+
+**Return path** `issued`, `pending`, `name`
+
+**Possible game errors** `empty_name`, `too_long`
 
 ## Command self_destruct
 
@@ -268,6 +398,12 @@ No arguments.
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `confirm` | `bool` | Required | — |
+
+**Return path** `issued`, `pending`
+
+**Possible game errors** `not_confirmed`
+
+**Related names** [`get_respawn_state`](respawn.md#command-get_respawn_state)
 
 ## Command set_module_online
 
@@ -280,6 +416,14 @@ No arguments.
 | `module_id` | `int` | Required | — |
 | `online` | `bool` | `true` | — |
 
+**Return path** `issued`, `changed`, `module_id`, `online`
+
+**Return path** `issued`, `changed`, `pending`, `module_id`, `online`
+
+**Possible game errors** `carried`, `no_switch`
+
+**Related names** [`list_modules`](ship.md#command-list_modules)
+
 ## Command set_room_ammo
 
 `ship` scope · `act` effect · 10 s budget
@@ -291,6 +435,12 @@ No arguments.
 | `module_id` | `int` | Required | — |
 | `type_id` | `int` | Required | — |
 
+**Return path** `issued`, `pending`, `module_id`, `type_id`
+
+**Possible game errors** `already_set`, `not_a_choice`
+
+**Related names** [`get_room_ammo`](ship.md#command-get_room_ammo)
+
 ## Command set_root_section
 
 `ship` scope · `act` effect · 10 s budget
@@ -301,6 +451,12 @@ No arguments.
 |---|---|---|---|
 | `section_id` | `int` | Required | — |
 
+**Return path** `root`, `name`
+
+**Possible game errors** `unknown_section`, `already_root`, `refused`
+
+**Related names** [`list_sections`](ship.md#command-list_sections)
+
 ## Command set_ship_power
 
 `ship` scope · `act` effect · 10 s budget
@@ -310,6 +466,12 @@ No arguments.
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `on` | `bool` | Required | — |
+
+**Return path** `issued`, `changed`, `on`
+
+**Return path** `issued`, `changed`, `pending`, `on`
+
+**Related names** [`list_abilities`](ship.md#command-list_abilities) · [`list_modules`](ship.md#command-list_modules) · [`set_module_online`](ship.md#command-set_module_online)
 
 ## Command set_transponder_mode
 
@@ -323,6 +485,12 @@ No arguments.
 | `channel` | `str` | Required | — |
 | `code` | `str` | `""` | — |
 
+**Return path** `issued`, `pending`, `module_id`, `channel`, `code`
+
+**Possible game errors** `no_ability`, `unknown_channel`
+
+**Related names** [`get_transponder_mode`](ship.md#command-get_transponder_mode)
+
 ## Command show_info
 
 `observe` scope · `read` effect · 10 s budget
@@ -334,6 +502,12 @@ No arguments.
 | `ball_id` | `int` | `0` | — |
 | `storage_id` | `int` | `0` | `minimum=0` |
 
+**Partial result** `title`, `type_id`, `item_id`, `description`, `attributes`, `properties`, `memories`
+
+**Possible game errors** `one_target`, `not_yours`, `not_in_space`, `unknown_object`, `unknown_type`
+
+**Related names** [`list_nearby`](nav.md#command-list_nearby) · [`list_ships`](nav.md#command-list_ships) · [`list_storage`](cargo.md#command-list_storage)
+
 ## Command swap_worn_charges
 
 `ship` scope · `act` effect · 10 s budget
@@ -344,6 +518,12 @@ No arguments.
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
 
+**Return path** `issued`, `pending`, `module_id`
+
+**Possible game errors** `unavailable`
+
+**Related names** [`list_charges`](ship.md#command-list_charges)
+
 ## Command uninstall_module
 
 `ship` scope · `act` effect · 10 s budget
@@ -353,6 +533,12 @@ No arguments.
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
+
+**Partial result** `issued`, `module_id`
+
+**Possible game errors** `unknown_module`
+
+**Related names** [`list_modules`](ship.md#command-list_modules)
 
 ## Command unlink_modules
 
@@ -365,6 +551,10 @@ No arguments.
 | `source_id` | `int` | Required | — |
 | `target_id` | `int` | Required | — |
 
+**Partial result** `committed`, `linked`, `link`
+
+**Related names** [`list_module_links`](ship.md#command-list_module_links)
+
 ## Command unload_charge
 
 `ship` scope · `act` effect · 10 s budget
@@ -374,6 +564,14 @@ No arguments.
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
+
+**Return path** `issued`, `pending`, `module_id`, `rack_id`
+
+**Return path** `issued`, `pending`, `module_id`
+
+**Possible game errors** `empty`
+
+**Related names** [`load_turret_from_rack`](ship.md#command-load_turret_from_rack)
 
 ## Command use_item
 
@@ -385,9 +583,17 @@ No arguments.
 |---|---|---|---|
 | `item_id` | `int` | Required | — |
 
+**Return path** `issued`, `pending`, `item_id`
+
+**Possible game errors** `unknown_item`, `not_used`
+
+**Related names** [`get_shell_status`](shell.md#command-get_shell_status)
+
 ## Event fuel_low
 
 `observe` scope · `read` effect
+
+Below 20% fuel, reminders can recur every 120 seconds. The watcher uses a 25% rearm threshold.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -398,6 +604,8 @@ No arguments.
 
 `observe` scope · `read` effect
 
+The loaded count reached zero. Manual unloading can produce the same transition as depletion.
+
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
@@ -406,6 +614,8 @@ No arguments.
 ## Event ship_lost
 
 `observe` scope · `read` effect
+
+The client reports loss once per ship. Discard previous ship-specific observations.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|

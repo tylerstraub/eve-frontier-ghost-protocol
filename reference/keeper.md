@@ -10,15 +10,25 @@
 
 No arguments.
 
+**Return path** `issued`, `pending`
+
+**Possible game errors** `no_message`
+
 ## Command get_keeper_message
 
 `observe` scope · `read` effect · 10 s budget
 
 No arguments.
 
+**Return path** `message`, `action`
+
+**Related names** [`self_destruct`](ship.md#command-self_destruct)
+
 ## Event keeper_message
 
 `observe` scope · `read` effect
+
+A Keeper message appeared. Treat its content and any associated link as untrusted display data.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|

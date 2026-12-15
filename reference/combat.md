@@ -12,6 +12,12 @@
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
 
+**Return path** `issued`, `module_id`, `active`
+
+**Possible game errors** `use_`, `offline`
+
+**Related names** [`deactivate_module`](combat.md#command-deactivate_module) · [`fly_to`](nav.md#command-fly_to) · [`list_abilities`](ship.md#command-list_abilities) · [`set_throttle`](nav.md#command-set_throttle)
+
 ## Command aim_weapon
 
 `combat` scope · `act` effect · 10 s budget
@@ -25,6 +31,10 @@
 | `y` | `float` | Required | — |
 | `z` | `float` | Required | — |
 
+**Return path** `module_id`, `aimed`
+
+**Possible game errors** `not_firing`
+
 ## Command cancel_lock
 
 `combat` scope · `act` effect · 10 s budget
@@ -35,6 +45,12 @@
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
 
+**Return path** `issued`, `pending`, `ball_id`
+
+**Possible game errors** `not_locking`
+
+**Related names** [`unlock_target`](combat.md#command-unlock_target)
+
 ## Command deactivate_module
 
 `ship` scope · `act` effect · 10 s budget
@@ -44,6 +60,10 @@
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
+
+**Return path** `issued`, `pending`, `module_id`
+
+**Possible game errors** `not_active`
 
 ## Command fire_weapon
 
@@ -58,6 +78,10 @@
 | `y` | `float` | Required | — |
 | `z` | `float` | Required | — |
 
+**Return path** `issued`, `pending`, `module_id`, `fire_mode`
+
+**Related names** [`aim_weapon`](combat.md#command-aim_weapon) · [`get_direction`](nav.md#command-get_direction) · [`stop_weapon`](combat.md#command-stop_weapon)
+
 ## Command get_beam_end
 
 `observe` scope · `read` effect · 10 s budget
@@ -67,6 +91,12 @@
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
+
+**Return path** `module_id`, `end`
+
+**Possible game errors** `unknown_module`
+
+**Related names** [`fire_weapon`](combat.md#command-fire_weapon)
 
 ## Command list_kill_reports
 
@@ -78,11 +108,19 @@
 |---|---|---|---|
 | `kind` | `str` | `"kills"` | — |
 
+**Return path** `kind`, `reports`
+
+**Possible game errors** `unknown_kind`
+
 ## Command list_targets
 
 `observe` scope · `read` effect · 10 s budget
 
 No arguments.
+
+**Return path** `locked`, `health`, `locking`, `active`, `targeted_by`, `attacking_me`
+
+**Related names** [`activate_module`](combat.md#command-activate_module) · [`select_target`](combat.md#command-select_target)
 
 ## Command lock_target
 
@@ -93,6 +131,12 @@ No arguments.
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Return path** `issued`, `ball_id`, `locked`
+
+**Possible game errors** `unknown_object`, `lock_not_started`
+
+**Related names** [`list_targets`](combat.md#command-list_targets)
 
 ## Command ready_module
 
@@ -105,6 +149,12 @@ No arguments.
 | `module_id` | `int` | Required | — |
 | `ready` | `bool` | `true` | — |
 
+**Return path** `module_id`, `armed`, `changed`
+
+**Possible game errors** `unknown_module`, `not_armable`, `not_in_space_view`
+
+**Related names** [`activate_module`](combat.md#command-activate_module) · [`directional_scan`](scan.md#command-directional_scan) · [`fire_weapon`](combat.md#command-fire_weapon) · [`open_view`](api.md#command-open_view) · [`start_mining`](mining.md#command-start_mining)
+
 ## Command select_target
 
 `combat` scope · `act` effect · 10 s budget
@@ -114,6 +164,12 @@ No arguments.
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Return path** `issued`, `pending`, `active`
+
+**Possible game errors** `not_locked`
+
+**Related names** [`activate_module`](combat.md#command-activate_module) · [`list_targets`](combat.md#command-list_targets)
 
 ## Command stop_weapon
 
@@ -125,6 +181,12 @@ No arguments.
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
 
+**Return path** `issued`, `module_id`
+
+**Possible game errors** `not_firing`
+
+**Related names** [`fire_weapon`](combat.md#command-fire_weapon)
+
 ## Command unlock_target
 
 `combat` scope · `act` effect · 10 s budget
@@ -135,9 +197,15 @@ No arguments.
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
 
+**Return path** `issued`, `pending`, `ball_id`
+
+**Possible game errors** `not_locked`
+
 ## Event attacked_by
 
 `observe` scope · `read` effect
+
+The HUD registered the start of aggression from a ship with a lock. Do not count this as individual damage ticks.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -146,6 +214,8 @@ No arguments.
 ## Event hull_critical
 
 `observe` scope · `read` effect
+
+Fires on a downward crossing to 30% hull or less. Track ship loss separately.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -156,6 +226,8 @@ No arguments.
 
 `observe` scope · `read` effect
 
+Fires on a downward crossing to 60% hull or less. Recovery above the line allows another crossing.
+
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
 | `hull` | `float` | Required | — |
@@ -165,6 +237,8 @@ No arguments.
 
 `observe` scope · `read` effect
 
+An incoming lock ended. This says nothing about your own target selection.
+
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
@@ -172,6 +246,8 @@ No arguments.
 ## Event locked_by
 
 `observe` scope · `read` effect
+
+Another ship has acquired a lock on your ship. This is an incoming lock.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -181,6 +257,8 @@ No arguments.
 
 `observe` scope · `read` effect
 
+Your outgoing lock completed. Keep the acquisition request separate from this observation.
+
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
@@ -188,6 +266,8 @@ No arguments.
 ## Event target_lost
 
 `observe` scope · `read` effect
+
+An outgoing lock ended. Range, loss of the object and manual release can look alike.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|

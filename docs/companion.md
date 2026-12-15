@@ -1,0 +1,43 @@
+# Ghosts, the companion and Chista
+
+[Home](../README.md) · [MCP tools](mcp.md) · [Ghost commands](../reference/ghosts.md)
+
+**Static evidence · Windows build 3847335.** The game package and companion help describe several distinct ways to interact with the same command system. No character creation, fleet launch, model execution or pairing was tested.
+
+## Four names that are easy to confuse
+
+| Name | Evidence in this build |
+| --- | --- |
+| Ghost Protocol | The local game interface and bundled CLI/MCP companion. |
+| Ghost | An additional pilot on the same account with its own progression, ship and cargo. Creation and program approval are separate player decisions. |
+| Army of One / Swarm | Names associated with the companion's multi-character interfaces. The Windows files `armyofone.exe`, `swarm.exe` and `ghostprotocol.exe` have identical SHA-256 digests in this build. The launch name or arguments may still select different behavior. |
+| Chista | The in-game shipmind. Its internal game bridge imports the client command registry and applies a separate allowlist. |
+
+### Discovering eligibility
+
+[`list_ghost_starts`](../reference/ghosts.md#command-list_ghost_starts) is a read. Look for `can_create` and `why_not`, starting modes and regions, current count and daily limits. Read the limits from the current response. The entire group can be hidden when Ghost Access is unavailable.
+
+[`create_ghost`](../reference/ghosts.md#command-create_ghost) is a character action. The preview offers `creche` and `solo`. The confirmation text describes the name as permanent. The player has up to 60 seconds to confirm, within a longer command budget. Distinguish `created`, `declined` and `no_answer`. A timeout at the transport layer is different from receiving `no_answer`. Check the roster before considering another request. Creating a Ghost does not approve a program to operate it.
+
+### Fleet state versus game state
+
+Companion help describes a local Windows prototype with a supervisor and workers. The approved roster can include stopped Ghosts. A listed Ghost may still need a player decision or may not be ready. The help distinguishes running clients, approved identities and a currently selected character.
+
+- Route each read to the intended character. Keep state separate even when two characters are in the same system.
+- The fleet help describes concurrent observers and a single writer per Ghost. A replacement instance needs a new claim. Never carry an old claim across a restart.
+- `ghosts_wait` has a generation and cursor. A changed generation or reported gap calls for reconciliation. [Ordinary game events](events.md) have different recovery semantics.
+- Task memory, procedures and peer messages are named as capabilities. A stored message is data. Neither a message nor a capability setting grants player approval.
+
+### The shipmind's narrower bridge
+
+The internal bridge declares these twelve default command names. The list is a default argument to an internal call path. It cannot establish which commands Chista actually uses in a given session.
+
+| Area | Names |
+| --- | --- |
+| Ship and modules | `get_ship_state`, `get_vitals`, `list_modules`, `list_abilities`, `set_module_online` |
+| Navigation and sensing | `list_landmarks`, `list_known_systems`, `list_overview`, `directional_scan` |
+| Industry and objectives | `list_industry`, `list_recipes`, `list_objectives` |
+
+The bridge checks the allowed names and validates arguments and conditions. It rejects detached commands and commands requiring caller context. The list includes actions. External pairing scopes must be evaluated independently.
+
+The package also includes a Chista model file, a local model runtime and internal perception logic that considers the camera. This does not establish an external camera-pose command. The companion separately describes `pilot_task`, `pilot_task_status` and `pilot_task_stop` for a built-in pilot using the program's pairing. We have not verified that this task interface and shipmind chat share a model process, conversation history or memory.

@@ -12,6 +12,8 @@ Suppose you want a panel showing your ship, its attitude and a nearby landmark. 
 | [list_landmarks](../reference/nav.md#command-list_landmarks) | System ID, then a landmark's `ball_id`, `position` and `distance` | The system differs from the ship sample or is still loading. |
 | [get_direction](../reference/nav.md#command-get_direction) | `direction`, `centre_distance`, surface `distance` and `angle_off_nose` | The object ID has gone stale. Refresh the landmark list. |
 
+Try the [offline example](results.md) to see how a missing field differs from an explicit false value and how a gap invalidates a contact count.
+
 ### Example argument objects
 
 These illustrate the command and arguments portion of a call. They omit connection details and credentials. They are not complete RPC requests.

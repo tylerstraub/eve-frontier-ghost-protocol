@@ -10,11 +10,19 @@
 |---|---|---|---|
 | `only_available` | `bool` | `false` | — |
 
+**Partial result** `situation`, `commands`
+
+**Inside `commands[]`** `name`, `group`, `scope`, `available`, `reason`, `message`, `wallet_when`, `wallet_fix`
+
 ## Command clear_lines
 
 `ui` scope · `act` effect · 10 s budget
 
 No arguments.
+
+**Return path** `removed`
+
+**Related names** [`draw_line`](api.md#command-draw_line)
 
 ## Command draw_line
 
@@ -33,11 +41,21 @@ No arguments.
 | `seconds` | `float` | `2.0` | `minimum=0.05`, `maximum=30.0` |
 | `key` | `str` | `""` | `max_length=64` |
 
+**Return path** `key`, `seconds`
+
+**Possible game errors** `debug_lines_off`
+
+**Related names** [`get_collision_shapes`](nav.md#command-get_collision_shapes) · [`get_ship_state`](nav.md#command-get_ship_state)
+
 ## Command get_render_off
 
 `observe` scope · `read` effect · 10 s budget
 
 No arguments.
+
+**Return path** `render_off`
+
+**Related names** [`set_render_off`](api.md#command-set_render_off)
 
 ## Command get_view
 
@@ -45,11 +63,17 @@ No arguments.
 
 No arguments.
 
+**Return path** `view`, `tab`
+
 ## Command list_keys
 
 `observe` scope · `read` effect · 10 s budget
 
 No arguments.
+
+**Return path** `keys`
+
+**Related names** [`press_key`](api.md#command-press_key)
 
 ## Command open_view
 
@@ -62,6 +86,12 @@ No arguments.
 | `view` | `str` | Required | `choices=["inflight", "system_view", "starmap_new", "character_sheet"]` |
 | `tab` | `str` | `""` | `choices=["", "character", "shell", "combat_log", "wallet"]` |
 
+**Partial result** `issued`, `pending`, `view`, `tab`
+
+**Possible game errors** `unknown_view`, `unknown_tab`
+
+**Related names** [`press_key`](api.md#command-press_key)
+
 ## Command press_key
 
 `ui` scope · `act` effect · 10 s budget
@@ -70,6 +100,12 @@ No arguments.
 |---|---|---|---|
 | `name` | `str` | Required | — |
 
+**Partial result** `issued`, `pending`, `name`, `view`, `tab`
+
+**Possible game errors** `unknown_key`, `not_reviewed`
+
+**Related names** [`fleet_broadcast`](fleet.md#command-fleet_broadcast) · [`get_view`](api.md#command-get_view) · [`list_keys`](api.md#command-list_keys) · [`list_modules`](ship.md#command-list_modules) · [`open_view`](api.md#command-open_view)
+
 ## Command set_render_off
 
 `ui` scope · `act` effect · 10 s budget
@@ -77,3 +113,5 @@ No arguments.
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `on` | `bool` | Required | — |
+
+**Return path** `render_off`

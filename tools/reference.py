@@ -13,7 +13,25 @@ def code(value):
     return "`" + str(value) + "`"
 
 
-def detail(row):
+def result_notes(note, groups):
+    lines = []
+    if note.get("warning"):
+        lines.extend(["**Compatibility** " + note["warning"], ""])
+    for keys in note.get("key_sets", []):
+        lines.extend(["**Return path** " + ", ".join(map(code, keys)), ""])
+    if note.get("partial_keys"):
+        lines.extend(["**Partial result** " + ", ".join(map(code, note["partial_keys"])), ""])
+    for path, keys in note.get("nested", {}).items():
+        lines.extend(["**Inside " + code(path) + "** " + ", ".join(map(code, keys)), ""])
+    if note.get("game_errors"):
+        lines.extend(["**Possible game errors** " + ", ".join(map(code, note["game_errors"])), ""])
+    if note.get("mentions"):
+        refs = [f"[{code(n)}]({groups[n]}.md#command-{n})" for n in note["mentions"]]
+        lines.extend(["**Related names** " + " · ".join(refs), ""])
+    return lines
+
+
+def detail(row, notes, groups):
     title = row["kind"].title() + " " + row["name"]
     lines = ["## " + title, ""]
     info = [code(row["scope"]) + " scope", code(row["effect"]) + " effect"]
@@ -27,6 +45,8 @@ def detail(row):
     for key, label in (("requires", "Declared conditions"), ("untrusted", "Untrusted output paths")):
         if row.get(key):
             lines.extend(["**" + label + "** " + ", ".join(map(code, row[key])), ""])
+    if row["kind"] == "event":
+        lines.extend([notes["events"][row["name"]], ""])
     if not row["fields"]:
         lines.extend(["No arguments." if row["kind"] == "command" else "No payload fields.", ""])
     else:
@@ -40,6 +60,8 @@ def detail(row):
                       if k not in ("type", "default")]
             lines.append(f'| {code(key)} | {code(field["type"])} | {default} | {", ".join(limits) or "—"} |')
         lines.append("")
+    if row["kind"] == "command":
+        lines.extend(result_notes(notes["commands"][row["name"]], groups))
     return lines
 
 
@@ -61,6 +83,22 @@ def pages():
             raise ValueError(key)
     if [sum(k == kind for k, _ in seen) for kind in ("command", "event")] != [297, 43]:
         raise ValueError("Unexpected entry count")
+    notes = json.loads(DATA.with_name("3847335-notes.json").read_text())
+    groups = {r["name"]: r["group"] for r in rows if r["kind"] == "command"}
+    if notes["build"] != data["build"] or notes["evidence"] != data["evidence"]:
+        raise ValueError("Mismatched evidence")
+    for kind in ("command", "event"):
+        if set(notes[kind + "s"]) != {n for k, n in seen if k == kind}:
+            raise ValueError("Missing or stale notes for " + kind)
+    for name, entry in notes["commands"].items():
+        if not any(entry.get(k) for k in ("key_sets", "partial_keys", "warning")):
+            raise ValueError("No result evidence for " + name)
+        fields = entry.get("key_sets", []) + list(entry.get("nested", {}).values())
+        fields += [entry[k] for k in ("partial_keys", "game_errors") if k in entry]
+        for keys in fields:
+            if not keys or len(keys) != len(set(keys)) or any(
+                    not re.fullmatch("[A-Za-z_][A-Za-z_0-9]*", v) for v in keys):
+                raise ValueError("Invalid key list for " + name)
     note = "Build 3847335 · Static declarations · [How to read the tables](../docs/catalog.md)"
     index = ["# Command and event directory", "", note, "",
              "Find a name on this page, then follow its link for fields and limits. "
@@ -79,7 +117,7 @@ def pages():
             if refs:
                 links += [f"**{kind.title()}s** " + " · ".join(refs), ""]
         for row in entries:
-            lines.extend(detail(row))
+            lines.extend(detail(row, notes, groups))
         yield group + ".md", "\n".join(lines).rstrip() + "\n"
     yield "README.md", "\n".join(index + links).rstrip() + "\n"
 

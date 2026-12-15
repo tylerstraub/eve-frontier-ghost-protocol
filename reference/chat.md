@@ -8,6 +8,8 @@
 
 **Untrusted output paths** `/sender`, `/text`
 
+Includes the sender's own lines. A zero sender_id indicates a system line. Keep player text private and untrusted.
+
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
 | `channel` | `str` | Required | — |

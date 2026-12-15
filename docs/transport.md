@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [First connection](start.md) · [Catalog conventions](catalog.md)
 
+See [choosing an MCP tool layout](mcp.md) for the distinction between a small discovery interface and individually exposed tools.
+
 ## Two ways to reach the same game
 
 The bundled companion advertises a CLI and an MCP server over standard input and output. The Windows game exposes a per-instance named pipe. These are distinct interfaces.

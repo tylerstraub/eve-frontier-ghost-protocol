@@ -12,6 +12,12 @@
 |---|---|---|---|
 | `character_id` | `int` | Required | — |
 
+**Return path** `issued`, `pending`, `character_id`
+
+**Possible game errors** `already_in_game`, `unknown_character`
+
+**Related names** [`get_ship_state`](nav.md#command-get_ship_state)
+
 ## Command list_characters
 
 `observe` scope · `read` effect · 10 s budget
@@ -19,3 +25,7 @@
 **Untrusted output paths** `/characters/*/name`
 
 No arguments.
+
+**Return path** `in_game`, `characters`
+
+**Inside `characters[]`** `character_id`, `name`

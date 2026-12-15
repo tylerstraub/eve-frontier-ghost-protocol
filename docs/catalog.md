@@ -4,6 +4,8 @@
 
 The public reference is an independent interpretation of Windows client build 3847335. We inspected shipped command and event declarations, field annotations, defaults, permission metadata, validation rules and companion help text. No live session supplied this snapshot. The pages omit the game's original descriptions and implementation code.
 
+The [result notes](results.md) explain direct and partial return fields, selected nested keys and possible errors. [Supplemental JSON](../data/3847335-notes.json) is keyed by command or event name. The original declaration snapshot remains unchanged.
+
 ## Evidence levels
 
 | Label | What it means |
