@@ -1,0 +1,37 @@
+name: Documentation correction or observation
+description: Report a build-specific difference or a reproducible finding
+body:
+  - type: markdown
+    attributes:
+      value: Public report. Use fictional data. Omit logs, credentials, identities, locations and game files.
+  - type: input
+    id: environment
+    attributes:
+      label: Game build, platform and game state
+      placeholder: "3847335, Windows, in space"
+    validations:
+      required: true
+  - type: input
+    id: subject
+    attributes:
+      label: Page, command or event
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence
+    attributes:
+      label: Evidence
+      options:
+        - Static declaration
+        - Observed in game
+        - Independent reproduction
+        - Question
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: What did you expect and what did you observe?
+      description: Summarize the smallest safe check and any uncertainty.
+    validations:
+      required: true

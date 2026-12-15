@@ -1,0 +1,32 @@
+# EVE Frontier · Ghost Protocol
+
+**Unofficial community documentation** for the local interface between EVE Frontier and external tools.
+
+[Browse all commands and events](reference/README.md) · [Start here](docs/start.md) · [Download the JSON index](data/3847335.json) · [Report a correction](CONTRIBUTING.md)
+
+> [!IMPORTANT]
+> **Cycle 8 · Stillness 3847335 · December 15, 2026**
+> This first edition describes declarations found in the Windows client before gameplay testing. Pairing, command results and event delivery are unverified. A declaration can be hidden, disabled or unavailable to your character.
+
+## What do you want to do?
+
+| Goal | Start with |
+| --- | --- |
+| Find the companion and understand pairing | [First connection](docs/start.md) |
+| Tell what a program can actually do | [Permissions and effects](docs/permissions.md) |
+| Build an observer or dashboard | [Five useful reads](docs/observer.md) |
+| Locate a landmark or interpret distances | [Coordinates and bearings](docs/space.md) |
+| Keep a nearby-object list current | [Events and resynchronization](docs/events.md) |
+| Connect an MCP client or interpret RPC errors | [Local transport and troubleshooting](docs/transport.md) |
+| Parse the snapshot or check a new build | [Catalog conventions](docs/catalog.md) and [change history](CHANGELOG.md) |
+
+### A useful first question
+
+Which commands are available to this program **right now**? Look up [`available_commands`](reference/api.md#command-available_commands). Its `only_available` option defaults to `false`, so you can see why an operation might be refused. Compare the result with the catalog before exposing tools to an agent.
+
+The snapshot covers **297 commands and 43 events** across 25 groups. Popular starting points include [navigation](reference/nav.md), [ship systems](reference/ship.md), [cargo](reference/cargo.md), [mining](reference/mining.md), [industry](reference/industry.md), [fleet](reference/fleet.md) and [construction](reference/build.md).
+
+> [!WARNING]
+> Five commands in the `observe` scope declare an `act` effect, including `answer_prompt`. Check the [exceptions](docs/permissions.md) before building a read-only integration.
+
+This independent project has no affiliation with or endorsement from Fenris Creations. The game, its names and its assets belong to their respective owners. Check the current in-game terms and [official EVE Frontier news](https://evefrontier.com/en/news). This repository distributes no client files, account data or pairing credentials.

@@ -1,0 +1,26 @@
+# Contributing a finding
+
+The most useful first reports are small, reproducible observations. Please include the client build, platform, current game state, command or event name and what changed. Link the page you are correcting. Specify whether the result is static, observed or independently reproduced.
+
+## Open questions
+
+- Does discovery work at character selection, in space and after reconnecting?
+- Which platforms and companion versions have been tested together?
+- Which commands are hidden rather than returned as unavailable?
+- Which fields are absent during a jump or while berthed?
+- Does the nearby stream need a fresh snapshot after each system change?
+- Do any values follow camera motion independently of ship attitude?
+
+Public issues are searchable. Never include credentials, account or character identifiers, coordinates, chat, pairing files, private paths, raw session logs, command lines containing launch arguments, game files or proprietary code. Use fictional values. Report sensitive issues through the appropriate private support channel.
+
+## Updating a page
+
+Edit hand-written guides in `docs/`. For the reference, change reviewed factual metadata in `data/` and regenerate the pages. Keep old build snapshots intact when adding a newer build. Update the generator's build and count checks, guides and change history together. Record any conflicts between static and live observations.
+
+```sh
+python3 tools/reference.py
+python3 tools/reference.py --check
+git diff --check
+```
+
+The generator uses Python 3.10+ and the standard library. No game, downloads or authentication are needed. Review the rendered diff before submitting it. Keep examples safe to read and easy to reproduce without risking a ship, spending funds or approving a transaction.
