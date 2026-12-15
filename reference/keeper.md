@@ -6,7 +6,7 @@
 
 `observe` scope · `act` effect · 10 s budget
 
-**Declared conditions** `KEEPER_MESSAGE`
+**Declared conditions** [`KEEPER_MESSAGE`](conditions.md#keeper_message)
 
 No arguments.
 

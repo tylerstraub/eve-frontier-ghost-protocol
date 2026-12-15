@@ -33,6 +33,8 @@ No arguments.
 |---|---|---|---|
 | `group_id` | `int` | `0` | `minimum=0` |
 
+`group_id` — Zero includes all groups.
+
 **Partial result** `group`, `income`, `expenses`, `income_segments`, `expense_segments`
 
 ## Command give_money
@@ -90,5 +92,7 @@ No arguments.
 |---|---|---|---|
 | `months_ago` | `int` | `0` | `minimum=0`, `maximum=5` |
 | `limit` | `int` | `50` | `minimum=1`, `maximum=500` |
+
+`months_ago` — Zero uses a rolling 30-day window. Positive values select previous calendar months.
 
 **Return path** `transactions`, `total`

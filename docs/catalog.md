@@ -6,6 +6,8 @@ The public reference is an independent interpretation of Windows client build 38
 
 The [result notes](results.md) explain direct and partial return fields, selected nested keys and possible errors. [Supplemental JSON](../data/3847335-notes.json) is keyed by command or event name. The original declaration snapshot remains unchanged.
 
+See the [condition index](../reference/conditions.md) for the meaning of each check and the [argument guide](availability.md) for related reads and zero values. The [condition data](../data/3847335-conditions.json) records the expected situation names, illustrative refusal reasons, argument links and notes. Source annotations supplied the read names. Their presence does not guarantee that a value is interchangeable across commands.
+
 ## Evidence levels
 
 | Label | What it means |

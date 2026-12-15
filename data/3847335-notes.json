@@ -2711,7 +2711,22 @@
       "mentions": [
         "answer_prompt",
         "jump"
-      ]
+      ],
+      "nested": {
+        "prompts[]": [
+          "prompt_id",
+          "title",
+          "text",
+          "options",
+          "answerable",
+          "needs_scope",
+          "note"
+        ],
+        "prompts[].options[]": [
+          "option",
+          "label"
+        ]
+      }
     },
     "list_recipes": {
       "game_errors": [

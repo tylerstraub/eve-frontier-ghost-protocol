@@ -31,7 +31,27 @@ def result_notes(note, groups):
     return lines
 
 
-def detail(row, notes, groups):
+def condition_title(key):
+    return key.replace("module_command(", "Module ").rstrip(")")
+
+
+def condition_page(checks, commands):
+    lines = ["# Availability conditions", "",
+             "[Directory](README.md) · [How availability works](../docs/availability.md)", "",
+             "Static evidence for build 3847335. Each heading links back to all commands "
+             "declaring the check. The situation key is the spelling expected in "
+             "`available_commands`. Reasons are examples, not an exhaustive list.", ""]
+    for key, check in checks.items():
+        links = [f"[{code(n)}]({r['group']}.md#command-{n})"
+                 for n, r in commands.items() if key in r.get("requires", [])]
+        lines += ["## " + condition_title(key), "", check["meaning"], "",
+                  "**Situation** " + code(check["situation"]) + " · **Possible reasons** "
+                  + ", ".join(map(code, check["reasons"])), "",
+                  f"**Commands ({len(links)})** " + " · ".join(links), ""]
+    return "\n".join(lines)
+
+
+def detail(row, notes, groups, context):
     title = row["kind"].title() + " " + row["name"]
     lines = ["## " + title, ""]
     info = [code(row["scope"]) + " scope", code(row["effect"]) + " effect"]
@@ -42,9 +62,14 @@ def detail(row, notes, groups):
     if row.get("detached"):
         info.append("Detached")
     lines.extend([" · ".join(info), ""])
-    for key, label in (("requires", "Declared conditions"), ("untrusted", "Untrusted output paths")):
-        if row.get(key):
-            lines.extend(["**" + label + "** " + ", ".join(map(code, row[key])), ""])
+    if row.get("requires"):
+        links = []
+        for key in row["requires"]:
+            anchor = condition_title(key).lower().replace(" ", "-")
+            links.append(f"[{code(key)}](conditions.md#{anchor})")
+        lines.extend(["**Declared conditions** " + ", ".join(links), ""])
+    if row.get("untrusted"):
+        lines.extend(["**Untrusted output paths** " + ", ".join(map(code, row["untrusted"])), ""])
     if row["kind"] == "event":
         lines.extend([notes["events"][row["name"]], ""])
     if not row["fields"]:
@@ -61,6 +86,14 @@ def detail(row, notes, groups):
             lines.append(f'| {code(key)} | {code(field["type"])} | {default} | {", ".join(limits) or "—"} |')
         lines.append("")
     if row["kind"] == "command":
+        reads = context["argument_reads"].get(row["name"], {})
+        hints = context["argument_notes"].get(row["name"], {})
+        for field in row["fields"]:
+            if field in hints:
+                lines.extend([code(field) + " — " + hints[field], ""])
+            if field in reads:
+                refs = [f"[{code(n)}]({groups[n]}.md#command-{n})" for n in reads[field]]
+                lines.extend([f"**Reads for {code(field)}** " + " · ".join(refs), ""])
         lines.extend(result_notes(notes["commands"][row["name"]], groups))
     return lines
 
@@ -99,8 +132,27 @@ def pages():
             if not keys or len(keys) != len(set(keys)) or any(
                     not re.fullmatch("[A-Za-z_][A-Za-z_0-9]*", v) for v in keys):
                 raise ValueError("Invalid key list for " + name)
+    context = json.loads(DATA.with_name("3847335-conditions.json").read_text())
+    commands = {r["name"]: r for r in rows if r["kind"] == "command"}
+    checks = context["conditions"]
+    if context["build"] != data["build"] or context["evidence"] != data["evidence"]:
+        raise ValueError("Mismatched condition snapshot")
+    if set(checks) != {k for row in rows for k in row.get("requires", [])}:
+        raise ValueError("Condition coverage changed")
+    if len({c["situation"] for c in checks.values()}) != len(checks):
+        raise ValueError("Duplicate situation key")
+    for section in ("argument_reads", "argument_notes"):
+        for name, fields in context[section].items():
+            if not fields.keys() <= commands[name]["fields"].keys():
+                raise ValueError("Unknown argument for " + name)
+            if section == "argument_reads":
+                for names in fields.values():
+                    if not names or any(commands[n]["effect"] != "read" for n in names):
+                        raise ValueError("Expected a read for " + name)
+    yield "conditions.md", condition_page(checks, commands)
     note = "Build 3847335 · Static declarations · [How to read the tables](../docs/catalog.md)"
     index = ["# Command and event directory", "", note, "",
+             "[Condition index](conditions.md) · [Argument notes](../docs/availability.md)", "",
              "Find a name on this page, then follow its link for fields and limits. "
              "The same name can be both a command and an event.", "",
              "| Group | Commands | Events |", "|---|---:|---:|"]
@@ -117,7 +169,7 @@ def pages():
             if refs:
                 links += [f"**{kind.title()}s** " + " · ".join(refs), ""]
         for row in entries:
-            lines.extend(detail(row, notes, groups))
+            lines.extend(detail(row, notes, groups, context))
         yield group + ".md", "\n".join(lines).rstrip() + "\n"
     yield "README.md", "\n".join(index + links).rstrip() + "\n"
 

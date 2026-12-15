@@ -6,11 +6,13 @@
 
 `ship` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`, `module_command(activate_module)`
+**Declared conditions** [`SHIP`](conditions.md#ship), [`module_command(activate_module)`](conditions.md#module-activate_module)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
 
 **Return path** `issued`, `module_id`, `active`
 
@@ -22,7 +24,7 @@
 
 `combat` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -39,11 +41,13 @@
 
 `combat` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_targets`](combat.md#command-list_targets)
 
 **Return path** `issued`, `pending`, `ball_id`
 
@@ -55,11 +59,13 @@
 
 `ship` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`, `module_command(deactivate_module)`
+**Declared conditions** [`SHIP`](conditions.md#ship), [`module_command(deactivate_module)`](conditions.md#module-deactivate_module)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
 
 **Return path** `issued`, `pending`, `module_id`
 
@@ -69,7 +75,7 @@
 
 `combat` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `NOT_WARPING`, `module_command(fire_weapon)`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`NOT_WARPING`](conditions.md#not_warping), [`module_command(fire_weapon)`](conditions.md#module-fire_weapon)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -77,6 +83,8 @@
 | `x` | `float` | Required | — |
 | `y` | `float` | Required | — |
 | `z` | `float` | Required | — |
+
+**Reads for `module_id`** [`list_abilities`](ship.md#command-list_abilities)
 
 **Return path** `issued`, `pending`, `module_id`, `fire_mode`
 
@@ -86,11 +94,13 @@
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
 
 **Return path** `module_id`, `end`
 
@@ -126,11 +136,13 @@ No arguments.
 
 `combat` scope · `act` effect · 12 s budget
 
-**Declared conditions** `SPACE`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Return path** `issued`, `ball_id`, `locked`
 
@@ -142,12 +154,14 @@ No arguments.
 
 `ship` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
 | `ready` | `bool` | `true` | — |
+
+**Reads for `module_id`** [`list_abilities`](ship.md#command-list_abilities)
 
 **Return path** `module_id`, `armed`, `changed`
 
@@ -159,11 +173,13 @@ No arguments.
 
 `combat` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `TARGET_LOCKED`
+**Declared conditions** [`SPACE`](conditions.md#space), [`TARGET_LOCKED`](conditions.md#target_locked)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_targets`](combat.md#command-list_targets)
 
 **Return path** `issued`, `pending`, `active`
 
@@ -175,7 +191,7 @@ No arguments.
 
 `combat` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -191,7 +207,7 @@ No arguments.
 
 `combat` scope · `act` effect · 10 s budget
 
-**Declared conditions** `TARGET_LOCKED`
+**Declared conditions** [`TARGET_LOCKED`](conditions.md#target_locked)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|

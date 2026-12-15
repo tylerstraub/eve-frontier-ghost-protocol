@@ -9,11 +9,13 @@
 | Return path | 184 commands | One directly returned dictionary shape per line. Different branches can return different fields. |
 | Partial result | 108 commands | Selected keys from a helper, a merged dictionary or a conditional response. They may not all occur together. |
 | Compatibility | 5 refusal paths plus a caution for delete_crown | A command can be registered even though this build refuses it. |
-| Inside | 26 commands | Selected nested keys. `[]` denotes a row in a collection. |
+| Inside | 27 commands | Selected nested keys. `[]` denotes a row in a collection. |
 | Possible game errors | 175 commands | Literal reasons found at the command level. Shared checks, game state and server replies can add others. |
 | Related names | 202 commands | Other command names mentioned in shipped help, linked for exploration. No implied ordering or permission. |
 
 The first three rows account for all 297 commands, with the extra caution overlapping the partial results. Never assume that every returned key is required, non-null, or the same type across builds. A dispatcher or companion can add information around a result. Preserve unknown fields in memory when comparing versions. Do not post raw responses.
+
+The dispatcher can add [untrusted path metadata](decoding.md) after constructing a result. See [availability](availability.md) for gate failures that happen before the command body runs.
 
 ## Four cases worth testing
 

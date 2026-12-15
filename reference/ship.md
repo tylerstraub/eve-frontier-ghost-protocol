@@ -6,7 +6,7 @@
 
 `ship` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`, `SELF_DESTRUCTING`
+**Declared conditions** [`SHIP`](conditions.md#ship), [`SELF_DESTRUCTING`](conditions.md#self_destructing)
 
 No arguments.
 
@@ -16,11 +16,13 @@ No arguments.
 
 `ship` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
 
 **Return path** `issued`, `pending`, `module_id`
 
@@ -32,11 +34,13 @@ No arguments.
 
 `ship` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `DEPLOY`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`DEPLOY`](conditions.md#deploy), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_abilities`](ship.md#command-list_abilities)
 
 **Return path** `issued`, `pending`, `module_id`, `deployed`
 
@@ -48,13 +52,17 @@ No arguments.
 
 `ship` scope · `value` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `section_id` | `int` | Required | — |
 | `connector_id` | `int` | Required | — |
 | `confirm` | `bool` | `false` | — |
+
+**Reads for `section_id`** [`list_sections`](ship.md#command-list_sections)
+
+**Reads for `connector_id`** [`list_sections`](ship.md#command-list_sections)
 
 **Partial result** `detached`, `sections_leaving`, `modules_leaving`, `groups_lost`, `links_cut`
 
@@ -66,11 +74,13 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
 
 **Return path** `module_id`, `current`, `choices`
 
@@ -78,7 +88,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 No arguments.
 
@@ -90,11 +100,13 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SHIP`, `TRANSPONDER`
+**Declared conditions** [`SHIP`](conditions.md#ship), [`TRANSPONDER`](conditions.md#transponder)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_abilities`](ship.md#command-list_abilities)
 
 **Return path** `module_id`, `channel`, `code`, `channels`
 
@@ -106,7 +118,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 No arguments.
 
@@ -124,7 +136,7 @@ No arguments.
 
 `ship` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -136,6 +148,20 @@ No arguments.
 | `facing` | `str` | Required | — |
 | `quarter_turns` | `int` | `0` | `minimum=0`, `maximum=3` |
 
+**Reads for `item_id`** [`list_cargo`](cargo.md#command-list_cargo)
+
+**Reads for `section_id`** [`list_exterior_spots`](ship.md#command-list_exterior_spots)
+
+**Reads for `x`** [`list_exterior_spots`](ship.md#command-list_exterior_spots)
+
+**Reads for `y`** [`list_exterior_spots`](ship.md#command-list_exterior_spots)
+
+**Reads for `level`** [`list_exterior_spots`](ship.md#command-list_exterior_spots)
+
+**Reads for `facing`** [`list_exterior_spots`](ship.md#command-list_exterior_spots)
+
+**Reads for `quarter_turns`** [`list_exterior_spots`](ship.md#command-list_exterior_spots)
+
 **Partial result** `issued`, `item_id`
 
 **Possible game errors** `bad_facing`, `not_an_exterior_module`, `no_fit`
@@ -146,7 +172,7 @@ No arguments.
 
 `ship` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -159,6 +185,22 @@ No arguments.
 | `tip_x` | `int` | `0` | — |
 | `tip_y` | `int` | `0` | — |
 
+**Reads for `item_id`** [`list_cargo`](cargo.md#command-list_cargo)
+
+**Reads for `section_id`** [`list_fit_spots`](ship.md#command-list_fit_spots)
+
+**Reads for `x`** [`list_fit_spots`](ship.md#command-list_fit_spots)
+
+**Reads for `y`** [`list_fit_spots`](ship.md#command-list_fit_spots)
+
+**Reads for `rotation`** [`list_fit_spots`](ship.md#command-list_fit_spots)
+
+**Reads for `level`** [`list_fit_spots`](ship.md#command-list_fit_spots)
+
+**Reads for `tip_x`** [`list_fit_spots`](ship.md#command-list_fit_spots)
+
+**Reads for `tip_y`** [`list_fit_spots`](ship.md#command-list_fit_spots)
+
 **Partial result** `issued`, `item_id`
 
 **Possible game errors** `not_an_interior_module`, `no_fit`
@@ -169,13 +211,19 @@ No arguments.
 
 `ship` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `source_id` | `int` | Required | — |
 | `target_id` | `int` | Required | — |
 | `swap_off` | `int` | `0` | `minimum=0` |
+
+**Reads for `source_id`** [`list_modules`](ship.md#command-list_modules)
+
+**Reads for `target_id`** [`list_module_links`](ship.md#command-list_module_links)
+
+`swap_off` — Zero means no link selected for displacement.
 
 **Partial result** `committed`, `linked`, `link`
 
@@ -185,7 +233,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 No arguments.
 
@@ -201,11 +249,13 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SHIP`, `CHARGES`
+**Declared conditions** [`SHIP`](conditions.md#ship), [`CHARGES`](conditions.md#charges)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
 
 **Partial result** `module_id`, `loaded`, `available`, `rack`
 
@@ -217,13 +267,17 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `item_id` | `int` | Required | — |
 | `section_id` | `int` | `0` | `minimum=0` |
 | `offset` | `int` | `0` | `minimum=0` |
+
+**Reads for `item_id`** [`list_cargo`](cargo.md#command-list_cargo)
+
+`section_id` — Zero includes all sections.
 
 **Return path** `item_id`, `count`, `spots`
 
@@ -235,7 +289,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -244,6 +298,10 @@ No arguments.
 | `level` | `int` | `-1` | `minimum=-1` |
 | `offset` | `int` | `0` | `minimum=0` |
 | `tipped` | `bool` | `false` | — |
+
+**Reads for `item_id`** [`list_cargo`](cargo.md#command-list_cargo) · [`list_modules`](ship.md#command-list_modules)
+
+`section_id` — Zero includes all sections.
 
 **Partial result** `item_id`, `count`, `levels`, `spots`
 
@@ -255,11 +313,13 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `HARDPOINTS`
+**Declared conditions** [`HARDPOINTS`](conditions.md#hardpoints)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `item_id` | `int` | Required | — |
+
+**Reads for `item_id`** [`list_cargo`](cargo.md#command-list_cargo)
 
 **Compatibility** This build raises removed. For hull mounting positions see list_exterior_spots.
 
@@ -271,11 +331,15 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `source_id` | `int` | `0` | `minimum=0` |
+
+`source_id` — Zero means no source selected.
+
+**Reads for `source_id`** [`list_modules`](ship.md#command-list_modules)
 
 **Return path** `modules`
 
@@ -287,7 +351,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 No arguments.
 
@@ -311,12 +375,16 @@ No arguments.
 
 `ship` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`, `module_command(load_charge)`
+**Declared conditions** [`SHIP`](conditions.md#ship), [`module_command(load_charge)`](conditions.md#module-load_charge)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
 | `type_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
+
+**Reads for `type_id`** [`list_charges`](ship.md#command-list_charges)
 
 **Return path** `issued`, `pending`, `module_id`, `type_id`
 
@@ -328,11 +396,13 @@ No arguments.
 
 `ship` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
 
 **Return path** `issued`, `pending`, `module_id`, `rack_id`
 
@@ -342,7 +412,7 @@ No arguments.
 
 `ship` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -355,6 +425,22 @@ No arguments.
 | `tip_x` | `int` | `0` | — |
 | `tip_y` | `int` | `0` | — |
 
+**Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
+
+**Reads for `section_id`** [`list_fit_spots`](ship.md#command-list_fit_spots)
+
+**Reads for `x`** [`list_fit_spots`](ship.md#command-list_fit_spots)
+
+**Reads for `y`** [`list_fit_spots`](ship.md#command-list_fit_spots)
+
+**Reads for `rotation`** [`list_fit_spots`](ship.md#command-list_fit_spots)
+
+**Reads for `level`** [`list_fit_spots`](ship.md#command-list_fit_spots)
+
+**Reads for `tip_x`** [`list_fit_spots`](ship.md#command-list_fit_spots)
+
+**Reads for `tip_y`** [`list_fit_spots`](ship.md#command-list_fit_spots)
+
 **Return path** `issued`, `module_id`
 
 **Possible game errors** `not_an_interior_module`, `no_fit`, `refused`
@@ -365,13 +451,21 @@ No arguments.
 
 `ship` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `item_id` | `int` | `0` | `minimum=0` |
 | `amount` | `int` | `0` | `minimum=0` |
 | `type_id` | `int` | `0` | `minimum=0` |
+
+`item_id` — Zero selects fuel by type_id.
+
+**Reads for `item_id`** [`list_cargo`](cargo.md#command-list_cargo)
+
+`amount` — Zero requests as much as fits.
+
+**Reads for `type_id`** [`list_cargo`](cargo.md#command-list_cargo)
 
 **Partial result** `issued`, `pending`, `requested`, `amount`, `loads`
 
@@ -393,7 +487,7 @@ No arguments.
 
 `ship` scope · `value` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -409,12 +503,14 @@ No arguments.
 
 `ship` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`, `SHIP_POWERED`
+**Declared conditions** [`SHIP`](conditions.md#ship), [`SHIP_POWERED`](conditions.md#ship_powered)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
 | `online` | `bool` | `true` | — |
+
+**Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
 
 **Return path** `issued`, `changed`, `module_id`, `online`
 
@@ -428,12 +524,16 @@ No arguments.
 
 `ship` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
 | `type_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
+
+**Reads for `type_id`** [`get_room_ammo`](ship.md#command-get_room_ammo)
 
 **Return path** `issued`, `pending`, `module_id`, `type_id`
 
@@ -445,11 +545,13 @@ No arguments.
 
 `ship` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `section_id` | `int` | Required | — |
+
+**Reads for `section_id`** [`list_sections`](ship.md#command-list_sections)
 
 **Return path** `root`, `name`
 
@@ -461,7 +563,7 @@ No arguments.
 
 `ship` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -477,13 +579,17 @@ No arguments.
 
 `ship` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`, `TRANSPONDER`
+**Declared conditions** [`SHIP`](conditions.md#ship), [`TRANSPONDER`](conditions.md#transponder)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
 | `channel` | `str` | Required | — |
 | `code` | `str` | `""` | — |
+
+**Reads for `module_id`** [`list_abilities`](ship.md#command-list_abilities)
+
+**Reads for `channel`** [`get_transponder_mode`](ship.md#command-get_transponder_mode)
 
 **Return path** `issued`, `pending`, `module_id`, `channel`, `code`
 
@@ -502,6 +608,12 @@ No arguments.
 | `ball_id` | `int` | `0` | — |
 | `storage_id` | `int` | `0` | `minimum=0` |
 
+**Reads for `item_id`** [`list_cargo`](cargo.md#command-list_cargo) · [`list_modules`](ship.md#command-list_modules)
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby) · [`list_overview`](nav.md#command-list_overview)
+
+**Reads for `storage_id`** [`list_nearby`](nav.md#command-list_nearby)
+
 **Partial result** `title`, `type_id`, `item_id`, `description`, `attributes`, `properties`, `memories`
 
 **Possible game errors** `one_target`, `not_yours`, `not_in_space`, `unknown_object`, `unknown_type`
@@ -512,11 +624,13 @@ No arguments.
 
 `ship` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
 
 **Return path** `issued`, `pending`, `module_id`
 
@@ -528,11 +642,13 @@ No arguments.
 
 `ship` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
 
 **Partial result** `issued`, `module_id`
 
@@ -544,12 +660,16 @@ No arguments.
 
 `ship` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `source_id` | `int` | Required | — |
 | `target_id` | `int` | Required | — |
+
+**Reads for `source_id`** [`list_modules`](ship.md#command-list_modules)
+
+**Reads for `target_id`** [`list_module_links`](ship.md#command-list_module_links)
 
 **Partial result** `committed`, `linked`, `link`
 
@@ -559,11 +679,13 @@ No arguments.
 
 `ship` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`, `module_command(unload_charge)`
+**Declared conditions** [`SHIP`](conditions.md#ship), [`module_command(unload_charge)`](conditions.md#module-unload_charge)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
 
 **Return path** `issued`, `pending`, `module_id`, `rack_id`
 
@@ -577,11 +699,13 @@ No arguments.
 
 `ship` scope · `value` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `item_id` | `int` | Required | — |
+
+**Reads for `item_id`** [`list_cargo`](cargo.md#command-list_cargo)
 
 **Return path** `issued`, `pending`, `item_id`
 

@@ -11,6 +11,10 @@
 | `prompt_id` | `str` | Required | — |
 | `option` | `str` | Required | — |
 
+**Reads for `prompt_id`** [`list_prompts`](prompts.md#command-list_prompts)
+
+**Reads for `option`** [`list_prompts`](prompts.md#command-list_prompts)
+
 **Return path** `issued`, `pending`, `prompt_id`, `option`
 
 **Possible game errors** `no_prompt`, `unknown_option`
@@ -26,6 +30,10 @@
 No arguments.
 
 **Return path** `prompts`
+
+**Inside `prompts[]`** `prompt_id`, `title`, `text`, `options`, `answerable`, `needs_scope`, `note`
+
+**Inside `prompts[].options[]`** `option`, `label`
 
 **Related names** [`answer_prompt`](prompts.md#command-answer_prompt) · [`jump`](nav.md#command-jump)
 

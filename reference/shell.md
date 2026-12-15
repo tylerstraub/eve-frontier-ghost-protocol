@@ -6,7 +6,7 @@
 
 `character` scope · `act` effect · 20 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 **Untrusted output paths** `/shells/*/name`, `/active_shell/name`, `/nest/shells/*/name`, `/nest/active_shell/name`
 
@@ -14,6 +14,10 @@
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
 | `item_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
+
+**Reads for `item_id`** [`list_nest`](shell.md#command-list_nest)
 
 **Partial result** `issued`, `pending`, `settled`, `nest`
 
@@ -23,7 +27,7 @@
 
 `character` scope · `act` effect · 30 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 No arguments.
 
@@ -35,7 +39,7 @@ No arguments.
 
 `character` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `NEST_OFFERS_IT`
+**Declared conditions** [`SPACE`](conditions.md#space), [`NEST_OFFERS_IT`](conditions.md#nest_offers_it)
 
 **Untrusted output paths** `/shells/*/name`, `/active_shell/name`, `/nest/shells/*/name`, `/nest/active_shell/name`
 
@@ -43,6 +47,10 @@ No arguments.
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
 | `item_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
+
+**Reads for `item_id`** [`list_nest`](shell.md#command-list_nest)
 
 **Compatibility** The Cycle 8 implementation routes to a refusal with NotOffered. Do not assume a successful result.
 
@@ -52,7 +60,7 @@ No arguments.
 
 `character` scope · `act` effect · 30 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -66,7 +74,7 @@ No arguments.
 
 `character` scope · `act` effect · 20 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 **Untrusted output paths** `/shells/*/name`, `/active_shell/name`, `/nest/shells/*/name`, `/nest/active_shell/name`
 
@@ -75,6 +83,12 @@ No arguments.
 | `module_id` | `int` | Required | — |
 | `item_id` | `int` | Required | — |
 | `crown_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
+
+**Reads for `item_id`** [`list_nest`](shell.md#command-list_nest)
+
+**Reads for `crown_id`** [`list_cargo`](cargo.md#command-list_cargo)
 
 **Partial result** `issued`, `pending`, `settled`, `nest`
 
@@ -99,6 +113,8 @@ No arguments.
 | `memory_id` | `int` | Required | — |
 | `tab` | `str` | `""` | `choices=["", "shell", "character"]` |
 
+**Reads for `memory_id`** [`get_character_sheet`](shell.md#command-get_character_sheet)
+
 **Partial result** `issued`, `pending`, `settled`, `incarnation`, `crown`, `raiment`, `memories`, `character_memories`, `crown_cooldown_seconds`
 
 **Possible game errors** `bad_tab`
@@ -117,11 +133,13 @@ No arguments.
 
 `character` scope · `act` effect · 20 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `item_id` | `int` | Required | — |
+
+**Reads for `item_id`** [`list_cargo`](cargo.md#command-list_cargo)
 
 **Partial result** `issued`, `pending`, `settled`, `incarnation`, `crown`, `raiment`, `memories`, `character_memories`, `crown_cooldown_seconds`
 
@@ -131,11 +149,13 @@ No arguments.
 
 `character` scope · `act` effect · 20 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `item_id` | `int` | Required | — |
+
+**Reads for `item_id`** [`list_cargo`](cargo.md#command-list_cargo)
 
 **Partial result** `issued`, `pending`, `settled`, `incarnation`, `crown`, `raiment`, `memories`, `character_memories`, `crown_cooldown_seconds`
 
@@ -167,7 +187,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 No arguments.
 
@@ -181,7 +201,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 **Untrusted output paths** `/shells/*/name`, `/active_shell/name`, `/nest/shells/*/name`, `/nest/active_shell/name`
 
@@ -189,13 +209,15 @@ No arguments.
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
 
+**Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
+
 **Partial result** `shells`, `active_shell`, `crowned_count`, `crowned_limit`
 
 ## Command rename_shell
 
 `character` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `NEST_OFFERS_IT`
+**Declared conditions** [`SPACE`](conditions.md#space), [`NEST_OFFERS_IT`](conditions.md#nest_offers_it)
 
 **Untrusted output paths** `/shells/*/name`, `/active_shell/name`, `/nest/shells/*/name`, `/nest/active_shell/name`
 
@@ -205,13 +227,17 @@ No arguments.
 | `item_id` | `int` | Required | — |
 | `name` | `str` | Required | `max_length=100` |
 
+**Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
+
+**Reads for `item_id`** [`list_nest`](shell.md#command-list_nest)
+
 **Compatibility** The Cycle 8 implementation routes to a refusal with NotOffered. Do not assume a successful result.
 
 ## Command sedate_shell
 
 `character` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `NEST_OFFERS_IT`
+**Declared conditions** [`SPACE`](conditions.md#space), [`NEST_OFFERS_IT`](conditions.md#nest_offers_it)
 
 **Untrusted output paths** `/shells/*/name`, `/active_shell/name`, `/nest/shells/*/name`, `/nest/active_shell/name`
 
@@ -219,6 +245,10 @@ No arguments.
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
 | `item_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
+
+**Reads for `item_id`** [`list_nest`](shell.md#command-list_nest)
 
 **Compatibility** The Cycle 8 implementation routes to a refusal with NotOffered. Do not assume a successful result.
 
@@ -226,7 +256,7 @@ No arguments.
 
 `cargo` scope · `act` effect · 20 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 **Untrusted output paths** `/shells/*/name`, `/active_shell/name`, `/nest/shells/*/name`, `/nest/active_shell/name`
 
@@ -234,6 +264,10 @@ No arguments.
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
 | `item_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
+
+**Reads for `item_id`** [`list_cargo`](cargo.md#command-list_cargo) · [`list_nest`](shell.md#command-list_nest)
 
 **Partial result** `issued`, `pending`, `settled`, `nest`
 
@@ -243,7 +277,7 @@ No arguments.
 
 `cargo` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `NEST_OFFERS_IT`
+**Declared conditions** [`SPACE`](conditions.md#space), [`NEST_OFFERS_IT`](conditions.md#nest_offers_it)
 
 **Untrusted output paths** `/shells/*/name`, `/active_shell/name`, `/nest/shells/*/name`, `/nest/active_shell/name`
 
@@ -251,6 +285,10 @@ No arguments.
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
 | `item_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
+
+**Reads for `item_id`** [`list_nest`](shell.md#command-list_nest)
 
 **Compatibility** The Cycle 8 implementation routes to a refusal with NotOffered. Do not assume a successful result.
 
@@ -260,7 +298,7 @@ No arguments.
 
 `character` scope · `value` effect · 20 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 **Untrusted output paths** `/shells/*/name`, `/active_shell/name`, `/nest/shells/*/name`, `/nest/active_shell/name`
 
@@ -268,6 +306,10 @@ No arguments.
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
 | `item_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
+
+**Reads for `item_id`** [`list_nest`](shell.md#command-list_nest)
 
 **Partial result** `issued`, `pending`, `settled`, `nest`
 

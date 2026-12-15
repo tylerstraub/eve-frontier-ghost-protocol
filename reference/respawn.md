@@ -16,13 +16,19 @@ No arguments.
 
 `character` scope · `act` effect · 10 s budget
 
-**Declared conditions** `RESPAWN_MAP`
+**Declared conditions** [`RESPAWN_MAP`](conditions.md#respawn_map)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `solar_system_id` | `int` | Required | — |
 | `spawn_index` | `int` | `0` | `minimum=0` |
 | `method_index` | `int` | `-1` | `minimum=-1` |
+
+**Reads for `solar_system_id`** [`get_respawn_state`](respawn.md#command-get_respawn_state)
+
+**Reads for `spawn_index`** [`get_respawn_state`](respawn.md#command-get_respawn_state)
+
+**Reads for `method_index`** [`get_respawn_state`](respawn.md#command-get_respawn_state)
 
 **Return path** `issued`, `pending`, `solar_system_name`
 
@@ -34,7 +40,7 @@ No arguments.
 
 `character` scope · `act` effect · 10 s budget
 
-**Declared conditions** `DEATH_SCREEN`
+**Declared conditions** [`DEATH_SCREEN`](conditions.md#death_screen)
 
 No arguments.
 

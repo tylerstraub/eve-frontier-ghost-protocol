@@ -13,6 +13,8 @@
 | `application_id` | `int` | Required | — |
 | `answer` | `str` | Required | `choices=["accept", "reject", "accept_invitation", "decline_invitation", "withdraw"]` |
 
+**Reads for `application_id`** [`list_tribe_applications`](tribe.md#command-list_tribe_applications)
+
 **Partial result** `mine`, `tribe`, `tribe_id`
 
 **Possible game errors** `unknown_answer`
@@ -29,6 +31,8 @@
 |---|---|---|---|
 | `tribe_id` | `int` | Required | — |
 | `text` | `str` | `""` | `max_length=1000` |
+
+**Reads for `tribe_id`** [`get_tribe`](tribe.md#command-get_tribe)
 
 **Partial result** `mine`, `tribe`
 
@@ -47,6 +51,10 @@
 | `character_id` | `int` | Required | — |
 | `days` | `int` | `7` | `minimum=1`, `maximum=365` |
 | `end_days_ago` | `int` | `0` | `minimum=0` |
+
+**Reads for `character_id`** [`list_tribe_members`](tribe.md#command-list_tribe_members)
+
+`end_days_ago` — Zero ends the interval now.
 
 **Return path** `entries`
 
@@ -103,6 +111,8 @@
 | `roles` | `list[str]` | Omit | `max_items=20` |
 | `clear_roles` | `bool` | `false` | — |
 
+**Reads for `title_id`** [`list_tribe_titles`](tribe.md#command-list_tribe_titles)
+
 **Partial result** `titles`
 
 **Possible game errors** `npc_tribe`, `unknown_title`, `unknown_role`, `not_changed`
@@ -118,6 +128,8 @@
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `character_id` | `int` | Required | — |
+
+**Reads for `character_id`** [`list_tribe_members`](tribe.md#command-list_tribe_members)
 
 **Partial result** `character_id`, `result`
 
@@ -234,6 +246,8 @@ No arguments.
 | `roles` | `list[str]` | Omit | `max_items=20` |
 | `titles` | `list[int]` | Omit | `max_items=16` |
 | `clear_titles` | `bool` | `false` | — |
+
+**Reads for `character_id`** [`list_tribe_members`](tribe.md#command-list_tribe_members)
 
 **Partial result** `members`
 

@@ -12,6 +12,10 @@
 
 | Goal | Start with |
 | --- | --- |
+| Diagnose a refusal or find the right argument | [Availability](docs/availability.md) and [condition index](reference/conditions.md) |
+| Handle batches, errors and untrusted fields | [Decoding replies and events](docs/decoding.md) |
+| Investigate a silent event stream | [Connection health](docs/health.md) |
+| Distinguish messages, questions and game decisions | [Player interaction](docs/prompts.md) |
 | Decode a result and run a synthetic example | [Return fields and common mistakes](docs/results.md) |
 | Choose compact or full MCP tools | [MCP layouts and character selection](docs/mcp.md) |
 | Understand Ghosts, Army of One, Swarm and Chista | [Companion architecture](docs/companion.md) |

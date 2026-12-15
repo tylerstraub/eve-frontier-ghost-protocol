@@ -20,6 +20,8 @@ Asteroids are omitted from nearby additions. To inspect them separately, try the
 
 Unresolved objects may appear later. An `item_id` of zero can indicate a withheld ID. Never merge all such contacts into one record.
 
+See [connection health](health.md) when only one stream goes quiet. Check [runtime metadata](decoding.md) before rejecting extra payload fields.
+
 ## Reading the stream
 
 The JSON-RPC notification method is `event`. Its params include `event`, `time` and `payload`. The timestamp comes from the publisher's wall clock. Record local monotonic receipt time separately for age and latency measurements. A companion can wrap or transform output.

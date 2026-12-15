@@ -6,7 +6,7 @@
 
 `industry` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -23,12 +23,16 @@
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
 | `failures_since` | `int` | `0` | `minimum=0` |
+
+**Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
+
+`failures_since` — Zero requests recent failures.
 
 **Partial result** `module_id`, `firing`, `hitting`, `hit_ball_id`, `reach`, `range`, `failures`, `last_seq`, `last_damage_at`, `heat`, `stopping`, `released_s_ago`, `coolant`
 
@@ -38,11 +42,13 @@
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Return path** `ball_id`, `lost`, `analyzed_share`, `analyzed`, `solid`, `dwell_s`, `snr`, `materials`
 
@@ -54,7 +60,7 @@
 
 `industry` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `module_command(start_mining)`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`module_command(start_mining)`](conditions.md#module-start_mining), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -63,6 +69,10 @@
 | `x` | `float` | `0.0` | — |
 | `y` | `float` | `0.0` | — |
 | `z` | `float` | `0.0` | — |
+
+**Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Return path** `issued`, `module_id`, `ball_id`, `point`, `distance`
 
@@ -74,11 +84,13 @@
 
 `industry` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
 
 **Return path** `issued`, `module_id`, `stopping`, `released_s_ago`
 

@@ -11,6 +11,8 @@
 | `module_id` | `int` | Required | — |
 | `assigned` | `bool` | `true` | — |
 
+**Reads for `module_id`** [`get_build_plan`](industry.md#command-get_build_plan)
+
 **Partial result** `entries`, `assigned`, `links`, `warnings`, `builders`
 
 **Possible game errors** `not_a_builder`
@@ -19,12 +21,16 @@
 
 `industry` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`, `module_command(collect_output)`
+**Declared conditions** [`SHIP`](conditions.md#ship), [`module_command(collect_output)`](conditions.md#module-collect_output)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
 | `destination_id` | `int` | `0` | `minimum=0` |
+
+**Reads for `module_id`** [`list_industry`](industry.md#command-list_industry)
+
+`destination_id` — Zero selects ship cargo.
 
 **Partial result** `collected`, `module_id`, `destination_id`, `destination`, `items`
 
@@ -41,6 +47,10 @@
 | `entry_id` | `int` | Required | — |
 | `module_id` | `int` | Required | — |
 
+**Reads for `entry_id`** [`get_build_plan`](industry.md#command-get_build_plan)
+
+**Reads for `module_id`** [`get_build_plan`](industry.md#command-get_build_plan)
+
 **Partial result** `entries`, `assigned`, `links`, `warnings`, `builders`
 
 **Possible game errors** `unknown_entry`, `not_assigned`
@@ -51,7 +61,7 @@
 
 `ship` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -59,6 +69,14 @@
 | `port` | `list[int]` | Required | `min_items=2`, `max_items=2` |
 | `item_connector` | `int` | `-1` | — |
 | `rotation` | `int` | `-1` | — |
+
+**Reads for `module_id`** [`list_industry`](industry.md#command-list_industry)
+
+**Reads for `port`** [`list_deliver_ports`](industry.md#command-list_deliver_ports)
+
+**Reads for `item_connector`** [`list_deliver_ports`](industry.md#command-list_deliver_ports)
+
+**Reads for `rotation`** [`list_deliver_ports`](industry.md#command-list_deliver_ports)
 
 **Return path** `delivered`, `module_id`, `section`, `port`, `pose`
 
@@ -78,11 +96,13 @@ No arguments.
 
 `industry` scope · `value` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `module_command(jettison_industry_items)`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`module_command(jettison_industry_items)`](conditions.md#module-jettison_industry_items), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_industry`](industry.md#command-list_industry)
 
 **Return path** `jettisoned`, `module_id`, `can_id`, `items`
 
@@ -94,11 +114,13 @@ No arguments.
 
 `ship` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_industry`](industry.md#command-list_industry)
 
 **Return path** `jettisoned`, `module_id`, `section`, `creation_id`, `message`
 
@@ -108,11 +130,13 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_industry`](industry.md#command-list_industry)
 
 **Return path** `module_id`, `online`, `section`, `ports`, `ports_it_does_not_fit`
 
@@ -120,7 +144,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 No arguments.
 
@@ -134,13 +158,17 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SHIP`, `INDUSTRY`
+**Declared conditions** [`SHIP`](conditions.md#ship), [`INDUSTRY`](conditions.md#industry)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
 | `recipe_id` | `int` | `0` | `minimum=0` |
 | `only_runnable` | `bool` | `false` | — |
+
+**Reads for `module_id`** [`list_industry`](industry.md#command-list_industry)
+
+`recipe_id` — Zero lists recipes instead of inspecting a single recipe.
 
 **Return path** `module_id`, `recipes`
 
@@ -152,11 +180,13 @@ No arguments.
 
 `industry` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`, `module_command(pause_job)`
+**Declared conditions** [`SHIP`](conditions.md#ship), [`module_command(pause_job)`](conditions.md#module-pause_job)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_industry`](industry.md#command-list_industry)
 
 **Return path** `issued`, `module_id`, `job`
 
@@ -177,6 +207,16 @@ No arguments.
 | `entry_id` | `int` | `0` | — |
 | `rotation` | `int` | `0` | — |
 
+**Reads for `type_id`** [`list_recipes`](industry.md#command-list_recipes)
+
+`section_id` — Zero selects the planned anchor via entry_id.
+
+**Reads for `section_id`** [`list_sections`](ship.md#command-list_sections)
+
+`entry_id` — Zero selects the existing anchor via section_id.
+
+**Reads for `entry_id`** [`get_build_plan`](industry.md#command-get_build_plan)
+
 **Partial result** `entries`, `assigned`, `links`, `warnings`, `builders`, `new_entry_id`
 
 **Possible game errors** `bad_anchor`
@@ -187,7 +227,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SHIP`, `module_command(preview_recipe)`
+**Declared conditions** [`SHIP`](conditions.md#ship), [`module_command(preview_recipe)`](conditions.md#module-preview_recipe)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -195,6 +235,16 @@ No arguments.
 | `recipe_id` | `int` | Required | — |
 | `runs` | `int` | `0` | `minimum=0` |
 | `item_ids` | `list[int]` | Omit | `max_items=512`, `unique=true` |
+
+**Reads for `module_id`** [`list_industry`](industry.md#command-list_industry)
+
+**Reads for `recipe_id`** [`list_recipes`](industry.md#command-list_recipes)
+
+`runs` — Zero uses the window default. Refining can consume all supported runs while printing defaults to one.
+
+`item_ids` — An empty selection lets the game pick stacks for every input.
+
+**Reads for `item_ids`** [`list_recipes`](industry.md#command-list_recipes)
 
 **Partial result** `module_id`, `recipe_id`, `recipe`, `kind`, `runs`, `max_runs`, `seconds`, `inputs`, `outputs`, `skipped_outputs`
 
@@ -208,6 +258,8 @@ No arguments.
 |---|---|---|---|
 | `entry_id` | `int` | Required | — |
 
+**Reads for `entry_id`** [`get_build_plan`](industry.md#command-get_build_plan)
+
 **Partial result** `entries`, `assigned`, `links`, `warnings`, `builders`
 
 **Possible game errors** `unknown_entry`
@@ -216,11 +268,13 @@ No arguments.
 
 `industry` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`, `module_command(resume_job)`
+**Declared conditions** [`SHIP`](conditions.md#ship), [`module_command(resume_job)`](conditions.md#module-resume_job)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_industry`](industry.md#command-list_industry)
 
 **Return path** `issued`, `module_id`, `job`
 
@@ -232,11 +286,13 @@ No arguments.
 
 `industry` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
+
+**Reads for `module_id`** [`list_industry`](industry.md#command-list_industry)
 
 **Return path** `issued`, `pending`, `module_id`
 
@@ -246,7 +302,7 @@ No arguments.
 
 `industry` scope · `value` effect · 10 s budget
 
-**Declared conditions** `SHIP`, `module_command(start_job)`
+**Declared conditions** [`SHIP`](conditions.md#ship), [`module_command(start_job)`](conditions.md#module-start_job)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -254,6 +310,16 @@ No arguments.
 | `recipe_id` | `int` | Required | — |
 | `runs` | `int` | `0` | `minimum=0` |
 | `item_ids` | `list[int]` | Omit | `max_items=512`, `unique=true` |
+
+**Reads for `module_id`** [`list_industry`](industry.md#command-list_industry)
+
+**Reads for `recipe_id`** [`list_recipes`](industry.md#command-list_recipes)
+
+`runs` — Zero uses the window default. Refining can consume all supported runs while printing defaults to one.
+
+`item_ids` — An empty selection lets the game pick stacks for every input.
+
+**Reads for `item_ids`** [`list_recipes`](industry.md#command-list_recipes)
 
 **Partial result** `started`, `module_id`, `job_id`
 
@@ -265,12 +331,14 @@ No arguments.
 
 `industry` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`, `module_command(stop_job)`
+**Declared conditions** [`SHIP`](conditions.md#ship), [`module_command(stop_job)`](conditions.md#module-stop_job)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `module_id` | `int` | Required | — |
 | `now` | `bool` | `false` | — |
+
+**Reads for `module_id`** [`list_industry`](industry.md#command-list_industry)
 
 **Return path** `issued`, `module_id`, `job`
 

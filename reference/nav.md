@@ -22,12 +22,16 @@
 
 `nav` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `SYSTEM_LOADED`, `SHIP_POWERED`, `CAN_MOVE`, `AUTOHELM`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`SYSTEM_LOADED`](conditions.md#system_loaded), [`SHIP_POWERED`](conditions.md#ship_powered), [`CAN_MOVE`](conditions.md#can_move), [`AUTOHELM`](conditions.md#autohelm), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
 | `distance` | `float` | `0.0` | `minimum=0.0` |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
+
+`distance` — Zero requests the game default.
 
 **Return path** `issued`, `pending`, `ball_id`, `gap`, `current_distance`
 
@@ -39,13 +43,15 @@
 
 `nav` scope · `act` effect · 20 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 **Untrusted output paths** `/berthed_ship/name`
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Partial result** `issued`, `pending`, `settled`, `ball_id`, `my_berth`, `berthed_ship`
 
@@ -57,13 +63,15 @@
 
 `nav` scope · `act` effect · 20 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 **Untrusted output paths** `/berthed_ship/name`
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Partial result** `issued`, `pending`, `settled`, `ball_id`, `my_berth`, `berthed_ship`
 
@@ -73,11 +81,13 @@
 
 `ship` scope · `act` effect · 25 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Return path** `issued`, `pending`, `ship_item_id`, `settled`
 
@@ -89,7 +99,7 @@
 
 `nav` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `MAGNET_NOT_CAPTURED`
+**Declared conditions** [`SPACE`](conditions.md#space), [`MAGNET_NOT_CAPTURED`](conditions.md#magnet_not_captured)
 
 No arguments.
 
@@ -101,7 +111,7 @@ No arguments.
 
 `ship` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 No arguments.
 
@@ -113,7 +123,7 @@ No arguments.
 
 `nav` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 No arguments.
 
@@ -129,7 +139,7 @@ No arguments.
 
 `nav` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -139,6 +149,16 @@ No arguments.
 | `x` | `float` | `0.0` | — |
 | `y` | `float` | `0.0` | — |
 | `z` | `float` | `0.0` | — |
+
+`target_id` — Zero switches to hop mode.
+
+**Reads for `target_id`** [`list_cast_targets`](nav.md#command-list_cast_targets)
+
+`distance` — In hop mode the minimum is 1,000 metres.
+
+`x` — In hop mode an all-zero point uses current heading.
+
+**Reads for `x`** [`get_ship_state`](nav.md#command-get_ship_state)
 
 **Partial result** `plotted`, `target_id`, `aligning`, `plot`
 
@@ -158,13 +178,21 @@ No arguments.
 
 `nav` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `SYSTEM_LOADED`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`SYSTEM_LOADED`](conditions.md#system_loaded), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
 | `ship_port` | `list[int]` | Omit | `min_items=2`, `max_items=2` |
 | `target_port` | `list[int]` | Omit | `min_items=2`, `max_items=2` |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
+
+`ship_port` — Pair with target_port. Each pair holds section ID then connector ID.
+
+**Reads for `ship_port`** [`list_dock_ports`](nav.md#command-list_dock_ports)
+
+**Reads for `target_port`** [`list_dock_ports`](nav.md#command-list_dock_ports)
 
 **Partial result** `issued`, `pending`, `ball_id`
 
@@ -176,7 +204,7 @@ No arguments.
 
 `nav` scope · `act` effect · 20 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 **Untrusted output paths** `/berthed_ship/name`
 
@@ -184,13 +212,15 @@ No arguments.
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
 
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
+
 **Partial result** `issued`, `pending`, `settled`, `ball_id`, `my_berth`, `berthed_ship`
 
 ## Command fly_to
 
 `nav` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `SYSTEM_LOADED`, `SHIP_POWERED`, `CAN_MOVE`, `NOT_LEAPING`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`SYSTEM_LOADED`](conditions.md#system_loaded), [`SHIP_POWERED`](conditions.md#ship_powered), [`CAN_MOVE`](conditions.md#can_move), [`NOT_LEAPING`](conditions.md#not_leaping), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -200,6 +230,12 @@ No arguments.
 | `z` | `float` | `0.0` | — |
 | `distance` | `float` | `0.0` | `minimum=0.0` |
 | `go_around` | `bool` | `false` | — |
+
+`ball_id` — Zero selects a coordinate destination.
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby) · [`list_overview`](nav.md#command-list_overview)
+
+`distance` — Zero requests a 500 metre gap.
 
 **Partial result** `issued`, `gap`, `current_distance`
 
@@ -211,13 +247,15 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 **Untrusted output paths** `/berthed_ship/name`
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Partial result** `ball_id`, `access_range`, `my_berth`, `berth_unavailable`
 
@@ -227,7 +265,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -237,6 +275,18 @@ No arguments.
 | `x` | `float` | `0.0` | — |
 | `y` | `float` | `0.0` | — |
 | `z` | `float` | `0.0` | — |
+
+`target_id` — Zero switches to hop mode.
+
+**Reads for `target_id`** [`list_cast_targets`](nav.md#command-list_cast_targets)
+
+`lanterns` — Zero uses the fitted count.
+
+`distance` — In hop mode the minimum is 1,000 metres.
+
+`x` — In hop mode an all-zero point uses current heading.
+
+**Reads for `x`** [`get_ship_state`](nav.md#command-get_ship_state)
 
 **Partial result** `castable`, `reaches`, `walled`, `wall_mw`, `heat_limit_k`
 
@@ -248,7 +298,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 No arguments.
 
@@ -260,7 +310,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -268,6 +318,12 @@ No arguments.
 | `max_triangles` | `int` | `8000` | `minimum=100`, `maximum=15000` |
 | `ball_id` | `int` | `0` | `minimum=0` |
 | `skip_triangles` | `int` | `0` | `minimum=0` |
+
+`ball_id` — Zero requests all objects in reach.
+
+**Reads for `ball_id`** [`list_collision_objects`](nav.md#command-list_collision_objects)
+
+`skip_triangles` — Use next_skip_triangles for the next page of a single object.
 
 **Partial result** `objects`, `triangles`, `truncated`, `next_skip_triangles`, `reach`
 
@@ -281,11 +337,13 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Return path** `ball_id`, `distance`, `centre_distance`, `direction`, `ahead`, `right`, `up`, `angle_off_nose`
 
@@ -297,7 +355,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 No arguments.
 
@@ -309,7 +367,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 No arguments.
 
@@ -323,11 +381,15 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `solar_system_id` | `int` | `0` | `minimum=0` |
+
+`solar_system_id` — Zero requests range alone, without testing a destination.
+
+**Reads for `solar_system_id`** [`list_known_systems`](nav.md#command-list_known_systems)
 
 **Return path** `range_ly`, `solar_system_id`, `distance_ly`, `in_range`
 
@@ -344,6 +406,8 @@ No arguments.
 | `system` | `str` | `""` | `or_id=true` |
 | `item_id` | `int` | `0` | `minimum=0` |
 
+`item_id` — Zero selects the system itself.
+
 **Partial result** `system_id`, `item_id`
 
 **Possible game errors** `unknown_system`, `no_info`
@@ -354,11 +418,13 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | `0` | `minimum=0` |
+
+`ball_id` — Zero uses the docked counterpart. Disambiguate multiple connections explicitly.
 
 **Partial result** `ball_id`, `mergeable`, `refusal`, `refusal_text`, `exterior_modules`, `section_count`, `module_count`, `shed_section_ids`, `root_changes`, `stats`
 
@@ -394,6 +460,10 @@ No arguments.
 |---|---|---|---|
 | `solar_system_id` | `int` | `0` | — |
 
+`solar_system_id` — Zero selects the current system.
+
+**Reads for `solar_system_id`** [`list_landmarks`](nav.md#command-list_landmarks)
+
 **Return path** `solar_system_id`, `solar_system_name`, `resource_potential`, `resource_label`, `composition`, `crude_umbra`, `crude_label`, `infestation_index`, `infestation_label`
 
 **Possible game errors** `unknown_system`
@@ -402,11 +472,13 @@ No arguments.
 
 `nav` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Return path** `initiated`, `ball_id`, `static_id`, `destination`
 
@@ -418,11 +490,13 @@ No arguments.
 
 `nav` scope · `act` effect · 40 s budget · **Wallet may be required**
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `SYSTEM_LOADED`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`SYSTEM_LOADED`](conditions.md#system_loaded), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Partial result** `issued`, `pending`, `ball_id`, `gate`, `from_solar_system_id`
 
@@ -434,11 +508,13 @@ No arguments.
 
 `nav` scope · `act` effect · 40 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `SYSTEM_LOADED`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`SYSTEM_LOADED`](conditions.md#system_loaded), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `solar_system_id` | `int` | Required | — |
+
+**Reads for `solar_system_id`** [`list_known_systems`](nav.md#command-list_known_systems)
 
 **Return path** `issued`, `pending`, `solar_system_id`, `from_solar_system_id`, `distance_ly`, `range_ly`
 
@@ -450,11 +526,13 @@ No arguments.
 
 `nav` scope · `act` effect · 55 s budget · **Wallet may be required**
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Return path** `issued`, `pending`, `ball_id`, `jumped`, `solar_system_id`
 
@@ -466,13 +544,15 @@ No arguments.
 
 `nav` scope · `act` effect · 20 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 **Untrusted output paths** `/berthed_ship/name`
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Partial result** `issued`, `pending`, `settled`, `ball_id`, `my_berth`, `berthed_ship`
 
@@ -482,7 +562,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 No arguments.
 
@@ -492,7 +572,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -504,7 +584,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -520,11 +600,13 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Return path** `ball_id`, `lanes`
 
@@ -543,6 +625,10 @@ No arguments.
 | `reachable_only` | `bool` | `false` | — |
 | `limit` | `int` | `0` | `minimum=0`, `maximum=25` |
 
+`max_jumps` — Zero removes the jump limit.
+
+`limit` — Zero chooses the default page size, normally 8 or 25 with a jump limit.
+
 **Partial result** `here`, `known_systems`, `total_matching`, `systems`
 
 **Inside `systems[]`** `id`, `name`, `region`, `distance_ly`, `visited`, `stargate_jumps`
@@ -555,7 +641,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SYSTEM_LOADED`
+**Declared conditions** [`SYSTEM_LOADED`](conditions.md#system_loaded)
 
 **Untrusted output paths** `/landmarks/*/name`
 
@@ -575,7 +661,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 **Untrusted output paths** `/objects/*/name`, `/objects/*/owner_name`
 
@@ -600,7 +686,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 **Untrusted output paths** `/objects/*/name`
 
@@ -614,6 +700,8 @@ No arguments.
 | `ships_first` | `bool` | `false` | — |
 | `ball_ids` | `list[int]` | Omit | `minimum=1`, `min_items=1`, `max_items=500`, `unique=true` |
 
+`ball_id` — Zero does not restrict the result to one object.
+
 **Return path** `total`, `ships`, `offset`, `truncated`, `objects`
 
 **Inside `objects[]`** `ball_id`, `item_id`, `type_id`, `type_name`, `group_name`, `name`, `distance`, `azimuth`, `elevation`, `lootable`
@@ -624,7 +712,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SYSTEM_LOADED`
+**Declared conditions** [`SYSTEM_LOADED`](conditions.md#system_loaded)
 
 **Untrusted output paths** `/ships/*/name`, `/ships/*/owner_name`, `/ships/*/pilot_name`
 
@@ -642,7 +730,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SYSTEM_LOADED`
+**Declared conditions** [`SYSTEM_LOADED`](conditions.md#system_loaded)
 
 No arguments.
 
@@ -658,7 +746,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 **Untrusted output paths** `/structures/*/name`
 
@@ -672,7 +760,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -680,6 +768,12 @@ No arguments.
 | `reach` | `float` | `5000.0` | `minimum=100.0`, `maximum=50000.0` |
 | `width` | `float` | `0.0` | `minimum=0.0` |
 | `ball_id` | `int` | `0` | — |
+
+`width` — Zero requests a line of negligible width.
+
+`ball_id` — Zero omits the extra directional test.
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Return path** `reach`, `width`, `looks`
 
@@ -691,11 +785,13 @@ No arguments.
 
 `ship` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | `0` | `minimum=0` |
+
+`ball_id` — Zero uses the docked counterpart. Disambiguate multiple connections explicitly.
 
 **Return path** `merged`, `sections`, `modules`, `shed_section_ids`
 
@@ -717,7 +813,7 @@ No arguments.
 
 `nav` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `SHIP_POWERED`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`SHIP_POWERED`](conditions.md#ship_powered), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -750,7 +846,7 @@ No arguments.
 
 `nav` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -768,7 +864,7 @@ No arguments.
 
 `nav` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `SHIP_POWERED`, `CAN_MOVE`, `NOT_LEAPING`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`SHIP_POWERED`](conditions.md#ship_powered), [`CAN_MOVE`](conditions.md#can_move), [`NOT_LEAPING`](conditions.md#not_leaping), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -782,7 +878,7 @@ No arguments.
 
 `nav` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `NOT_IN_WARP`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`NOT_IN_WARP`](conditions.md#not_in_warp)
 
 No arguments.
 
@@ -794,7 +890,7 @@ No arguments.
 
 `nav` scope · `act` effect · 10 s budget
 
-**Declared conditions** `DOCKED_ANYWHERE`
+**Declared conditions** [`DOCKED_ANYWHERE`](conditions.md#docked_anywhere)
 
 No arguments.
 
@@ -806,13 +902,15 @@ No arguments.
 
 `nav` scope · `act` effect · 20 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 **Untrusted output paths** `/berthed_ship/name`
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | `0` | `minimum=0` |
+
+`ball_id` — Zero selects the current Refuge.
 
 **Partial result** `issued`, `pending`, `settled`, `ball_id`, `my_berth`, `berthed_ship`
 
@@ -824,12 +922,14 @@ No arguments.
 
 `nav` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `SYSTEM_LOADED`, `SHIP_POWERED`, `NOT_SCRAMBLED`, `WARP_ALLOWED`, `WARP_ENGINE`, `HAS_FUEL`, `NOT_OVERLOADED`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`SYSTEM_LOADED`](conditions.md#system_loaded), [`SHIP_POWERED`](conditions.md#ship_powered), [`NOT_SCRAMBLED`](conditions.md#not_scrambled), [`WARP_ALLOWED`](conditions.md#warp_allowed), [`WARP_ENGINE`](conditions.md#warp_engine), [`HAS_FUEL`](conditions.md#has_fuel), [`NOT_OVERLOADED`](conditions.md#not_overloaded), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
 | `distance` | `float` | `0.0` | `minimum=0.0`, `maximum=100000.0` |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Return path** `issued`, `pending`, `ball_id`, `distance`
 
@@ -841,11 +941,13 @@ No arguments.
 
 `nav` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `SYSTEM_LOADED`, `SHIP_POWERED`, `NOT_SCRAMBLED`, `WARP_ALLOWED`, `WARP_ENGINE`, `HAS_FUEL`, `NOT_OVERLOADED`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`SYSTEM_LOADED`](conditions.md#system_loaded), [`SHIP_POWERED`](conditions.md#ship_powered), [`NOT_SCRAMBLED`](conditions.md#not_scrambled), [`WARP_ALLOWED`](conditions.md#warp_allowed), [`WARP_ENGINE`](conditions.md#warp_engine), [`HAS_FUEL`](conditions.md#has_fuel), [`NOT_OVERLOADED`](conditions.md#not_overloaded), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `beacon_id` | `int` | Required | — |
+
+**Reads for `beacon_id`** [`list_beacons`](nav.md#command-list_beacons)
 
 **Return path** `issued`, `pending`, `beacon_id`
 
@@ -857,12 +959,18 @@ No arguments.
 
 `nav` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `SYSTEM_LOADED`, `SHIP_POWERED`, `NOT_SCRAMBLED`, `WARP_ALLOWED`, `WARP_ENGINE`, `HAS_FUEL`, `NOT_OVERLOADED`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`SYSTEM_LOADED`](conditions.md#system_loaded), [`SHIP_POWERED`](conditions.md#ship_powered), [`NOT_SCRAMBLED`](conditions.md#not_scrambled), [`WARP_ALLOWED`](conditions.md#warp_allowed), [`WARP_ENGINE`](conditions.md#warp_engine), [`HAS_FUEL`](conditions.md#has_fuel), [`NOT_OVERLOADED`](conditions.md#not_overloaded), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `item_id` | `int` | `0` | — |
 | `ball_id` | `int` | `0` | — |
+
+`item_id` — Zero selects by ball_id instead.
+
+**Reads for `item_id`** [`list_my_structures`](build.md#command-list_my_structures) · [`list_visible_structures`](nav.md#command-list_visible_structures)
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Return path** `issued`, `pending`, `item_id`
 

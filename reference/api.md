@@ -79,7 +79,7 @@ No arguments.
 
 `ui` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -99,6 +99,8 @@ No arguments.
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `name` | `str` | Required | — |
+
+**Reads for `name`** [`list_keys`](api.md#command-list_keys)
 
 **Partial result** `issued`, `pending`, `name`, `view`, `tab`
 

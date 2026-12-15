@@ -50,6 +50,8 @@ No arguments.
 |---|---|---|---|
 | `key` | `str` | Required | — |
 
+**Reads for `key`** [`list_objectives`](objectives.md#command-list_objectives)
+
 **Return path** `skipped`, `completed`, `total`
 
 **Possible game errors** `no_objective`, `not_skipped`

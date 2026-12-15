@@ -1,0 +1,111 @@
+"""Offline examples for a few 3847335 response shapes. No client connection."""
+import json
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def correlate(expected, replies):
+    """This example uses nonempty string IDs and leaves missing replies unknown."""
+    ids = set(expected)
+    if not 1 <= len(expected) <= 16 or len(ids) != len(expected):
+        raise ValueError("Expected 1 to 16 distinct IDs")
+    if not all(isinstance(x, str) and x for x in ids):
+        raise ValueError("Use nonempty string IDs")
+    if not isinstance(replies, list):
+        raise ValueError("Check for a batch-level error")
+    found = {}
+    for row in replies:
+        key = row.get("id")
+        if key not in ids or key in found:
+            raise ValueError("Unexpected or duplicate reply")
+        if row.get("jsonrpc") != "2.0" or ("result" in row) == ("error" in row):
+            raise ValueError("Expected exactly one result or error")
+        found[key] = row
+    return {key: found.get(key) for key in expected}
+
+
+def error_codes(reply):
+    error = reply["error"]
+    data = error.get("data", {})
+    return error["code"], data.get("code"), data.get("detail", {}).get("reason")
+
+
+def expand(value, parts, path=""):
+    """Resolve the simple field and array templates in this build."""
+    if not parts:
+        yield path
+        return
+    head, *rest = parts
+    if head == "*" and isinstance(value, list):
+        for index, child in enumerate(value):
+            yield from expand(child, rest, f"{path}/{index}")
+    elif isinstance(value, dict) and head in value:
+        escaped = head.replace("~", "~0").replace("/", "~1")
+        yield from expand(value[head], rest, f"{path}/{escaped}")
+
+
+def expected_paths(entry, value):
+    return {path for template in entry.get("untrusted", [])
+            for path in expand(value, template[1:].split("/"))}
+
+
+def event_parts(entry, payload):
+    """Separate annotations without losing them. Flag shape drift for review."""
+    fields = dict(payload)
+    paths = fields.pop("untrusted", None)
+    if fields.keys() != entry["fields"].keys():
+        raise ValueError("Changed event fields")
+    if entry.get("untrusted"):
+        if not isinstance(paths, list) or not all(isinstance(p, str) for p in paths):
+            raise ValueError("Missing or malformed metadata")
+        if set(paths) != expected_paths(entry, fields):
+            raise ValueError("Review unexpected paths")
+    elif "untrusted" in payload:
+        raise ValueError("New metadata")
+    return fields, paths
+
+
+def must_reject(function, *args):
+    try:
+        function(*args)
+    except ValueError:
+        return
+    raise AssertionError("Expected a rejection")
+
+
+def main():
+    rows = json.loads((ROOT / "data/3847335.json").read_text())["entries"]
+    index = {(r["kind"], r["name"]): r for r in rows}
+    # Exercise the actual fictional examples printed in the guide.
+    guide = (ROOT / "docs/decoding.md").read_text()
+    error, event = [json.loads(block) for block in re.findall(r"```json\n(.*?)\n```", guide, re.S)]
+    ok = {"jsonrpc": "2.0", "id": "range-1", "result": {"range_ly": 0}}
+    ids = ["range-1", "bearing-7", "missing"]
+    answers = correlate(ids, [error, ok])
+    assert answers["missing"] is None and answers["range-1"]["result"]["range_ly"] == 0
+    assert error_codes(answers["bearing-7"]) == (-32000, "game_error", "unknown_object")
+    must_reject(correlate, ids, error)
+    must_reject(correlate, ids, [ok, ok])
+    must_reject(correlate, ids, [dict(ok, error={})])
+    must_reject(correlate, [str(i) for i in range(17)], [])
+    params = event["params"]
+    entry = index["event", params["event"]]
+    payload = params["payload"]
+    fields, markers = event_parts(entry, payload)
+    assert fields.keys() == {"subject", "body"} and markers == ["/subject", "/body"]
+    assert "untrusted" in payload
+    must_reject(event_parts, entry, fields)
+    must_reject(event_parts, entry, dict(payload, extra=1))
+    must_reject(event_parts, entry, dict(payload, untrusted=[]))
+    near = index["command", "list_nearby"]
+    scene = {"objects": [{"name": "A"}, {"name": "B", "owner_name": None}]}
+    assert expected_paths(near, scene) == {"/objects/0/name", "/objects/1/name",
+                                          "/objects/1/owner_name"}
+    assert expected_paths(near, {"objects": []}) == set()
+    print("Synthetic batch, error, event metadata and wildcard checks passed.")
+
+
+if __name__ == "__main__":
+    main()

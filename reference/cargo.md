@@ -6,11 +6,13 @@
 
 `cargo` scope · `value` effect · 30 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Partial result** `ball_id`
 
@@ -20,13 +22,17 @@
 
 `wallet` scope · `value` effect · 20 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
 | `item_id` | `int` | Required | — |
 | `quantity` | `int` | Required | `minimum=1` |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
+
+**Reads for `item_id`** [`get_trader`](cargo.md#command-get_trader)
 
 **Return path** `issued`, `pending`, `type_id`, `bought`
 
@@ -38,12 +44,14 @@
 
 `wallet` scope · `value` effect · 60 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
 | `quantity` | `int` | Required | `minimum=1`, `maximum=100` |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Partial result** `ball_id`
 
@@ -67,11 +75,13 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Partial result** `ball_id`, `online`, `in_reach`
 
@@ -81,11 +91,13 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Return path** `ball_id`, `access_range`, `distance`, `for_sale`, `wanted`, `wealth`
 
@@ -93,12 +105,18 @@ No arguments.
 
 `cargo` scope · `value` effect · 30 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `NO_MESSAGE_BOX`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`NO_MESSAGE_BOX`](conditions.md#no_message_box), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `item_id` | `int` | `0` | `minimum=0` |
 | `item_ids` | `list[int]` | Omit | `max_items=200`, `unique=true` |
+
+`item_id` — Zero delegates selection to item_ids.
+
+**Reads for `item_id`** [`list_cargo`](cargo.md#command-list_cargo)
+
+**Reads for `item_ids`** [`list_cargo`](cargo.md#command-list_cargo)
 
 **Return path** `issued`, `pending`, `item_id`
 
@@ -112,12 +130,16 @@ No arguments.
 
 `build` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `item_id` | `int` | Required | — |
 | `target_id` | `int` | `0` | — |
+
+**Reads for `item_id`** [`list_cargo`](cargo.md#command-list_cargo)
+
+**Reads for `target_id`** [`list_cast_targets`](nav.md#command-list_cast_targets)
 
 **Return path** `launched`, `item_id`, `type_id`, `type_name`, `creation_id`, `message`
 
@@ -129,7 +151,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 No arguments.
 
@@ -143,11 +165,13 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Return path** `ball_id`, `items`
 
@@ -157,7 +181,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `DOCK_HOLD`
+**Declared conditions** [`DOCK_HOLD`](conditions.md#dock_hold)
 
 No arguments.
 
@@ -169,11 +193,13 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Return path** `ball_id`, `kind`, `items`
 
@@ -181,11 +207,13 @@ No arguments.
 
 `cargo` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `NO_MESSAGE_BOX`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`NO_MESSAGE_BOX`](conditions.md#no_message_box), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Partial result** `issued`, `ball_id`, `contents`, `taken`, `cargo_full`, `prompt_id`
 
@@ -197,13 +225,19 @@ No arguments.
 
 `cargo` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`, `NO_MESSAGE_BOX`
+**Declared conditions** [`SHIP`](conditions.md#ship), [`NO_MESSAGE_BOX`](conditions.md#no_message_box)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `item_id` | `int` | Required | — |
 | `container_id` | `int` | Required | — |
 | `quantity` | `float` | `0` | `minimum=0` |
+
+**Reads for `item_id`** [`list_cargo`](cargo.md#command-list_cargo)
+
+**Reads for `container_id`** [`list_cargo`](cargo.md#command-list_cargo)
+
+`quantity` — Zero selects the whole stack.
 
 **Partial result** `moved`, `item_id`, `container_id`, `container`, `quantity`
 
@@ -215,13 +249,19 @@ No arguments.
 
 `cargo` scope · `act` effect · 25 s budget · **Wallet may be required**
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `NO_MESSAGE_BOX`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`NO_MESSAGE_BOX`](conditions.md#no_message_box), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
 | `item_id` | `int` | Required | — |
 | `quantity` | `float` | `0` | `minimum=0` |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
+
+**Reads for `item_id`** [`list_cargo`](cargo.md#command-list_cargo)
+
+`quantity` — Zero selects the whole stack.
 
 **Return path** `issued`, `pending`, `ball_id`, `type_id`, `quantity`, `stored`
 
@@ -238,6 +278,12 @@ No arguments.
 | `type_id` | `int` | `0` | — |
 | `amount` | `int` | `0` | `minimum=0` |
 
+`type_id` — Zero selects the first fuel option.
+
+**Reads for `type_id`** [`get_dock_services`](cargo.md#command-get_dock_services)
+
+`amount` — Zero requests a full tank.
+
 **Return path** `issued`, `pending`, `type_id`, `fuel`, `fuel_capacity`
 
 **Possible game errors** `not_docked`, `no_refueling`, `wrong_fuel`, `tank_full`, `not_refuelled`
@@ -248,7 +294,7 @@ No arguments.
 
 `cargo` scope · `value` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -264,12 +310,14 @@ No arguments.
 
 `cargo` scope · `value` effect · 25 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
 | `quantity` | `int` | Required | `minimum=1` |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Return path** `issued`, `pending`, `sold`, `feral_data_held`, `wallet`
 
@@ -281,13 +329,17 @@ No arguments.
 
 `cargo` scope · `value` effect · 20 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
 | `type_id` | `int` | Required | — |
 | `quantity` | `int` | Required | `minimum=1` |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
+
+**Reads for `type_id`** [`get_trader`](cargo.md#command-get_trader)
 
 **Return path** `issued`, `pending`, `type_id`, `sold`
 
@@ -299,12 +351,14 @@ No arguments.
 
 `cargo` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`, `NO_MESSAGE_BOX`
+**Declared conditions** [`SHIP`](conditions.md#ship), [`NO_MESSAGE_BOX`](conditions.md#no_message_box)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `item_id` | `int` | Required | — |
 | `quantity` | `float` | Required | `minimum=0` |
+
+**Reads for `item_id`** [`list_cargo`](cargo.md#command-list_cargo)
 
 **Return path** `split`, `pending`, `item_id`, `left`, `new_item_id`, `quantity`, `unit`
 
@@ -316,11 +370,15 @@ No arguments.
 
 `cargo` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | `0` | `minimum=0` |
+
+`ball_id` — Zero selects ship cargo.
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Return path** `issued`, `pending`, `stacks_before`, `stacks_after`, `still_split`
 
@@ -330,11 +388,13 @@ No arguments.
 
 `cargo` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Return path** `issued`, `pending`, `ball_id`, `type_name`
 
@@ -346,13 +406,19 @@ No arguments.
 
 `cargo` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `NO_MESSAGE_BOX`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`NO_MESSAGE_BOX`](conditions.md#no_message_box), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
 | `item_id` | `int` | Required | — |
 | `quantity` | `int` | `0` | `minimum=0` |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
+
+**Reads for `item_id`** [`list_container`](cargo.md#command-list_container)
+
+`quantity` — Zero selects the whole stack.
 
 **Partial result** `issued`, `pending`, `ball_id`, `taken`
 
@@ -364,11 +430,15 @@ No arguments.
 
 `cargo` scope · `act` effect · 10 s budget
 
-**Declared conditions** `DOCK_HOLD`
+**Declared conditions** [`DOCK_HOLD`](conditions.md#dock_hold)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `item_id` | `int` | `0` | — |
+
+`item_id` — Zero selects everything in the dock hold.
+
+**Reads for `item_id`** [`list_dock_hold`](cargo.md#command-list_dock_hold)
 
 **Return path** `issued`, `pending`
 
@@ -380,7 +450,7 @@ No arguments.
 
 `cargo` scope · `act` effect · 25 s budget · **Wallet may be required**
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `NO_MESSAGE_BOX`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`NO_MESSAGE_BOX`](conditions.md#no_message_box), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -388,6 +458,14 @@ No arguments.
 | `item_id` | `int` | `0` | — |
 | `type_id` | `int` | `0` | — |
 | `quantity` | `float` | `0` | `minimum=0` |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
+
+`item_id` — Zero selects by type_id instead.
+
+**Reads for `item_id`** [`list_storage`](cargo.md#command-list_storage)
+
+`quantity` — Zero selects the whole stack.
 
 **Return path** `issued`, `pending`, `ball_id`, `type_id`, `quantity`, `in_cargo`
 

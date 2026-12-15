@@ -1,5 +1,9 @@
 # Change history
 
+## 2026-12-15 · Availability and response handling for 3847335
+
+Mapped 51 [conditions](reference/conditions.md) across 207 commands, linked 241 arguments to related reads and added 60 usage notes. Added [batch and metadata checks](docs/decoding.md), [connection diagnostics](docs/health.md) and [player interaction guidance](docs/prompts.md). Static evidence and fictional examples only.
+
 ## 2026-12-15 · Results and integration notes for 3847335
 
 Added [return paths, partial fields and refusal notes](docs/results.md), explanations for all 43 event triggers, a synthetic observer, [MCP layout guidance](docs/mcp.md), [companion architecture](docs/companion.md) and [collision geometry](docs/geometry.md). The original input snapshot is unchanged. Examples and tests are offline. Live verification remains open.

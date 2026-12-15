@@ -32,6 +32,8 @@ The Windows registry of running instances uses JSON files under `%LOCALAPPDATA%\
 
 The implementation declares a connection rate of 20 requests/s with a burst of 40, a 64 KiB request limit and 16 connections. Individual operations can have lower limits. Start well below these values. They are implementation details, not a service guarantee.
 
+For batches of up to 16 read calls and the structure of individual failures, see [decoding](decoding.md). A successful ping can be independent of ordinary command processing. See [connection health](health.md).
+
 ## Troubleshooting by symptom
 
 | Symptom | Check first |
@@ -47,4 +49,4 @@ The implementation declares a connection rate of 20 requests/s with a burst of 4
 | Stream closed | Check for a slow consumer. [Resubscribe and reconcile](events.md). |
 | Timeout after an action | Inspect current state before retrying. The action may already have happened. |
 
-JSON-RPC errors include −32700 parse, −32600 request, −32601 method, −32602 parameters and −32603 internal error. This build also declares −32000 game, −32001 consent and −32003 protocol errors. Record the numeric code and sanitized reason separately.
+JSON-RPC errors include −32700 parse, −32600 request, −32601 method, −32602 parameters and −32603 internal error. This build also declares −32000 game, −32001 consent, −32002 rate limiting and −32003 protocol errors. Record the numeric code and sanitized reason separately.

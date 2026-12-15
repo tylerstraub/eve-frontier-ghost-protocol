@@ -6,7 +6,7 @@
 
 `wallet` scope · `act` effect · 40 s budget
 
-**Declared conditions** `BLOCKCHAIN_IN_CLIENT`
+**Declared conditions** [`BLOCKCHAIN_IN_CLIENT`](conditions.md#blockchain_in_client)
 
 **Untrusted output paths** `/error`, `/objects/*/type`, `/events/*`, `/balance_changes/*/coin_type`, `/your_outflows`, `/your_objects_leaving/*/type`, `/keys_touched/*/type`
 
@@ -22,7 +22,7 @@
 
 `wallet` scope · `act` effect · 20 s budget
 
-**Declared conditions** `BLOCKCHAIN_IN_CLIENT`
+**Declared conditions** [`BLOCKCHAIN_IN_CLIENT`](conditions.md#blockchain_in_client)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -34,7 +34,7 @@
 
 `wallet` scope · `value` effect · 60 s budget
 
-**Declared conditions** `BLOCKCHAIN_IN_CLIENT`
+**Declared conditions** [`BLOCKCHAIN_IN_CLIENT`](conditions.md#blockchain_in_client)
 
 **Untrusted output paths** `/effects`
 

@@ -22,7 +22,7 @@
 
 `observe` scope · `read` effect · 30 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 **Untrusted output paths** `/services/*/name`, `/services/*/dapp_url`, `/services/*/extension`
 
@@ -52,13 +52,15 @@ No arguments.
 
 `observe` scope · `read` effect · 30 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 **Untrusted output paths** `/name`, `/description`, `/dapp_url`, `/extension`, `/owner/name`
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Partial result** `ball_id`, `item_id`, `owner`
 
@@ -68,7 +70,7 @@ No arguments.
 
 `wallet` scope · `value` effect · 90 s budget
 
-**Declared conditions** `BLOCKCHAIN_IN_CLIENT`
+**Declared conditions** [`BLOCKCHAIN_IN_CLIENT`](conditions.md#blockchain_in_client)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -83,13 +85,15 @@ No arguments.
 
 `observe` scope · `read` effect · 40 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 **Untrusted output paths** `/url`, `/title`, `/text`
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`find_services`](chain.md#command-find_services) · [`list_nearby`](nav.md#command-list_nearby)
 
 **Return path** `ball_id`, `url`, `title`, `text`, `truncated`
 
@@ -101,7 +105,7 @@ No arguments.
 
 `wallet` scope · `value` effect · 60 s budget
 
-**Declared conditions** `BLOCKCHAIN_IN_CLIENT`
+**Declared conditions** [`BLOCKCHAIN_IN_CLIENT`](conditions.md#blockchain_in_client)
 
 **Untrusted output paths** `/extension`
 
@@ -110,6 +114,8 @@ No arguments.
 | `item_id` | `int` | Required | — |
 | `action` | `str` | `"authorize"` | `choices=["authorize", "revoke", "freeze"]` |
 | `extension_type` | `str` | `""` | `max_length=300` |
+
+**Reads for `item_id`** [`list_my_structures`](build.md#command-list_my_structures)
 
 **Partial result** `item_id`, `settled`, `extension`, `extension_frozen`
 

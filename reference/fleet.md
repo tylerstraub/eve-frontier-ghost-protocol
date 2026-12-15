@@ -6,7 +6,7 @@
 
 `fleet` scope · `act` effect · 10 s budget
 
-**Declared conditions** `IN_FLEET`
+**Declared conditions** [`IN_FLEET`](conditions.md#in_fleet)
 
 **Untrusted output paths** `/advert/name`, `/advert/description`
 
@@ -24,12 +24,14 @@
 
 `fleet` scope · `act` effect · 10 s budget
 
-**Declared conditions** `IN_FLEET`, `FLEET_BOSS`
+**Declared conditions** [`IN_FLEET`](conditions.md#in_fleet), [`FLEET_BOSS`](conditions.md#fleet_boss)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `character_id` | `int` | Required | — |
 | `accept` | `bool` | Required | — |
+
+**Reads for `character_id`** [`list_fleet_join_requests`](fleet.md#command-list_fleet_join_requests)
 
 **Return path** `issued`, `pending`, `character_id`, `accepted`
 
@@ -43,6 +45,8 @@
 |---|---|---|---|
 | `fleet_id` | `int` | Required | — |
 
+**Reads for `fleet_id`** [`list_fleet_adverts`](fleet.md#command-list_fleet_adverts)
+
 **Return path** `issued`, `pending`, `fleet_id`
 
 **Possible game errors** `in_fleet`
@@ -53,7 +57,7 @@
 
 `fleet` scope · `act` effect · 10 s budget
 
-**Declared conditions** `IN_FLEET`
+**Declared conditions** [`IN_FLEET`](conditions.md#in_fleet)
 
 **Untrusted output paths** `/wings/*/name`, `/wings/*/squads/*/name`
 
@@ -65,7 +69,7 @@ No arguments.
 
 `fleet` scope · `act` effect · 10 s budget
 
-**Declared conditions** `NOT_IN_FLEET`
+**Declared conditions** [`NOT_IN_FLEET`](conditions.md#not_in_fleet)
 
 No arguments.
 
@@ -79,7 +83,7 @@ No arguments.
 
 `fleet` scope · `act` effect · 10 s budget
 
-**Declared conditions** `IN_FLEET`
+**Declared conditions** [`IN_FLEET`](conditions.md#in_fleet)
 
 **Untrusted output paths** `/wings/*/name`, `/wings/*/squads/*/name`
 
@@ -87,13 +91,15 @@ No arguments.
 |---|---|---|---|
 | `wing_id` | `int` | Required | — |
 
+**Reads for `wing_id`** [`get_fleet_structure`](fleet.md#command-get_fleet_structure)
+
 **Partial result** `issued`, `pending`, `settled`
 
 ## Command create_wing
 
 `fleet` scope · `act` effect · 10 s budget
 
-**Declared conditions** `IN_FLEET`
+**Declared conditions** [`IN_FLEET`](conditions.md#in_fleet)
 
 **Untrusted output paths** `/wings/*/name`, `/wings/*/squads/*/name`
 
@@ -105,7 +111,7 @@ No arguments.
 
 `fleet` scope · `act` effect · 10 s budget
 
-**Declared conditions** `IN_FLEET`
+**Declared conditions** [`IN_FLEET`](conditions.md#in_fleet)
 
 **Untrusted output paths** `/wings/*/name`, `/wings/*/squads/*/name`
 
@@ -113,13 +119,15 @@ No arguments.
 |---|---|---|---|
 | `squad_id` | `int` | Required | — |
 
+**Reads for `squad_id`** [`get_fleet_structure`](fleet.md#command-get_fleet_structure)
+
 **Partial result** `issued`, `pending`, `settled`
 
 ## Command delete_wing
 
 `fleet` scope · `act` effect · 10 s budget
 
-**Declared conditions** `IN_FLEET`
+**Declared conditions** [`IN_FLEET`](conditions.md#in_fleet)
 
 **Untrusted output paths** `/wings/*/name`, `/wings/*/squads/*/name`
 
@@ -127,13 +135,15 @@ No arguments.
 |---|---|---|---|
 | `wing_id` | `int` | Required | — |
 
+**Reads for `wing_id`** [`get_fleet_structure`](fleet.md#command-get_fleet_structure)
+
 **Partial result** `issued`, `pending`, `settled`
 
 ## Command fleet_broadcast
 
 `fleet` scope · `act` effect · 10 s budget
 
-**Declared conditions** `IN_FLEET`
+**Declared conditions** [`IN_FLEET`](conditions.md#in_fleet)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -167,7 +177,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `IN_FLEET`
+**Declared conditions** [`IN_FLEET`](conditions.md#in_fleet)
 
 **Untrusted output paths** `/wings/*/name`, `/wings/*/squads/*/name`
 
@@ -183,7 +193,7 @@ No arguments.
 
 `fleet` scope · `act` effect · 10 s budget
 
-**Declared conditions** `IN_FLEET`
+**Declared conditions** [`IN_FLEET`](conditions.md#in_fleet)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -199,11 +209,13 @@ No arguments.
 
 `fleet` scope · `act` effect · 10 s budget
 
-**Declared conditions** `IN_FLEET`
+**Declared conditions** [`IN_FLEET`](conditions.md#in_fleet)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `character_id` | `int` | Required | — |
+
+**Reads for `character_id`** [`get_fleet`](fleet.md#command-get_fleet)
 
 **Return path** `issued`, `pending`, `character_id`
 
@@ -215,7 +227,7 @@ No arguments.
 
 `fleet` scope · `act` effect · 10 s budget
 
-**Declared conditions** `IN_FLEET`
+**Declared conditions** [`IN_FLEET`](conditions.md#in_fleet)
 
 No arguments.
 
@@ -237,7 +249,7 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `IN_FLEET`
+**Declared conditions** [`IN_FLEET`](conditions.md#in_fleet)
 
 **Untrusted output paths** `/broadcasts/*/char_name`, `/broadcasts/*/label`
 
@@ -249,7 +261,7 @@ No arguments.
 
 `fleet` scope · `read` effect · 10 s budget
 
-**Declared conditions** `IN_FLEET`, `FLEET_BOSS`
+**Declared conditions** [`IN_FLEET`](conditions.md#in_fleet), [`FLEET_BOSS`](conditions.md#fleet_boss)
 
 **Untrusted output paths** `/requests/*/name`
 
@@ -263,11 +275,13 @@ No arguments.
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `IN_FLEET`
+**Declared conditions** [`IN_FLEET`](conditions.md#in_fleet)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `character_id` | `int` | Required | — |
+
+**Reads for `character_id`** [`get_fleet`](fleet.md#command-get_fleet)
 
 **Return path** `character_id`, `moves`
 
@@ -277,11 +291,13 @@ No arguments.
 
 `fleet` scope · `act` effect · 10 s budget
 
-**Declared conditions** `IN_FLEET`, `FLEET_BOSS`
+**Declared conditions** [`IN_FLEET`](conditions.md#in_fleet), [`FLEET_BOSS`](conditions.md#fleet_boss)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `character_id` | `int` | Required | — |
+
+**Reads for `character_id`** [`get_fleet`](fleet.md#command-get_fleet)
 
 **Return path** `issued`, `pending`, `character_id`
 
@@ -293,7 +309,7 @@ No arguments.
 
 `fleet` scope · `act` effect · 10 s budget
 
-**Declared conditions** `IN_FLEET`
+**Declared conditions** [`IN_FLEET`](conditions.md#in_fleet)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -301,6 +317,12 @@ No arguments.
 | `role` | `str` | Required | `max_length=20` |
 | `wing_id` | `int` | `0` | — |
 | `squad_id` | `int` | `0` | — |
+
+**Reads for `character_id`** [`get_fleet`](fleet.md#command-get_fleet)
+
+**Reads for `wing_id`** [`list_fleet_moves`](fleet.md#command-list_fleet_moves)
+
+**Reads for `squad_id`** [`list_fleet_moves`](fleet.md#command-list_fleet_moves)
 
 **Return path** `issued`, `pending`, `character_id`, `role`
 
@@ -312,7 +334,7 @@ No arguments.
 
 `fleet` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `IN_FLEET`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`IN_FLEET`](conditions.md#in_fleet)
 
 No arguments.
 
@@ -322,7 +344,7 @@ No arguments.
 
 `fleet` scope · `act` effect · 10 s budget
 
-**Declared conditions** `IN_FLEET`
+**Declared conditions** [`IN_FLEET`](conditions.md#in_fleet)
 
 No arguments.
 
@@ -334,7 +356,7 @@ No arguments.
 
 `fleet` scope · `act` effect · 10 s budget
 
-**Declared conditions** `IN_FLEET`
+**Declared conditions** [`IN_FLEET`](conditions.md#in_fleet)
 
 **Untrusted output paths** `/wings/*/name`, `/wings/*/squads/*/name`
 
@@ -343,13 +365,15 @@ No arguments.
 | `squad_id` | `int` | Required | — |
 | `name` | `str` | Required | `max_length=100` |
 
+**Reads for `squad_id`** [`get_fleet_structure`](fleet.md#command-get_fleet_structure)
+
 **Partial result** `issued`, `pending`, `settled`
 
 ## Command rename_wing
 
 `fleet` scope · `act` effect · 10 s budget
 
-**Declared conditions** `IN_FLEET`
+**Declared conditions** [`IN_FLEET`](conditions.md#in_fleet)
 
 **Untrusted output paths** `/wings/*/name`, `/wings/*/squads/*/name`
 
@@ -358,13 +382,15 @@ No arguments.
 | `wing_id` | `int` | Required | — |
 | `name` | `str` | Required | `max_length=100` |
 
+**Reads for `wing_id`** [`get_fleet_structure`](fleet.md#command-get_fleet_structure)
+
 **Partial result** `issued`, `pending`, `settled`
 
 ## Command respond_fleet_invite
 
 `fleet` scope · `act` effect · 10 s budget
 
-**Declared conditions** `INVITE_OPEN`
+**Declared conditions** [`INVITE_OPEN`](conditions.md#invite_open)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -380,7 +406,7 @@ No arguments.
 
 `fleet` scope · `act` effect · 10 s budget
 
-**Declared conditions** `IN_FLEET`
+**Declared conditions** [`IN_FLEET`](conditions.md#in_fleet)
 
 **Untrusted output paths** `/wings/*/name`, `/wings/*/squads/*/name`
 
@@ -388,13 +414,17 @@ No arguments.
 |---|---|---|---|
 | `squad_id` | `int` | Required | — |
 
+`squad_id` — Zero means no automatic squad.
+
+**Reads for `squad_id`** [`get_fleet_structure`](fleet.md#command-get_fleet_structure)
+
 **Partial result** `issued`, `pending`, `settled`
 
 ## Command set_takes_fleet_warp
 
 `fleet` scope · `act` effect · 10 s budget
 
-**Declared conditions** `IN_FLEET`
+**Declared conditions** [`IN_FLEET`](conditions.md#in_fleet)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -406,12 +436,14 @@ No arguments.
 
 `fleet` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `IN_FLEET`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`IN_FLEET`](conditions.md#in_fleet)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
 | `tag` | `str` | `""` | `max_length=1` |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Return path** `ball_id`, `tag`, `target_tags`
 
@@ -423,12 +455,14 @@ No arguments.
 
 `fleet` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `IN_FLEET`, `FLEET_COMMANDER`, `SHIP_POWERED`, `WARP_ALLOWED`, `WARP_ENGINE`, `HAS_FUEL`, `NOT_OVERLOADED`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`IN_FLEET`](conditions.md#in_fleet), [`FLEET_COMMANDER`](conditions.md#fleet_commander), [`SHIP_POWERED`](conditions.md#ship_powered), [`WARP_ALLOWED`](conditions.md#warp_allowed), [`WARP_ENGINE`](conditions.md#warp_engine), [`HAS_FUEL`](conditions.md#has_fuel), [`NOT_OVERLOADED`](conditions.md#not_overloaded), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
 | `distance` | `float` | `0.0` | `minimum=0.0`, `maximum=100000.0` |
+
+**Reads for `ball_id`** [`list_landmarks`](nav.md#command-list_landmarks) · [`list_nearby`](nav.md#command-list_nearby)
 
 **Return path** `issued`, `pending`, `ball_id`, `distance`
 
@@ -438,12 +472,14 @@ No arguments.
 
 `fleet` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `IN_FLEET`, `SHIP_POWERED`, `NOT_SCRAMBLED`, `WARP_ALLOWED`, `WARP_ENGINE`, `HAS_FUEL`, `NOT_OVERLOADED`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`IN_FLEET`](conditions.md#in_fleet), [`SHIP_POWERED`](conditions.md#ship_powered), [`NOT_SCRAMBLED`](conditions.md#not_scrambled), [`WARP_ALLOWED`](conditions.md#warp_allowed), [`WARP_ENGINE`](conditions.md#warp_engine), [`HAS_FUEL`](conditions.md#has_fuel), [`NOT_OVERLOADED`](conditions.md#not_overloaded), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `character_id` | `int` | Required | — |
 | `distance` | `float` | `0.0` | `minimum=0.0`, `maximum=100000.0` |
+
+**Reads for `character_id`** [`get_fleet`](fleet.md#command-get_fleet)
 
 **Return path** `issued`, `pending`, `character_id`
 
@@ -455,13 +491,15 @@ No arguments.
 
 `fleet` scope · `act` effect · 10 s budget
 
-**Declared conditions** `IN_FLEET`
+**Declared conditions** [`IN_FLEET`](conditions.md#in_fleet)
 
 **Untrusted output paths** `/wings/*/name`, `/wings/*/squads/*/name`
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `squad_id` | `int` | Required | — |
+
+**Reads for `squad_id`** [`get_fleet_structure`](fleet.md#command-get_fleet_structure)
 
 **Partial result** `issued`, `pending`, `settled`
 

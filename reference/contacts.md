@@ -43,6 +43,8 @@
 | `character_id` | `int` | Required | — |
 | `watchlist` | `bool` | `false` | — |
 
+**Reads for `character_id`** [`list_contacts`](contacts.md#command-list_contacts)
+
 **Partial result** `labels`, `personal`, `tribe`, `blocked`
 
 ## Command find_character
@@ -85,6 +87,8 @@ No arguments.
 | `name` | `str` | `""` | `max_length=100` |
 | `character_ids` | `list[int]` | Omit | `max_items=50`, `unique=true` |
 
+**Reads for `label_id`** [`list_contacts`](contacts.md#command-list_contacts)
+
 **Partial result** `labels`, `personal`, `tribe`, `blocked`
 
 **Possible game errors** `unknown_action`
@@ -100,6 +104,8 @@ No arguments.
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `character_id` | `int` | Required | — |
+
+**Reads for `character_id`** [`list_contacts`](contacts.md#command-list_contacts)
 
 **Partial result** `labels`, `personal`, `tribe`, `blocked`
 

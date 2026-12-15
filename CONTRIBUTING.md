@@ -21,9 +21,12 @@ Edit hand-written guides in `docs/`. For the reference, change reviewed factual 
 python3 tools/reference.py
 python3 tools/reference.py --check
 python3 examples/observer.py
+python3 examples/decoding.py
 git diff --check
 ```
 
 Keep the matching supplemental notes file in sync. In commands, key_sets lists direct return shapes, partial_keys lists possible fields, nested lists selected children by path, game_errors lists literal reasons and mentions links related commands. Use warning for compatibility issues. In events, summarize the trigger and any important exclusions in original language. Never fill missing fields from a guess.
+
+The matching conditions file maps declared checks to situation names. Keep argument links limited to commands classified as reads, review zero values against the current annotations and rerun the decoder if its guide examples change.
 
 The generator uses Python 3.10+ and the standard library. No game, downloads or authentication are needed. Review the rendered diff before submitting it. Keep examples safe to read and easy to reproduce without risking a ship, spending funds or approving a transaction.

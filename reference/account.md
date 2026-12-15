@@ -6,11 +6,13 @@
 
 `character` scope · `act` effect · 10 s budget
 
-**Declared conditions** `NOT_IN_GAME`
+**Declared conditions** [`NOT_IN_GAME`](conditions.md#not_in_game)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `character_id` | `int` | Required | — |
+
+**Reads for `character_id`** [`list_characters`](account.md#command-list_characters)
 
 **Return path** `issued`, `pending`, `character_id`
 

@@ -6,7 +6,7 @@
 
 `build` scope · `value` effect · 20 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -17,6 +17,8 @@
 | `yaw` | `float` | `0.0` | — |
 | `pitch` | `float` | `0.0` | — |
 | `roll` | `float` | `0.0` | — |
+
+**Reads for `type_id`** [`list_build_options`](build.md#command-list_build_options)
 
 **Partial result** `issued`, `pending`, `type_id`, `ball_id`, `construction_site`
 
@@ -26,11 +28,13 @@
 
 `build` scope · `value` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Return path** `issued`, `pending`, `ball_id`, `removed`
 
@@ -38,7 +42,7 @@
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -49,6 +53,8 @@
 | `yaw` | `float` | `0.0` | — |
 | `pitch` | `float` | `0.0` | — |
 | `roll` | `float` | `0.0` | — |
+
+**Reads for `type_id`** [`list_build_options`](build.md#command-list_build_options)
 
 **Return path** `ok`, `type_id`
 
@@ -60,13 +66,17 @@
 
 `wallet` scope · `value` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `item_id` | `int` | Required | — |
 | `fuel_item_id` | `int` | Required | — |
 | `quantity` | `int` | Required | `minimum=1` |
+
+**Reads for `item_id`** [`list_my_structures`](build.md#command-list_my_structures)
+
+**Reads for `fuel_item_id`** [`list_cargo`](cargo.md#command-list_cargo)
 
 **Return path** `issued`, `pending`, `item_id`, `quantity`
 
@@ -78,7 +88,7 @@
 
 `build` scope · `value` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -86,6 +96,14 @@
 | `type_id` | `int` | Required | — |
 | `quantity` | `int` | Required | `minimum=1` |
 | `inventory_id` | `int` | `0` | — |
+
+**Reads for `ball_id`** [`list_landmarks`](nav.md#command-list_landmarks) · [`list_nearby`](nav.md#command-list_nearby)
+
+**Reads for `type_id`** [`get_deposit`](build.md#command-get_deposit)
+
+`inventory_id` — Zero selects ship cargo.
+
+**Reads for `inventory_id`** [`get_deposit`](build.md#command-get_deposit)
 
 **Partial result** `issued`, `pending`, `ball_id`, `type_id`, `quantity`
 
@@ -95,11 +113,13 @@
 
 `build` scope · `value` effect · 20 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Return path** `issued`, `pending`, `ball_id`, `removed`
 
@@ -116,6 +136,8 @@
 | `description` | `str` | Required | `max_length=1000` |
 | `dapp_url` | `str` | Required | `max_length=500` |
 
+**Reads for `item_id`** [`list_my_structures`](build.md#command-list_my_structures)
+
 **Partial result** `item_id`, `digest`, `settled`
 
 **Related names** [`get_structure_details`](build.md#command-get_structure_details)
@@ -124,11 +146,13 @@
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_landmarks`](nav.md#command-list_landmarks) · [`list_nearby`](nav.md#command-list_nearby)
 
 **Return path** `ball_id`, `kind`, `item_id`, `type_id`, `type_name`, `name`, `items`, `complete`, `inventories`, `can_cancel`, `can_rename`, `gate`
 
@@ -138,13 +162,15 @@
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 **Untrusted output paths** `/link_candidates/*/name`
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Partial result** `ball_id`, `item_id`, `type_id`, `mine`, `online`, `slingshot`, `destination_system_id`, `linked_gate_id`, `link_candidates`, `destination_choices`, `can_jump`
 
@@ -155,6 +181,8 @@
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `item_id` | `int` | Required | — |
+
+**Reads for `item_id`** [`list_my_structures`](build.md#command-list_my_structures)
 
 **Return path** `item_id`, `type_id`, `type_name`, `quantity`, `holds`, `units_per_hour`, `fuels`
 
@@ -170,6 +198,8 @@
 |---|---|---|---|
 | `item_id` | `int` | Required | — |
 
+**Reads for `item_id`** [`list_my_structures`](build.md#command-list_my_structures)
+
 **Partial result** `item_id`, `name`, `description`, `dapp_url`
 
 **Possible game errors** `no_reading`
@@ -178,11 +208,13 @@
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Partial result** `ball_id`, `module_types`, `modules`, `charges`, `ammo`, `ammo_types`
 
@@ -190,12 +222,16 @@
 
 `wallet` scope · `act` effect · 30 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
 | `gate_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
+
+**Reads for `gate_id`** [`get_gate`](build.md#command-get_gate)
 
 **Partial result** `issued`, `pending`, `ball_id`
 
@@ -207,7 +243,7 @@
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SHIP`
+**Declared conditions** [`SHIP`](conditions.md#ship)
 
 No arguments.
 
@@ -231,7 +267,7 @@ No arguments.
 
 `build` scope · `act` effect · 15 s budget
 
-**Declared conditions** `SPACE`, `UNDOCKED`
+**Declared conditions** [`SPACE`](conditions.md#space), [`UNDOCKED`](conditions.md#undocked)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -239,6 +275,12 @@ No arguments.
 | `item_id` | `int` | Required | — |
 | `slot` | `str` | Required | `choices=["module", "ammo"]` |
 | `quantity` | `int` | `0` | `minimum=0` |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
+
+**Reads for `item_id`** [`list_cargo`](cargo.md#command-list_cargo)
+
+`quantity` — Zero selects the whole stack.
 
 **Partial result** `issued`, `pending`
 
@@ -250,11 +292,13 @@ No arguments.
 
 `build` scope · `act` effect · 20 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Return path** `issued`, `pending`, `ball_id`, `published`
 
@@ -264,12 +308,14 @@ No arguments.
 
 `build` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
 | `name` | `str` | Required | `max_length=100` |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Return path** `issued`, `pending`, `ball_id`, `name`
 
@@ -279,12 +325,18 @@ No arguments.
 
 `build` scope · `act` effect · 30 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
 | `solar_system_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
+
+`solar_system_id` — Zero clears the destination.
+
+**Reads for `solar_system_id`** [`get_gate`](build.md#command-get_gate)
 
 **Partial result** `issued`, `pending`, `ball_id`
 
@@ -296,12 +348,14 @@ No arguments.
 
 `wallet` scope · `act` effect · 25 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `item_id` | `int` | Required | — |
 | `online` | `bool` | `true` | — |
+
+**Reads for `item_id`** [`list_my_structures`](build.md#command-list_my_structures)
 
 **Return path** `issued`, `pending`, `item_id`, `online`
 
@@ -313,13 +367,15 @@ No arguments.
 
 `build` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `item_id` | `int` | Required | — |
 | `channel` | `str` | Required | `choices=["off", "tribe", "code"]` |
 | `code` | `str` | `""` | `max_length=32` |
+
+**Reads for `item_id`** [`list_visible_structures`](nav.md#command-list_visible_structures)
 
 **Return path** `issued`, `pending`, `item_id`, `channel`
 
@@ -331,11 +387,13 @@ No arguments.
 
 `wallet` scope · `act` effect · 30 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
+
+**Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Partial result** `issued`, `pending`, `ball_id`
 

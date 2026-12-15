@@ -12,6 +12,12 @@
 | `start_mode` | `str` | Required | `choices=["creche", "solo"]` |
 | `group_id` | `int` | `0` | — |
 
+**Reads for `start_mode`** [`list_ghost_starts`](ghosts.md#command-list_ghost_starts)
+
+`group_id` — Zero selects the first region.
+
+**Reads for `group_id`** [`list_ghost_starts`](ghosts.md#command-list_ghost_starts)
+
 **Partial result** `outcome`, `name`, `start_mode`
 
 **Possible game errors** `invalid_name`, `cannot_create`, `unknown_start`, `unknown_region`

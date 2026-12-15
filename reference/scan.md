@@ -6,7 +6,7 @@
 
 `ship` scope · `act` effect · 10 s budget
 
-**Declared conditions** `SPACE`, `DIRECTIONAL_SCAN`, `NOT_WARPING`
+**Declared conditions** [`SPACE`](conditions.md#space), [`DIRECTIONAL_SCAN`](conditions.md#directional_scan), [`NOT_WARPING`](conditions.md#not_warping)
 
 | Argument | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -16,6 +16,12 @@
 | `x` | `float` | `0.0` | — |
 | `y` | `float` | `0.0` | — |
 | `z` | `float` | `0.0` | — |
+
+**Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
+
+`scan_id` — Zero selects no signature.
+
+`x` — With no signature, an all-zero vector uses the ship heading.
 
 **Return path** `issued`, `module_id`, `angle`, `direction`
 
@@ -27,7 +33,7 @@
 
 `observe` scope · `read` effect · 10 s budget
 
-**Declared conditions** `SPACE`
+**Declared conditions** [`SPACE`](conditions.md#space)
 
 No arguments.
 
