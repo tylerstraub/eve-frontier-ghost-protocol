@@ -2,7 +2,7 @@
 
 [Transport](transport.md) · [Results](results.md) · [Offline checks](../examples/decoding.py)
 
-**Static evidence · 3847335.** This describes the local game dispatcher. CLI output and MCP tool results may add wrappers or expose fewer features. No live capture was used.
+**Static evidence · 3856649.** This describes the local game dispatcher. CLI output and MCP tool results may add wrappers or expose fewer features. No live capture was used.
 
 ## Batches of reads
 
@@ -45,7 +45,7 @@ Keep `error.code`, `error.data.code` and optional `error.data.detail.reason` dis
 
 ## Why strict payload validation can fail
 
-The catalog's `output.untrusted` contains path **templates**. A command can return an extra `untrusted` list containing concrete paths relative to its result. The event publisher adds the equivalent list inside `params.payload` **after** validating declared fields. The static snapshot marks 77 commands and 11 events. An application that rejects all extra fields too early can discard a valid message.
+The catalog's `output.untrusted` contains path **templates**. A command can return an extra `untrusted` list containing concrete paths relative to its result. The event publisher adds the equivalent list inside `params.payload` **after** validating declared fields. The static snapshot marks 77 commands and 12 events. An application that rejects all extra fields too early can discard a valid message.
 
 For example, [list_nearby](../reference/nav.md#command-list_nearby) declares `/objects/*/name`. A result containing two named rows can include `/objects/0/name` and `/objects/1/name`. A wildcard expands over list elements. Missing fields contribute no path. A present null field can still have a path. The marker can be an empty list.
 
@@ -75,7 +75,7 @@ Run `python3 examples/decoding.py` from the repository root to exercise these ca
 
 A decoder that copies only keys from the [result notes](results.md) before resolving metadata can silently discard a marked value. Resolve paths against the original decoded result first. If you build a smaller display model, carry the corresponding trust information along with each selected value. Filtering or sorting an array can change its indexes.
 
-In 3847335, **64 of 190 command path templates** start with a field absent from the recorded top-level result keys for that command. Of those, 48 belong to commands with partial notes. The other 16 belong to four shell commands with constant refusals. A template alone cannot establish that a specific build returns the field.
+In 3856649, **64 of 190 command path templates** start with a field absent from the recorded top-level result keys for that command. Of those, 48 belong to commands with partial notes. The other 16 belong to four shell commands with constant refusals. A template alone cannot establish that a specific build returns the field.
 
 Five reads account for 11 of the 48 paths in partial notes. These are useful candidates to check in a live result.
 

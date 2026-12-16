@@ -1,6 +1,6 @@
 # cargo
 
-[Directory](README.md) · Build 3847335 · Static declarations · [How to read the tables](../docs/catalog.md)
+[Directory](README.md) · Build 3856649 · Static declarations · [How to read the tables](../docs/catalog.md)
 
 ## Command activate_trade_protocol
 
@@ -412,13 +412,13 @@ No arguments.
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
 | `item_id` | `int` | Required | — |
-| `quantity` | `int` | `0` | `minimum=0` |
+| `quantity` | `float` | `0` | `minimum=0` |
 
 **Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Reads for `item_id`** [`list_container`](cargo.md#command-list_container)
 
-`quantity` — Zero selects the whole stack.
+`quantity` — Zero takes the entire stack. For kg stacks a positive amount can be fractional. Counted items require whole units.
 
 **Partial result** `issued`, `pending`, `ball_id`, `taken`
 

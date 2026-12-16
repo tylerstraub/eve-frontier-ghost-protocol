@@ -1,6 +1,6 @@
 # nav
 
-[Directory](README.md) · Build 3847335 · Static declarations · [How to read the tables](../docs/catalog.md)
+[Directory](README.md) · Build 3856649 · Static declarations · [How to read the tables](../docs/catalog.md)
 
 ## Command add_waypoint
 
@@ -280,7 +280,7 @@ No arguments.
 
 **Reads for `target_id`** [`list_cast_targets`](nav.md#command-list_cast_targets)
 
-`lanterns` — Zero uses the fitted count.
+`lanterns` — Zero uses onboard Emitters. A positive count must match the deploy kit.
 
 `distance` — In hop mode the minimum is 1,000 metres.
 
@@ -288,9 +288,9 @@ No arguments.
 
 **Reads for `x`** [`get_ship_state`](nav.md#command-get_ship_state)
 
-**Partial result** `castable`, `reaches`, `walled`, `wall_mw`, `heat_limit_k`
+**Partial result** `castable`, `reaches`, `walled`, `wall_mw`, `heat_limit_k`, `arrival`
 
-**Possible game errors** `no_casting_vector`
+**Possible game errors** `no_casting_vector`, `no_deploy_kit`, `not_the_kit`
 
 **Related names** [`cast_abort`](nav.md#command-cast_abort) · [`list_cast_targets`](nav.md#command-list_cast_targets)
 
@@ -302,7 +302,9 @@ No arguments.
 
 No arguments.
 
-**Return path** `plotted`, `charging`, `plot`, `phase`, `static`
+**Return path** `plotted`, `charging`, `plot`, `phase`, `static`, `arrival`
+
+**Inside `arrival`** `outcome`, `where`, `solar_system_id`, `short`, `off_m`, `text`
 
 **Related names** [`cast_commit`](nav.md#command-cast_commit) · [`fly_to`](nav.md#command-fly_to) · [`get_cast_quote`](nav.md#command-get_cast_quote) · [`get_ship_state`](nav.md#command-get_ship_state) · [`initiate_static_cast`](nav.md#command-initiate_static_cast) · [`jump`](nav.md#command-jump) · [`list_game_messages`](messages.md#command-list_game_messages)
 
@@ -987,6 +989,23 @@ Outside warp, speed dropped below 2 m/s after exceeding 20 m/s. This can also fo
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
 | `speed` | `float` | Required | — |
+
+## Event cast_arrived
+
+`observe` scope · `read` effect
+
+**Untrusted output paths** `/text`
+
+A reported landing includes an outcome and a separate location category. See [cast results](../docs/changes-3856649.md#cast-results) for units and unknowns.
+
+| Payload field | Type | Required or default | Constraints |
+|---|---|---|---|
+| `outcome` | `str` | Required | — |
+| `where` | `str` | Required | — |
+| `solar_system_id` | `int` | Required | — |
+| `short` | `float` | Required | — |
+| `off_m` | `float` | Required | — |
+| `text` | `str` | Required | — |
 
 ## Event collision
 

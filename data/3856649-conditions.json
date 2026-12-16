@@ -1,0 +1,1602 @@
+{
+  "build": 3856649,
+  "evidence": "static",
+  "conditions": {
+    "AUTOHELM": {
+      "situation": "autohelm",
+      "reasons": [
+        "no_autohelm"
+      ],
+      "meaning": "The automatic approach system is ready."
+    },
+    "BLOCKCHAIN_IN_CLIENT": {
+      "situation": "blockchain_in_client",
+      "reasons": [
+        "blockchain_off"
+      ],
+      "meaning": "The player has enabled the in-client blockchain setting. Wallet approval remains separate."
+    },
+    "CAN_MOVE": {
+      "situation": "can_move",
+      "reasons": [
+        "cannot_move"
+      ],
+      "meaning": "A known ship object needs a positive maximum speed."
+    },
+    "CHARGES": {
+      "situation": "fits:reload",
+      "reasons": [
+        "no_module"
+      ],
+      "meaning": "A fitted module supplies the reload ability."
+    },
+    "DEATH_SCREEN": {
+      "situation": "death_screen",
+      "reasons": [
+        "no_death_screen"
+      ],
+      "meaning": "A death screen is present."
+    },
+    "DEPLOY": {
+      "situation": "module:deploy",
+      "reasons": [
+        "no_module",
+        "empty",
+        "none_ready"
+      ],
+      "meaning": "A fitted module with a usable deployment ability exists."
+    },
+    "DIRECTIONAL_SCAN": {
+      "situation": "module:directional_scan",
+      "reasons": [
+        "no_module",
+        "busy",
+        "none_ready"
+      ],
+      "meaning": "Some fitted module can scan now. A running scan can prevent a new one."
+    },
+    "DOCKED_ANYWHERE": {
+      "situation": "docked_anywhere",
+      "reasons": [
+        "not_docked"
+      ],
+      "meaning": "A docking point exists or the game reports docking or docked."
+    },
+    "DOCK_HOLD": {
+      "situation": "dock_hold",
+      "reasons": [
+        "no_hold"
+      ],
+      "meaning": "A dock hold is present or the current dock advertises cargo access."
+    },
+    "FLEET_BOSS": {
+      "situation": "fleet_boss",
+      "reasons": [
+        "not_fleet_boss"
+      ],
+      "meaning": "The current character is the fleet boss."
+    },
+    "FLEET_COMMANDER": {
+      "situation": "fleet_commander",
+      "reasons": [
+        "not_fleet_commander"
+      ],
+      "meaning": "The character is fleet leader, wing commander or squad commander."
+    },
+    "HARDPOINTS": {
+      "situation": "hardpoints",
+      "reasons": [
+        "removed"
+      ],
+      "meaning": "This build has retired hardpoints. See list_exterior_spots."
+    },
+    "HAS_FUEL": {
+      "situation": "has_fuel",
+      "reasons": [
+        "no_fuel"
+      ],
+      "meaning": "A reported fuel amount must be positive. A missing measurement is inconclusive."
+    },
+    "INDUSTRY": {
+      "situation": "fits:digital_chemistry_list_recipes",
+      "reasons": [
+        "no_module"
+      ],
+      "meaning": "A fitted module supplies the recipe-listing ability. This does not check readiness for a job."
+    },
+    "INVITE_OPEN": {
+      "situation": "fleet_invite",
+      "reasons": [
+        "no_invite"
+      ],
+      "meaning": "A fleet invitation is pending."
+    },
+    "IN_FLEET": {
+      "situation": "in_fleet",
+      "reasons": [
+        "not_in_fleet"
+      ],
+      "meaning": "The character belongs to a fleet."
+    },
+    "KEEPER_MESSAGE": {
+      "situation": "keeper_message",
+      "reasons": [
+        "no_message"
+      ],
+      "meaning": "A Keeper message exists."
+    },
+    "MAGNET_NOT_CAPTURED": {
+      "situation": "magnet_not_captured",
+      "reasons": [
+        "refused"
+      ],
+      "meaning": "The docking magnet has not captured the pair. A refusal can include MagnetCaptured."
+    },
+    "NEST_OFFERS_IT": {
+      "situation": "nest_offers_it",
+      "reasons": [
+        "refused"
+      ],
+      "meaning": "This build always refuses the operation with game reason NotOffered."
+    },
+    "NOT_IN_FLEET": {
+      "situation": "not_in_fleet",
+      "reasons": [
+        "in_fleet"
+      ],
+      "meaning": "The character has no current fleet."
+    },
+    "NOT_IN_GAME": {
+      "situation": "not_in_game",
+      "reasons": [
+        "already_in_game"
+      ],
+      "meaning": "No active character is selected."
+    },
+    "NOT_IN_WARP": {
+      "situation": "not_in_warp",
+      "reasons": [
+        "warping"
+      ],
+      "meaning": "The stop check permits alignment unless actual warp or movement above the ordinary speed limit is detected in warp mode."
+    },
+    "NOT_LEAPING": {
+      "situation": "not_leaping",
+      "reasons": [
+        "leap_engaged"
+      ],
+      "meaning": "The Leap mechanism is disengaged."
+    },
+    "NOT_OVERLOADED": {
+      "situation": "not_overloaded",
+      "reasons": [
+        "cargo_overloaded"
+      ],
+      "meaning": "For a nonzero reported capacity, used cargo volume cannot exceed it."
+    },
+    "NOT_SCRAMBLED": {
+      "situation": "not_scrambled",
+      "reasons": [
+        "warp_scrambled"
+      ],
+      "meaning": "Ship vitals do not report disruption."
+    },
+    "NOT_WARPING": {
+      "situation": "not_warping",
+      "reasons": [
+        "warping"
+      ],
+      "meaning": "The ship is outside the warp movement mode."
+    },
+    "NO_MESSAGE_BOX": {
+      "situation": "no_message_box",
+      "reasons": [
+        "blocked_by_prompt"
+      ],
+      "meaning": "No message-box prompt is blocking this operation. Check list_prompts without answering it."
+    },
+    "RESPAWN_MAP": {
+      "situation": "respawn_map",
+      "reasons": [
+        "not_choosing"
+      ],
+      "meaning": "The game is offering respawn locations."
+    },
+    "SELF_DESTRUCTING": {
+      "situation": "self_destructing",
+      "reasons": [
+        "not_self_destructing"
+      ],
+      "meaning": "The game currently offers cancellation."
+    },
+    "SHIP": {
+      "situation": "ship",
+      "reasons": [
+        "no_ship"
+      ],
+      "meaning": "A ship item is assigned. This alone says nothing about its presence in space."
+    },
+    "SHIP_POWERED": {
+      "situation": "ship_powered",
+      "reasons": [
+        "ship_powered_off"
+      ],
+      "meaning": "Ship power is not explicitly off."
+    },
+    "SPACE": {
+      "situation": "in_space",
+      "reasons": [
+        "no_ship",
+        "not_in_space"
+      ],
+      "meaning": "A ship is assigned and the local simulation has its object."
+    },
+    "SYSTEM_LOADED": {
+      "situation": "system_loaded",
+      "reasons": [
+        "system_loading"
+      ],
+      "meaning": "The local simulation matches the current system. It can lag behind a jump."
+    },
+    "TARGET_LOCKED": {
+      "situation": "target_locked",
+      "reasons": [
+        "nothing_locked"
+      ],
+      "meaning": "The current target list contains at least one completed lock."
+    },
+    "TRANSPONDER": {
+      "situation": "module:iff_reconfigure",
+      "reasons": [
+        "no_module",
+        "none_ready"
+      ],
+      "meaning": "A fitted module has a usable transponder configuration ability."
+    },
+    "UNDOCKED": {
+      "situation": "undocked",
+      "reasons": [
+        "docked"
+      ],
+      "meaning": "Neither docked nor in the process of docking."
+    },
+    "WARP_ALLOWED": {
+      "situation": "warp_allowed",
+      "reasons": [
+        "warp_replaced"
+      ],
+      "meaning": "The game has not replaced warp with casting. Check availability in the current session."
+    },
+    "WARP_ENGINE": {
+      "situation": "warp_engine",
+      "reasons": [
+        "no_engine",
+        "engine_offline"
+      ],
+      "meaning": "The warp engine is fitted and online."
+    },
+    "module_command(activate_module)": {
+      "situation": "command:activate_module",
+      "reasons": [
+        "no_module",
+        "none_ready"
+      ],
+      "meaning": "At least one fitted module currently supports this command. The check does not validate a specific module ID."
+    },
+    "module_command(collect_output)": {
+      "situation": "command:collect_output",
+      "reasons": [
+        "no_module",
+        "none_ready"
+      ],
+      "meaning": "At least one fitted module currently supports this command. The check does not validate a specific module ID."
+    },
+    "module_command(deactivate_module)": {
+      "situation": "command:deactivate_module",
+      "reasons": [
+        "no_module",
+        "none_ready"
+      ],
+      "meaning": "At least one fitted module currently supports this command. The check does not validate a specific module ID."
+    },
+    "module_command(fire_weapon)": {
+      "situation": "command:fire_weapon",
+      "reasons": [
+        "no_module",
+        "none_ready"
+      ],
+      "meaning": "At least one fitted module currently supports this command. The check does not validate a specific module ID."
+    },
+    "module_command(jettison_industry_items)": {
+      "situation": "command:jettison_industry_items",
+      "reasons": [
+        "no_module",
+        "none_ready"
+      ],
+      "meaning": "At least one fitted module currently supports this command. The check does not validate a specific module ID."
+    },
+    "module_command(load_charge)": {
+      "situation": "command:load_charge",
+      "reasons": [
+        "no_module",
+        "none_ready"
+      ],
+      "meaning": "At least one fitted module currently supports this command. The check does not validate a specific module ID."
+    },
+    "module_command(pause_job)": {
+      "situation": "command:pause_job",
+      "reasons": [
+        "no_module",
+        "none_ready"
+      ],
+      "meaning": "At least one fitted module currently supports this command. The check does not validate a specific module ID."
+    },
+    "module_command(preview_recipe)": {
+      "situation": "command:preview_recipe",
+      "reasons": [
+        "no_module",
+        "none_ready"
+      ],
+      "meaning": "At least one fitted module currently supports this command. The check does not validate a specific module ID."
+    },
+    "module_command(resume_job)": {
+      "situation": "command:resume_job",
+      "reasons": [
+        "no_module",
+        "none_ready"
+      ],
+      "meaning": "At least one fitted module currently supports this command. The check does not validate a specific module ID."
+    },
+    "module_command(start_job)": {
+      "situation": "command:start_job",
+      "reasons": [
+        "no_module",
+        "none_ready"
+      ],
+      "meaning": "At least one fitted module currently supports this command. The check does not validate a specific module ID."
+    },
+    "module_command(start_mining)": {
+      "situation": "command:start_mining",
+      "reasons": [
+        "no_module",
+        "none_ready"
+      ],
+      "meaning": "At least one fitted module currently supports this command. The check does not validate a specific module ID."
+    },
+    "module_command(stop_job)": {
+      "situation": "command:stop_job",
+      "reasons": [
+        "no_module",
+        "none_ready"
+      ],
+      "meaning": "At least one fitted module currently supports this command. The check does not validate a specific module ID."
+    },
+    "module_command(unload_charge)": {
+      "situation": "command:unload_charge",
+      "reasons": [
+        "no_module",
+        "none_ready"
+      ],
+      "meaning": "At least one fitted module currently supports this command. The check does not validate a specific module ID."
+    }
+  },
+  "argument_reads": {
+    "activate_module": {
+      "module_id": [
+        "list_modules"
+      ]
+    },
+    "activate_shell": {
+      "module_id": [
+        "list_modules"
+      ],
+      "item_id": [
+        "list_nest"
+      ]
+    },
+    "activate_trade_protocol": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "answer_fleet_join_request": {
+      "character_id": [
+        "list_fleet_join_requests"
+      ]
+    },
+    "answer_prompt": {
+      "prompt_id": [
+        "list_prompts"
+      ],
+      "option": [
+        "list_prompts"
+      ]
+    },
+    "answer_tribe_application": {
+      "application_id": [
+        "list_tribe_applications"
+      ]
+    },
+    "apply_to_fleet": {
+      "fleet_id": [
+        "list_fleet_adverts"
+      ]
+    },
+    "apply_to_tribe": {
+      "tribe_id": [
+        "get_tribe"
+      ]
+    },
+    "approach": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "assign_builder": {
+      "module_id": [
+        "get_build_plan"
+      ]
+    },
+    "audit_tribe_member": {
+      "character_id": [
+        "list_tribe_members"
+      ]
+    },
+    "awaken_shell": {
+      "module_id": [
+        "list_modules"
+      ],
+      "item_id": [
+        "list_nest"
+      ]
+    },
+    "berth": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "board_berthed_ship": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "board_ship": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "build_structure": {
+      "type_id": [
+        "list_build_options"
+      ]
+    },
+    "buy_from_trader": {
+      "ball_id": [
+        "list_nearby"
+      ],
+      "item_id": [
+        "get_trader"
+      ]
+    },
+    "buy_lenses": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "cancel_construction": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "cancel_lock": {
+      "ball_id": [
+        "list_targets"
+      ]
+    },
+    "cast_plot": {
+      "target_id": [
+        "list_cast_targets"
+      ],
+      "x": [
+        "get_ship_state"
+      ]
+    },
+    "check_placement": {
+      "type_id": [
+        "list_build_options"
+      ]
+    },
+    "clear_spent_charges": {
+      "module_id": [
+        "list_modules"
+      ]
+    },
+    "collect_output": {
+      "module_id": [
+        "list_industry"
+      ]
+    },
+    "construct_planned_section": {
+      "entry_id": [
+        "get_build_plan"
+      ],
+      "module_id": [
+        "get_build_plan"
+      ]
+    },
+    "create_ghost": {
+      "start_mode": [
+        "list_ghost_starts"
+      ],
+      "group_id": [
+        "list_ghost_starts"
+      ]
+    },
+    "create_squad": {
+      "wing_id": [
+        "get_fleet_structure"
+      ]
+    },
+    "crown_shell": {
+      "module_id": [
+        "list_modules"
+      ],
+      "item_id": [
+        "list_nest"
+      ],
+      "crown_id": [
+        "list_cargo"
+      ]
+    },
+    "deactivate_module": {
+      "module_id": [
+        "list_modules"
+      ]
+    },
+    "delete_memory": {
+      "memory_id": [
+        "get_character_sheet"
+      ]
+    },
+    "delete_squad": {
+      "squad_id": [
+        "get_fleet_structure"
+      ]
+    },
+    "delete_wing": {
+      "wing_id": [
+        "get_fleet_structure"
+      ]
+    },
+    "deliver_section": {
+      "module_id": [
+        "list_industry"
+      ],
+      "port": [
+        "list_deliver_ports"
+      ],
+      "item_connector": [
+        "list_deliver_ports"
+      ],
+      "rotation": [
+        "list_deliver_ports"
+      ]
+    },
+    "deploy": {
+      "module_id": [
+        "list_abilities"
+      ]
+    },
+    "deposit_fuel": {
+      "item_id": [
+        "list_my_structures"
+      ],
+      "fuel_item_id": [
+        "list_cargo"
+      ]
+    },
+    "deposit_items": {
+      "ball_id": [
+        "list_landmarks",
+        "list_nearby"
+      ],
+      "type_id": [
+        "get_deposit"
+      ],
+      "inventory_id": [
+        "get_deposit"
+      ]
+    },
+    "detach_section": {
+      "section_id": [
+        "list_sections"
+      ],
+      "connector_id": [
+        "list_sections"
+      ]
+    },
+    "directional_scan": {
+      "module_id": [
+        "list_modules"
+      ]
+    },
+    "dismantle_structure": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "dock": {
+      "ball_id": [
+        "list_nearby"
+      ],
+      "ship_port": [
+        "list_dock_ports"
+      ],
+      "target_port": [
+        "list_dock_ports"
+      ]
+    },
+    "edit_contact": {
+      "character_id": [
+        "list_contacts"
+      ]
+    },
+    "edit_structure_details": {
+      "item_id": [
+        "list_my_structures"
+      ]
+    },
+    "edit_tribe_title": {
+      "title_id": [
+        "list_tribe_titles"
+      ]
+    },
+    "eject_berthed_ship": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "enter_game": {
+      "character_id": [
+        "list_characters"
+      ]
+    },
+    "expel_tribe_member": {
+      "character_id": [
+        "list_tribe_members"
+      ]
+    },
+    "fire_weapon": {
+      "module_id": [
+        "list_abilities"
+      ]
+    },
+    "fit_crown": {
+      "item_id": [
+        "list_cargo"
+      ]
+    },
+    "fit_raiment": {
+      "item_id": [
+        "list_cargo"
+      ]
+    },
+    "fly_to": {
+      "ball_id": [
+        "list_nearby",
+        "list_overview"
+      ]
+    },
+    "get_beam_end": {
+      "module_id": [
+        "list_modules"
+      ]
+    },
+    "get_beam_state": {
+      "module_id": [
+        "list_modules"
+      ]
+    },
+    "get_berth": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "get_cast_quote": {
+      "target_id": [
+        "list_cast_targets"
+      ],
+      "x": [
+        "get_ship_state"
+      ]
+    },
+    "get_collision_shapes": {
+      "ball_id": [
+        "list_collision_objects"
+      ]
+    },
+    "get_deposit": {
+      "ball_id": [
+        "list_landmarks",
+        "list_nearby"
+      ]
+    },
+    "get_direction": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "get_gate": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "get_jump_drive_range": {
+      "solar_system_id": [
+        "list_known_systems"
+      ]
+    },
+    "get_node_fuel": {
+      "item_id": [
+        "list_my_structures"
+      ]
+    },
+    "get_relay": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "get_rock_analysis": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "get_room_ammo": {
+      "module_id": [
+        "list_modules"
+      ]
+    },
+    "get_structure_chain": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "get_structure_details": {
+      "item_id": [
+        "list_my_structures"
+      ]
+    },
+    "get_system_map": {
+      "solar_system_id": [
+        "list_landmarks"
+      ]
+    },
+    "get_trader": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "get_transponder_mode": {
+      "module_id": [
+        "list_abilities"
+      ]
+    },
+    "get_turret": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "initiate_static_cast": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "install_exterior_module": {
+      "item_id": [
+        "list_cargo"
+      ],
+      "section_id": [
+        "list_exterior_spots"
+      ],
+      "x": [
+        "list_exterior_spots"
+      ],
+      "y": [
+        "list_exterior_spots"
+      ],
+      "level": [
+        "list_exterior_spots"
+      ],
+      "facing": [
+        "list_exterior_spots"
+      ],
+      "quarter_turns": [
+        "list_exterior_spots"
+      ]
+    },
+    "install_module": {
+      "item_id": [
+        "list_cargo"
+      ],
+      "section_id": [
+        "list_fit_spots"
+      ],
+      "x": [
+        "list_fit_spots"
+      ],
+      "y": [
+        "list_fit_spots"
+      ],
+      "rotation": [
+        "list_fit_spots"
+      ],
+      "level": [
+        "list_fit_spots"
+      ],
+      "tip_x": [
+        "list_fit_spots"
+      ],
+      "tip_y": [
+        "list_fit_spots"
+      ]
+    },
+    "jettison": {
+      "item_id": [
+        "list_cargo"
+      ],
+      "item_ids": [
+        "list_cargo"
+      ]
+    },
+    "jettison_industry_items": {
+      "module_id": [
+        "list_industry"
+      ]
+    },
+    "jettison_section": {
+      "module_id": [
+        "list_industry"
+      ]
+    },
+    "jump": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "jump_drive": {
+      "solar_system_id": [
+        "list_known_systems"
+      ]
+    },
+    "jump_gate": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "kick_fleet_member": {
+      "character_id": [
+        "get_fleet"
+      ]
+    },
+    "launch_berthed_ship": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "launch_item": {
+      "item_id": [
+        "list_cargo"
+      ],
+      "target_id": [
+        "list_cast_targets"
+      ]
+    },
+    "link_gate": {
+      "ball_id": [
+        "list_nearby"
+      ],
+      "gate_id": [
+        "get_gate"
+      ]
+    },
+    "link_modules": {
+      "source_id": [
+        "list_modules"
+      ],
+      "target_id": [
+        "list_module_links"
+      ]
+    },
+    "list_charges": {
+      "module_id": [
+        "list_modules"
+      ]
+    },
+    "list_container": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "list_deliver_ports": {
+      "module_id": [
+        "list_industry"
+      ]
+    },
+    "list_dock_ports": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "list_exterior_spots": {
+      "item_id": [
+        "list_cargo"
+      ]
+    },
+    "list_fit_spots": {
+      "item_id": [
+        "list_cargo",
+        "list_modules"
+      ]
+    },
+    "list_fleet_moves": {
+      "character_id": [
+        "get_fleet"
+      ]
+    },
+    "list_hardpoints": {
+      "item_id": [
+        "list_cargo"
+      ]
+    },
+    "list_module_links": {
+      "source_id": [
+        "list_modules"
+      ]
+    },
+    "list_nest": {
+      "module_id": [
+        "list_modules"
+      ]
+    },
+    "list_recipes": {
+      "module_id": [
+        "list_industry"
+      ]
+    },
+    "list_storage": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "load_charge": {
+      "module_id": [
+        "list_modules"
+      ],
+      "type_id": [
+        "list_charges"
+      ]
+    },
+    "load_turret": {
+      "ball_id": [
+        "list_nearby"
+      ],
+      "item_id": [
+        "list_cargo"
+      ]
+    },
+    "load_turret_from_rack": {
+      "module_id": [
+        "list_modules"
+      ]
+    },
+    "lock_target": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "look_around": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "loot": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "make_fleet_leader": {
+      "character_id": [
+        "get_fleet"
+      ]
+    },
+    "manage_contact_labels": {
+      "label_id": [
+        "list_contacts"
+      ]
+    },
+    "move_fleet_member": {
+      "character_id": [
+        "get_fleet"
+      ],
+      "wing_id": [
+        "list_fleet_moves"
+      ],
+      "squad_id": [
+        "list_fleet_moves"
+      ]
+    },
+    "move_module": {
+      "module_id": [
+        "list_modules"
+      ],
+      "section_id": [
+        "list_fit_spots"
+      ],
+      "x": [
+        "list_fit_spots"
+      ],
+      "y": [
+        "list_fit_spots"
+      ],
+      "rotation": [
+        "list_fit_spots"
+      ],
+      "level": [
+        "list_fit_spots"
+      ],
+      "tip_x": [
+        "list_fit_spots"
+      ],
+      "tip_y": [
+        "list_fit_spots"
+      ]
+    },
+    "move_to_container": {
+      "item_id": [
+        "list_cargo"
+      ],
+      "container_id": [
+        "list_cargo"
+      ]
+    },
+    "pause_job": {
+      "module_id": [
+        "list_industry"
+      ]
+    },
+    "plan_section": {
+      "type_id": [
+        "list_recipes"
+      ],
+      "section_id": [
+        "list_sections"
+      ],
+      "entry_id": [
+        "get_build_plan"
+      ]
+    },
+    "press_key": {
+      "name": [
+        "list_keys"
+      ]
+    },
+    "preview_recipe": {
+      "module_id": [
+        "list_industry"
+      ],
+      "recipe_id": [
+        "list_recipes"
+      ],
+      "item_ids": [
+        "list_recipes"
+      ]
+    },
+    "publish_location": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "put_in_storage": {
+      "ball_id": [
+        "list_nearby"
+      ],
+      "item_id": [
+        "list_cargo"
+      ]
+    },
+    "read_dapp_page": {
+      "ball_id": [
+        "find_services",
+        "list_nearby"
+      ]
+    },
+    "ready_module": {
+      "module_id": [
+        "list_abilities"
+      ]
+    },
+    "refuel": {
+      "item_id": [
+        "list_cargo"
+      ],
+      "type_id": [
+        "list_cargo"
+      ]
+    },
+    "refuel_at_dock": {
+      "type_id": [
+        "get_dock_services"
+      ]
+    },
+    "remove_contact": {
+      "character_id": [
+        "list_contacts"
+      ]
+    },
+    "remove_planned_section": {
+      "entry_id": [
+        "get_build_plan"
+      ]
+    },
+    "rename_shell": {
+      "module_id": [
+        "list_modules"
+      ],
+      "item_id": [
+        "list_nest"
+      ]
+    },
+    "rename_squad": {
+      "squad_id": [
+        "get_fleet_structure"
+      ]
+    },
+    "rename_structure": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "rename_wing": {
+      "wing_id": [
+        "get_fleet_structure"
+      ]
+    },
+    "respawn_at": {
+      "solar_system_id": [
+        "get_respawn_state"
+      ],
+      "spawn_index": [
+        "get_respawn_state"
+      ],
+      "method_index": [
+        "get_respawn_state"
+      ]
+    },
+    "resume_job": {
+      "module_id": [
+        "list_industry"
+      ]
+    },
+    "sedate_shell": {
+      "module_id": [
+        "list_modules"
+      ],
+      "item_id": [
+        "list_nest"
+      ]
+    },
+    "select_industry_module": {
+      "module_id": [
+        "list_industry"
+      ]
+    },
+    "select_target": {
+      "ball_id": [
+        "list_targets"
+      ]
+    },
+    "sell_feral_data": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "sell_to_trader": {
+      "ball_id": [
+        "list_nearby"
+      ],
+      "type_id": [
+        "get_trader"
+      ]
+    },
+    "set_auto_join_squad": {
+      "squad_id": [
+        "get_fleet_structure"
+      ]
+    },
+    "set_gate_destination": {
+      "ball_id": [
+        "list_nearby"
+      ],
+      "solar_system_id": [
+        "get_gate"
+      ]
+    },
+    "set_module_online": {
+      "module_id": [
+        "list_modules"
+      ]
+    },
+    "set_room_ammo": {
+      "module_id": [
+        "list_modules"
+      ],
+      "type_id": [
+        "get_room_ammo"
+      ]
+    },
+    "set_root_section": {
+      "section_id": [
+        "list_sections"
+      ]
+    },
+    "set_structure_extension": {
+      "item_id": [
+        "list_my_structures"
+      ]
+    },
+    "set_structure_online": {
+      "item_id": [
+        "list_my_structures"
+      ]
+    },
+    "set_structure_transponder": {
+      "item_id": [
+        "list_visible_structures"
+      ]
+    },
+    "set_transponder_mode": {
+      "module_id": [
+        "list_abilities"
+      ],
+      "channel": [
+        "get_transponder_mode"
+      ]
+    },
+    "set_tribe_member": {
+      "character_id": [
+        "list_tribe_members"
+      ]
+    },
+    "show_info": {
+      "item_id": [
+        "list_cargo",
+        "list_modules"
+      ],
+      "ball_id": [
+        "list_nearby",
+        "list_overview"
+      ],
+      "storage_id": [
+        "list_nearby"
+      ]
+    },
+    "skip_objective": {
+      "key": [
+        "list_objectives"
+      ]
+    },
+    "split_stack": {
+      "item_id": [
+        "list_cargo"
+      ]
+    },
+    "stack_all": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "start_job": {
+      "module_id": [
+        "list_industry"
+      ],
+      "recipe_id": [
+        "list_recipes"
+      ],
+      "item_ids": [
+        "list_recipes"
+      ]
+    },
+    "start_mining": {
+      "module_id": [
+        "list_modules"
+      ],
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "stop_job": {
+      "module_id": [
+        "list_industry"
+      ]
+    },
+    "stop_mining": {
+      "module_id": [
+        "list_modules"
+      ]
+    },
+    "store_shell_in_nest": {
+      "module_id": [
+        "list_modules"
+      ],
+      "item_id": [
+        "list_cargo",
+        "list_nest"
+      ]
+    },
+    "swap_worn_charges": {
+      "module_id": [
+        "list_modules"
+      ]
+    },
+    "tag_target": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "take": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "take_from_container": {
+      "ball_id": [
+        "list_nearby"
+      ],
+      "item_id": [
+        "list_container"
+      ]
+    },
+    "take_from_dock": {
+      "item_id": [
+        "list_dock_hold"
+      ]
+    },
+    "take_from_storage": {
+      "ball_id": [
+        "list_nearby"
+      ],
+      "item_id": [
+        "list_storage"
+      ]
+    },
+    "take_shell_from_nest": {
+      "module_id": [
+        "list_modules"
+      ],
+      "item_id": [
+        "list_nest"
+      ]
+    },
+    "uncrown_shell": {
+      "module_id": [
+        "list_modules"
+      ],
+      "item_id": [
+        "list_nest"
+      ]
+    },
+    "uninstall_module": {
+      "module_id": [
+        "list_modules"
+      ]
+    },
+    "unlink_gate": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "unlink_modules": {
+      "source_id": [
+        "list_modules"
+      ],
+      "target_id": [
+        "list_module_links"
+      ]
+    },
+    "unload_charge": {
+      "module_id": [
+        "list_modules"
+      ]
+    },
+    "use_item": {
+      "item_id": [
+        "list_cargo"
+      ]
+    },
+    "warp_fleet_to": {
+      "ball_id": [
+        "list_landmarks",
+        "list_nearby"
+      ]
+    },
+    "warp_to": {
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "warp_to_beacon": {
+      "beacon_id": [
+        "list_beacons"
+      ]
+    },
+    "warp_to_member": {
+      "character_id": [
+        "get_fleet"
+      ]
+    },
+    "warp_to_structure": {
+      "item_id": [
+        "list_my_structures",
+        "list_visible_structures"
+      ],
+      "ball_id": [
+        "list_nearby"
+      ]
+    },
+    "watch_squad": {
+      "squad_id": [
+        "get_fleet_structure"
+      ]
+    }
+  },
+  "argument_notes": {
+    "approach": {
+      "distance": "Zero requests the game default."
+    },
+    "audit_tribe_member": {
+      "end_days_ago": "Zero ends the interval now."
+    },
+    "cast_plot": {
+      "target_id": "Zero switches to hop mode.",
+      "distance": "In hop mode the minimum is 1,000 metres.",
+      "x": "In hop mode an all-zero point uses current heading."
+    },
+    "collect_output": {
+      "destination_id": "Zero selects ship cargo."
+    },
+    "create_ghost": {
+      "group_id": "Zero selects the first region."
+    },
+    "deposit_items": {
+      "inventory_id": "Zero selects ship cargo."
+    },
+    "directional_scan": {
+      "scan_id": "Zero selects no signature.",
+      "x": "With no signature, an all-zero vector uses the ship heading."
+    },
+    "dock": {
+      "ship_port": "Pair with target_port. Each pair holds section ID then connector ID."
+    },
+    "fly_to": {
+      "ball_id": "Zero selects a coordinate destination.",
+      "distance": "Zero requests a 500 metre gap."
+    },
+    "get_beam_state": {
+      "failures_since": "Zero requests recent failures."
+    },
+    "get_cast_quote": {
+      "target_id": "Zero switches to hop mode.",
+      "lanterns": "Zero uses onboard Emitters. A positive count must match the deploy kit.",
+      "distance": "In hop mode the minimum is 1,000 metres.",
+      "x": "In hop mode an all-zero point uses current heading."
+    },
+    "get_collision_shapes": {
+      "ball_id": "Zero requests all objects in reach.",
+      "skip_triangles": "Use next_skip_triangles for the next page of a single object."
+    },
+    "get_jump_drive_range": {
+      "solar_system_id": "Zero requests range alone, without testing a destination."
+    },
+    "get_map_info": {
+      "item_id": "Zero selects the system itself."
+    },
+    "get_merge_preview": {
+      "ball_id": "Zero uses the docked counterpart. Disambiguate multiple connections explicitly."
+    },
+    "get_system_map": {
+      "solar_system_id": "Zero selects the current system."
+    },
+    "get_wallet_overview": {
+      "group_id": "Zero includes all groups."
+    },
+    "jettison": {
+      "item_id": "Zero delegates selection to item_ids."
+    },
+    "link_modules": {
+      "swap_off": "Zero means no link selected for displacement."
+    },
+    "list_exterior_spots": {
+      "section_id": "Zero includes all sections."
+    },
+    "list_fit_spots": {
+      "section_id": "Zero includes all sections."
+    },
+    "list_known_systems": {
+      "max_jumps": "Zero removes the jump limit.",
+      "limit": "Zero chooses the default page size, normally 8 or 25 with a jump limit."
+    },
+    "list_module_links": {
+      "source_id": "Zero means no source selected."
+    },
+    "list_overview": {
+      "ball_id": "Zero does not restrict the result to one object."
+    },
+    "list_recipes": {
+      "recipe_id": "Zero lists recipes instead of inspecting a single recipe."
+    },
+    "list_wallet_transactions": {
+      "months_ago": "Zero uses a rolling 30-day window. Positive values select previous calendar months."
+    },
+    "load_turret": {
+      "quantity": "Zero selects the whole stack."
+    },
+    "look_around": {
+      "width": "Zero requests a line of negligible width.",
+      "ball_id": "Zero omits the extra directional test."
+    },
+    "merge_section": {
+      "ball_id": "Zero uses the docked counterpart. Disambiguate multiple connections explicitly."
+    },
+    "move_to_container": {
+      "quantity": "Zero selects the whole stack."
+    },
+    "plan_section": {
+      "section_id": "Zero selects the planned anchor via entry_id.",
+      "entry_id": "Zero selects the existing anchor via section_id."
+    },
+    "preview_recipe": {
+      "runs": "Zero uses the window default. Refining can consume all supported runs while printing defaults to one.",
+      "item_ids": "An empty selection lets the game pick stacks for every input."
+    },
+    "put_in_storage": {
+      "quantity": "Zero selects the whole stack."
+    },
+    "refuel": {
+      "item_id": "Zero selects fuel by type_id.",
+      "amount": "Zero requests as much as fits."
+    },
+    "refuel_at_dock": {
+      "type_id": "Zero selects the first fuel option.",
+      "amount": "Zero requests a full tank."
+    },
+    "set_auto_join_squad": {
+      "squad_id": "Zero means no automatic squad."
+    },
+    "set_gate_destination": {
+      "solar_system_id": "Zero clears the destination."
+    },
+    "stack_all": {
+      "ball_id": "Zero selects ship cargo."
+    },
+    "start_job": {
+      "runs": "Zero uses the window default. Refining can consume all supported runs while printing defaults to one.",
+      "item_ids": "An empty selection lets the game pick stacks for every input."
+    },
+    "take_from_container": {
+      "quantity": "Zero takes the entire stack. For kg stacks a positive amount can be fractional. Counted items require whole units."
+    },
+    "take_from_dock": {
+      "item_id": "Zero selects everything in the dock hold."
+    },
+    "take_from_storage": {
+      "quantity": "Zero selects the whole stack.",
+      "item_id": "Zero selects by type_id instead."
+    },
+    "undock_berth": {
+      "ball_id": "Zero selects the current Refuge."
+    },
+    "warp_to_structure": {
+      "item_id": "Zero selects by ball_id instead."
+    }
+  }
+}

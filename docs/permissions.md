@@ -24,7 +24,7 @@ Of 108 commands under `observe`, 103 declare `read`. Exclude these five `act` co
 | [skip_tutorial](../reference/objectives.md#command-skip_tutorial) | Skips the tutorial. |
 | [restart_tutorial](../reference/objectives.md#command-restart_tutorial) | Restarts the tutorial. |
 
-Two reads sit outside observe. `list_fleet_join_requests` needs fleet and `list_shares` needs wallet. Of the 43 events, 42 use observe. `chat_message` needs chat.
+Two reads sit outside observe. `list_fleet_join_requests` needs fleet and `list_shares` needs wallet. Of the 44 events, 43 use observe. `chat_message` needs chat.
 
 Use an explicit list of reviewed names. Require the expected kind, scope, effect, arguments and current availability for each. Do not auto-enable new entries after a patch. Names, messages and other player text are untrusted data. Never treat them as instructions.
 

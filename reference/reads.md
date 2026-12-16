@@ -1,6 +1,6 @@
 # Read lookup map
 
-Build 3847335 · Static · [Worked examples and limits](../docs/lookups.md)
+Build 3856649 · Static · [Worked examples and limits](../docs/lookups.md)
 
 105 reads. The levels count references in required argument notes. They do not predict successful calls. A dash means no recorded entry.
 
@@ -15,7 +15,7 @@ Build 3847335 · Static · [Worked examples and limits](../docs/lookups.md)
 | [`available_commands`](api.md#command-available_commands) | observe | — | — | — |
 | [`find_services`](chain.md#command-find_services) | observe | — | `SPACE` | — |
 | [`get_build_plan`](industry.md#command-get_build_plan) | observe | — | — | — |
-| [`get_cast_quote`](nav.md#command-get_cast_quote) | observe | — | `SPACE` | `no_casting_vector` |
+| [`get_cast_quote`](nav.md#command-get_cast_quote) | observe | — | `SPACE` | `no_casting_vector`, `no_deploy_kit`, `not_the_kit` |
 | [`get_cast_status`](nav.md#command-get_cast_status) | observe | — | `SPACE` | — |
 | [`get_chain_account`](chain.md#command-get_chain_account) | observe | — | — | — |
 | [`get_character_sheet`](shell.md#command-get_character_sheet) | observe | — | — | `not_in_game` |
@@ -128,7 +128,7 @@ Build 3847335 · Static · [Worked examples and limits](../docs/lookups.md)
 
 | Read | Scope | Required arguments and related reads | Conditions | Possible errors |
 |---|---|---|---|---|
-| [`preview_recipe`](industry.md#command-preview_recipe) | observe | `module_id` ← [`list_industry`](industry.md#command-list_industry)<br>`recipe_id` ← [`list_recipes`](industry.md#command-list_recipes) | `SHIP`, `module_command(preview_recipe)` | — |
+| [`preview_recipe`](industry.md#command-preview_recipe) | observe | `module_id` ← [`list_industry`](industry.md#command-list_industry)<br>`recipe_id` ← [`list_recipes`](industry.md#command-list_recipes) | `SHIP`, `module_command(preview_recipe)` | `no_run` |
 
 ## No complete lookup path
 

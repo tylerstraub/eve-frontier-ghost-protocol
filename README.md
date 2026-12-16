@@ -2,23 +2,25 @@
 
 **Unofficial community documentation** for the local interface between EVE Frontier and external tools.
 
-[Browse all commands and events](reference/README.md) · [Start here](docs/start.md) · [Download the JSON index](data/3847335.json) · [Report a correction](CONTRIBUTING.md)
+[Browse all commands and events](reference/README.md) · [Start here](docs/start.md) · [Download the JSON index](data/3856649.json) · [Report a correction](CONTRIBUTING.md)
 
 > [!IMPORTANT]
-> **Cycle 8 · Stillness 3847335 · December 15, 2026**
-> This first edition describes declarations found in the Windows client before gameplay testing. Pairing, command results and event delivery are unverified. A declaration can be hidden, disabled or unavailable to your character.
+> **Cycle 8 · Stillness 3856649 · December 16, 2026**
+> This snapshot describes Windows client declarations. Command results and event delivery have not been tested on this build. A declaration can be hidden, disabled or unavailable to your character.
+
+[What changed in 3856649](docs/changes-3856649.md) · [Previous snapshot](data/3847335.json)
 
 ## What do you want to do?
 
 | Goal | Start with |
 | --- | --- |
-| Validate MCP inputs and waits | [Argument examples](docs/mcp-inputs.md) · [Five tool schemas](data/3847335-mcp.json) |
+| Validate MCP inputs and waits | [Argument examples](docs/mcp-inputs.md) · [3847335 tool schemas](data/3847335-mcp.json) |
 | Run the Windows companion on Linux | [Native Steam launcher](https://github.com/tylerstraub/eve-frontier-linux/blob/main/guides/ghost-protocol.md) · [Unpaired MCP results](docs/mcp.md#observed-before-pairing) |
 | Find an ID or see where a result is used | [Worked examples](docs/lookups.md) · [Read map](reference/reads.md) · [Reverse index](reference/consumers.md) |
 | Diagnose a refusal or find the right argument | [Availability](docs/availability.md) and [condition index](reference/conditions.md) |
 | Decide whether more results can be fetched | [Truncation and pagination](docs/results.md#truncation-and-pagination) |
 | Handle batches, errors and untrusted fields | [Decoding replies and events](docs/decoding.md) |
-| Check current state after an event | [All 43 events](reference/reconciliation.md) · [Stale replies and identifiers](docs/freshness.md) |
+| Check current state after an event | [All 44 events](reference/reconciliation.md) · [Stale replies and identifiers](docs/freshness.md) |
 | Investigate a silent event stream | [Connection health](docs/health.md) |
 | Distinguish messages, questions and game decisions | [Player interaction](docs/prompts.md) |
 | Decode a result and run a synthetic example | [Return fields and common mistakes](docs/results.md) |
@@ -37,7 +39,7 @@
 
 Which commands are available to this program **right now**? Look up [`available_commands`](reference/api.md#command-available_commands). Its `only_available` option defaults to `false`, so you can see why an operation might be refused. Compare the result with the catalog before exposing tools to an agent.
 
-The snapshot covers **297 commands and 43 events** across 25 groups. Popular starting points include [navigation](reference/nav.md), [ship systems](reference/ship.md), [cargo](reference/cargo.md), [mining](reference/mining.md), [industry](reference/industry.md), [fleet](reference/fleet.md) and [construction](reference/build.md).
+The snapshot covers **297 commands and 44 events** across 25 groups. Popular starting points include [navigation](reference/nav.md), [ship systems](reference/ship.md), [cargo](reference/cargo.md), [mining](reference/mining.md), [industry](reference/industry.md), [fleet](reference/fleet.md) and [construction](reference/build.md).
 
 > [!WARNING]
 > Five commands in the `observe` scope declare an `act` effect, including `answer_prompt`. Check the [exceptions](docs/permissions.md) before building a read-only integration.

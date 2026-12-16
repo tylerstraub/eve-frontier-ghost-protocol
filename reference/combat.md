@@ -1,6 +1,6 @@
 # combat
 
-[Directory](README.md) · Build 3847335 · Static declarations · [How to read the tables](../docs/catalog.md)
+[Directory](README.md) · Build 3856649 · Static declarations · [How to read the tables](../docs/catalog.md)
 
 ## Command activate_module
 
@@ -16,7 +16,9 @@
 
 **Return path** `issued`, `module_id`, `active`
 
-**Possible game errors** `use_`, `offline`
+**Return path** `issued`, `pending`, `module_id`
+
+**Possible game errors** `use_`, `offline`, `no_booster`
 
 **Related names** [`deactivate_module`](combat.md#command-deactivate_module) · [`fly_to`](nav.md#command-fly_to) · [`list_abilities`](ship.md#command-list_abilities) · [`set_throttle`](nav.md#command-set_throttle)
 

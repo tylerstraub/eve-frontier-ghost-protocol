@@ -1,6 +1,6 @@
 # industry
 
-[Directory](README.md) · Build 3847335 · Static declarations · [How to read the tables](../docs/catalog.md)
+[Directory](README.md) · Build 3856649 · Static declarations · [How to read the tables](../docs/catalog.md)
 
 ## Command assign_builder
 
@@ -248,6 +248,8 @@ No arguments.
 
 **Partial result** `module_id`, `recipe_id`, `recipe`, `kind`, `runs`, `max_runs`, `seconds`, `inputs`, `outputs`, `skipped_outputs`
 
+**Possible game errors** `no_run`
+
 **Related names** [`show_info`](ship.md#command-show_info) · [`start_job`](industry.md#command-start_job)
 
 ## Command remove_planned_section
@@ -323,7 +325,7 @@ No arguments.
 
 **Partial result** `started`, `module_id`, `job_id`
 
-**Possible game errors** `busy`, `not_started`
+**Possible game errors** `busy`, `not_started`, `no_run`
 
 **Related names** [`collect_output`](industry.md#command-collect_output) · [`preview_recipe`](industry.md#command-preview_recipe)
 

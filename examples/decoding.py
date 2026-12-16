@@ -1,4 +1,4 @@
-"""Offline examples for a few 3847335 response shapes. No client connection."""
+"""Offline examples for a few 3856649 response shapes. No client connection."""
 import json
 from pathlib import Path
 import re
@@ -76,7 +76,7 @@ def must_reject(function, *args):
 
 
 def check_template_coverage(rows, guide):
-    notes = json.loads((ROOT / "data/3847335-notes.json").read_text())["commands"]
+    notes = json.loads((ROOT / "data/3856649-notes.json").read_text())["commands"]
     counts = {"partial": 0, "refusal": 0}
     missing = {}
     total = 0
@@ -110,7 +110,7 @@ def check_template_coverage(rows, guide):
 
 
 def main():
-    rows = json.loads((ROOT / "data/3847335.json").read_text())["entries"]
+    rows = json.loads((ROOT / "data/3856649.json").read_text())["entries"]
     index = {(r["kind"], r["name"]): r for r in rows}
     # Exercise the actual fictional examples printed in the guide.
     guide = (ROOT / "docs/decoding.md").read_text()
@@ -134,6 +134,13 @@ def main():
     must_reject(event_parts, entry, fields)
     must_reject(event_parts, entry, dict(payload, extra=1))
     must_reject(event_parts, entry, dict(payload, untrusted=[]))
+    migration = (ROOT / "docs/changes-3856649.md").read_text()
+    arrival = json.loads(migration.split("```json\n")[1].split("```")[0])
+    cast = index["event", "cast_arrived"]
+    fields, markers = event_parts(cast, dict(arrival, untrusted=["/text"]))
+    assert markers == ["/text"] and fields["where"] == "deep_space"
+    assert fields["outcome"] == "broke" and fields["short"] == 0.25
+    must_reject(event_parts, cast, arrival)
     near = index["command", "list_nearby"]
     scene = {"objects": [{"name": "A"}, {"name": "B", "owner_name": None}]}
     assert expected_paths(near, scene) == {"/objects/0/name", "/objects/1/name",

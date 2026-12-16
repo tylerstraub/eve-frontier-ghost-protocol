@@ -1,5 +1,9 @@
 # Change history
 
+## 2026-12-16 · Stillness 3856649
+
+Added [cast arrival reporting and migration notes](docs/changes-3856649.md), fractional kg transfers, module readback and revised refusal diagnostics. The [static index](data/3856649.json) covers 297 commands and 44 events. Preserved the [3847335 baseline](data/3847335.json) and its separate unpaired MCP observations.
+
 ## 2026-12-15 · Observed MCP inputs
 
 Published [five unpaired input schemas](data/3847335-mcp.json) and [examples](docs/mcp-inputs.md) covering nested calls, wait bounds, approval hints and four initialization dates. No tools were called.

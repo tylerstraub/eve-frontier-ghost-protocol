@@ -1,0 +1,4585 @@
+{
+  "build": 3856649,
+  "evidence": "static",
+  "commands": {
+    "abort_self_destruct": {
+      "key_sets": [
+        [
+          "issued",
+          "pending"
+        ]
+      ]
+    },
+    "activate_module": {
+      "game_errors": [
+        "use_",
+        "offline",
+        "no_booster"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "module_id",
+          "active"
+        ],
+        [
+          "issued",
+          "pending",
+          "module_id"
+        ]
+      ],
+      "mentions": [
+        "deactivate_module",
+        "fly_to",
+        "list_abilities",
+        "set_throttle"
+      ]
+    },
+    "activate_shell": {
+      "partial_keys": [
+        "issued",
+        "pending",
+        "settled",
+        "nest"
+      ],
+      "nested": {
+        "nest": [
+          "shells",
+          "active_shell",
+          "crowned_count",
+          "crowned_limit"
+        ]
+      }
+    },
+    "activate_trade_protocol": {
+      "mentions": [
+        "get_relay",
+        "get_trader",
+        "put_in_storage"
+      ],
+      "partial_keys": [
+        "ball_id"
+      ]
+    },
+    "add_contact": {
+      "mentions": [
+        "answer_prompt"
+      ],
+      "partial_keys": [
+        "labels",
+        "personal",
+        "tribe",
+        "blocked"
+      ]
+    },
+    "add_waypoint": {
+      "key_sets": [
+        [
+          "pending",
+          "stargate_route",
+          "waypoints"
+        ],
+        [
+          "stargate_route",
+          "waypoints"
+        ]
+      ],
+      "game_errors": [
+        "refused"
+      ],
+      "mentions": [
+        "get_route",
+        "list_cast_targets",
+        "set_route"
+      ]
+    },
+    "advertise_fleet": {
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "advert"
+        ]
+      ]
+    },
+    "aim_mining": {
+      "game_errors": [
+        "not_firing"
+      ],
+      "key_sets": [
+        [
+          "module_id",
+          "point",
+          "aimed"
+        ]
+      ]
+    },
+    "aim_weapon": {
+      "game_errors": [
+        "not_firing"
+      ],
+      "key_sets": [
+        [
+          "module_id",
+          "aimed"
+        ]
+      ]
+    },
+    "answer_fleet_join_request": {
+      "game_errors": [
+        "unknown_request"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "character_id",
+          "accepted"
+        ]
+      ]
+    },
+    "answer_prompt": {
+      "game_errors": [
+        "no_prompt",
+        "unknown_option"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "prompt_id",
+          "option"
+        ]
+      ],
+      "mentions": [
+        "jump",
+        "list_prompts"
+      ]
+    },
+    "answer_tribe_application": {
+      "game_errors": [
+        "unknown_answer"
+      ],
+      "mentions": [
+        "get_tribe"
+      ],
+      "partial_keys": [
+        "mine",
+        "tribe",
+        "tribe_id"
+      ]
+    },
+    "apply_to_fleet": {
+      "game_errors": [
+        "in_fleet"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "fleet_id"
+        ]
+      ],
+      "mentions": [
+        "leave_fleet",
+        "respond_fleet_invite"
+      ]
+    },
+    "apply_to_tribe": {
+      "game_errors": [
+        "unknown_tribe"
+      ],
+      "mentions": [
+        "answer_tribe_application"
+      ],
+      "partial_keys": [
+        "mine",
+        "tribe"
+      ]
+    },
+    "approach": {
+      "game_errors": [
+        "not_approachable"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "ball_id",
+          "gap",
+          "current_distance"
+        ]
+      ],
+      "mentions": [
+        "dock",
+        "get_direction",
+        "get_ship_state",
+        "jump",
+        "set_flight_input",
+        "set_throttle",
+        "warp_to"
+      ]
+    },
+    "ascend": {
+      "mentions": [
+        "get_character_sheet"
+      ],
+      "partial_keys": [
+        "issued",
+        "pending",
+        "settled",
+        "incarnation",
+        "crown",
+        "raiment",
+        "memories",
+        "character_memories",
+        "crown_cooldown_seconds"
+      ]
+    },
+    "ask_player": {
+      "partial_keys": [
+        "outcome",
+        "answer"
+      ]
+    },
+    "assign_builder": {
+      "game_errors": [
+        "not_a_builder"
+      ],
+      "partial_keys": [
+        "entries",
+        "assigned",
+        "links",
+        "warnings",
+        "builders"
+      ]
+    },
+    "audit_tribe_member": {
+      "game_errors": [
+        "npc_tribe"
+      ],
+      "key_sets": [
+        [
+          "entries"
+        ]
+      ],
+      "nested": {
+        "entries[]": [
+          "when",
+          "action"
+        ]
+      }
+    },
+    "available_commands": {
+      "partial_keys": [
+        "situation",
+        "commands"
+      ],
+      "nested": {
+        "commands[]": [
+          "name",
+          "group",
+          "scope",
+          "available",
+          "reason",
+          "message",
+          "wallet_when",
+          "wallet_fix"
+        ]
+      }
+    },
+    "awaken_shell": {
+      "mentions": [
+        "store_shell_in_nest"
+      ],
+      "warning": "The Cycle 8 implementation routes to a refusal with NotOffered. Do not assume a successful result."
+    },
+    "berth": {
+      "game_errors": [
+        "too_far"
+      ],
+      "mentions": [
+        "approach",
+        "get_berth"
+      ],
+      "partial_keys": [
+        "issued",
+        "pending",
+        "settled",
+        "ball_id",
+        "my_berth",
+        "berthed_ship"
+      ]
+    },
+    "block_contact": {
+      "partial_keys": [
+        "labels",
+        "personal",
+        "tribe",
+        "blocked"
+      ]
+    },
+    "board_berthed_ship": {
+      "mentions": [
+        "berth"
+      ],
+      "partial_keys": [
+        "issued",
+        "pending",
+        "settled",
+        "ball_id",
+        "my_berth",
+        "berthed_ship"
+      ]
+    },
+    "board_ship": {
+      "game_errors": [
+        "unknown_object",
+        "not_boarded"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "ship_item_id",
+          "settled"
+        ]
+      ],
+      "mentions": [
+        "get_ship_state",
+        "list_ships"
+      ]
+    },
+    "build_move_call": {
+      "game_errors": [
+        "bad_target",
+        "bad_argument"
+      ],
+      "key_sets": [
+        [
+          "transaction",
+          "spends"
+        ]
+      ],
+      "mentions": [
+        "get_structure_chain",
+        "preview_dapp_transaction",
+        "sign_dapp_transaction"
+      ]
+    },
+    "build_structure": {
+      "mentions": [
+        "berth",
+        "deposit_items",
+        "get_berth",
+        "get_deposit",
+        "list_build_options",
+        "list_nearby"
+      ],
+      "partial_keys": [
+        "issued",
+        "pending",
+        "type_id",
+        "ball_id",
+        "construction_site"
+      ]
+    },
+    "buy_from_trader": {
+      "game_errors": [
+        "unknown_item",
+        "not_enough",
+        "not_bought"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "type_id",
+          "bought"
+        ]
+      ],
+      "mentions": [
+        "get_trader"
+      ]
+    },
+    "buy_lenses": {
+      "game_errors": [
+        "not_bought"
+      ],
+      "mentions": [
+        "get_relay",
+        "take_from_storage"
+      ],
+      "partial_keys": [
+        "ball_id"
+      ]
+    },
+    "cancel_construction": {
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "ball_id",
+          "removed"
+        ]
+      ]
+    },
+    "cancel_docking": {
+      "key_sets": [
+        [
+          "cancelled"
+        ]
+      ],
+      "mentions": [
+        "available_commands",
+        "dock"
+      ]
+    },
+    "cancel_lock": {
+      "game_errors": [
+        "not_locking"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "ball_id"
+        ]
+      ],
+      "mentions": [
+        "unlock_target"
+      ]
+    },
+    "cast_abort": {
+      "game_errors": [
+        "refused"
+      ],
+      "key_sets": [
+        [
+          "aborted"
+        ]
+      ]
+    },
+    "cast_commit": {
+      "key_sets": [
+        [
+          "committed",
+          "static_id",
+          "charge_s"
+        ],
+        [
+          "committed",
+          "pending",
+          "charge_s",
+          "off_deg"
+        ],
+        [
+          "committed",
+          "charge_s",
+          "off_deg"
+        ]
+      ],
+      "mentions": [
+        "cast_abort",
+        "cast_plot",
+        "get_cast_status",
+        "initiate_static_cast"
+      ]
+    },
+    "cast_plot": {
+      "game_errors": [
+        "refused"
+      ],
+      "mentions": [
+        "cast_commit",
+        "get_cast_status",
+        "list_cast_targets"
+      ],
+      "partial_keys": [
+        "plotted",
+        "target_id",
+        "aligning",
+        "plot"
+      ]
+    },
+    "check_placement": {
+      "key_sets": [
+        [
+          "ok",
+          "type_id"
+        ],
+        [
+          "ok",
+          "type_id",
+          "reason",
+          "warning",
+          "details"
+        ]
+      ],
+      "mentions": [
+        "build_structure",
+        "list_build_options"
+      ]
+    },
+    "clear_lines": {
+      "key_sets": [
+        [
+          "removed"
+        ]
+      ],
+      "mentions": [
+        "draw_line"
+      ]
+    },
+    "clear_route": {
+      "key_sets": [
+        [
+          "issued",
+          "pending"
+        ]
+      ]
+    },
+    "clear_spent_charges": {
+      "game_errors": [
+        "offline",
+        "nothing_spent"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "module_id"
+        ]
+      ],
+      "mentions": [
+        "list_charges"
+      ]
+    },
+    "clear_watchlist": {
+      "partial_keys": [
+        "issued",
+        "pending",
+        "settled"
+      ]
+    },
+    "collect_output": {
+      "game_errors": [
+        "unknown_destination",
+        "too_far"
+      ],
+      "mentions": [
+        "jettison_industry_items",
+        "stop_job"
+      ],
+      "partial_keys": [
+        "collected",
+        "module_id",
+        "destination_id",
+        "destination",
+        "items"
+      ]
+    },
+    "construct_planned_section": {
+      "game_errors": [
+        "unknown_entry",
+        "not_assigned"
+      ],
+      "mentions": [
+        "assign_builder",
+        "deliver_section",
+        "start_job"
+      ],
+      "partial_keys": [
+        "entries",
+        "assigned",
+        "links",
+        "warnings",
+        "builders"
+      ]
+    },
+    "create_crown": {
+      "mentions": [
+        "get_character_sheet"
+      ],
+      "partial_keys": [
+        "crown_item_id",
+        "woven"
+      ]
+    },
+    "create_fleet": {
+      "game_errors": [
+        "in_fleet"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "fleet_id"
+        ]
+      ],
+      "mentions": [
+        "get_fleet"
+      ]
+    },
+    "create_ghost": {
+      "game_errors": [
+        "invalid_name",
+        "cannot_create",
+        "unknown_start",
+        "unknown_region"
+      ],
+      "mentions": [
+        "list_ghost_starts"
+      ],
+      "partial_keys": [
+        "outcome",
+        "name",
+        "start_mode"
+      ]
+    },
+    "create_squad": {
+      "partial_keys": [
+        "issued",
+        "pending",
+        "settled"
+      ]
+    },
+    "create_tribe": {
+      "game_errors": [
+        "not_created"
+      ],
+      "mentions": [
+        "get_tribe"
+      ],
+      "partial_keys": [
+        "ceo_name",
+        "founder_name"
+      ]
+    },
+    "create_wing": {
+      "partial_keys": [
+        "issued",
+        "pending",
+        "settled"
+      ]
+    },
+    "crown_shell": {
+      "partial_keys": [
+        "issued",
+        "pending",
+        "settled",
+        "nest"
+      ],
+      "nested": {
+        "nest": [
+          "shells",
+          "active_shell",
+          "crowned_count",
+          "crowned_limit"
+        ]
+      }
+    },
+    "deactivate_module": {
+      "game_errors": [
+        "not_active"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "module_id"
+        ]
+      ]
+    },
+    "delete_crown": {
+      "partial_keys": [
+        "issued",
+        "pending",
+        "settled",
+        "incarnation",
+        "crown",
+        "raiment",
+        "memories",
+        "character_memories",
+        "crown_cooldown_seconds"
+      ],
+      "warning": "The Cycle 8 help describes this action as unavailable. The shared helper fields below do not imply success."
+    },
+    "delete_memory": {
+      "game_errors": [
+        "bad_tab"
+      ],
+      "mentions": [
+        "get_character_sheet"
+      ],
+      "partial_keys": [
+        "issued",
+        "pending",
+        "settled",
+        "incarnation",
+        "crown",
+        "raiment",
+        "memories",
+        "character_memories",
+        "crown_cooldown_seconds"
+      ]
+    },
+    "delete_raiment": {
+      "partial_keys": [
+        "issued",
+        "pending",
+        "settled",
+        "incarnation",
+        "crown",
+        "raiment",
+        "memories",
+        "character_memories",
+        "crown_cooldown_seconds"
+      ]
+    },
+    "delete_squad": {
+      "partial_keys": [
+        "issued",
+        "pending",
+        "settled"
+      ]
+    },
+    "delete_wing": {
+      "partial_keys": [
+        "issued",
+        "pending",
+        "settled"
+      ]
+    },
+    "deliver_section": {
+      "game_errors": [
+        "offline",
+        "unknown_port",
+        "does_not_fit"
+      ],
+      "key_sets": [
+        [
+          "delivered",
+          "module_id",
+          "section",
+          "port",
+          "pose"
+        ]
+      ],
+      "mentions": [
+        "list_deliver_ports"
+      ]
+    },
+    "deploy": {
+      "game_errors": [
+        "empty"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "module_id",
+          "deployed"
+        ]
+      ],
+      "mentions": [
+        "list_charges",
+        "load_charge"
+      ]
+    },
+    "deposit_fuel": {
+      "game_errors": [
+        "not_a_network_node",
+        "unknown_item",
+        "not_fuel",
+        "wrong_fuel",
+        "too_many",
+        "not_deposited"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "item_id",
+          "quantity"
+        ]
+      ],
+      "mentions": [
+        "get_node_fuel",
+        "list_cargo"
+      ]
+    },
+    "deposit_items": {
+      "game_errors": [
+        "not_required",
+        "nothing_left",
+        "unknown_inventory",
+        "not_deposited"
+      ],
+      "partial_keys": [
+        "issued",
+        "pending",
+        "ball_id",
+        "type_id",
+        "quantity"
+      ]
+    },
+    "detach_section": {
+      "game_errors": [
+        "refused"
+      ],
+      "mentions": [
+        "merge_section"
+      ],
+      "partial_keys": [
+        "detached",
+        "sections_leaving",
+        "modules_leaving",
+        "groups_lost",
+        "links_cut"
+      ]
+    },
+    "directional_scan": {
+      "game_errors": [
+        "unknown_signature",
+        "no_ship"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "module_id",
+          "angle",
+          "direction"
+        ]
+      ],
+      "mentions": [
+        "list_nearby",
+        "list_signatures"
+      ]
+    },
+    "dismantle_structure": {
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "ball_id",
+          "removed"
+        ]
+      ],
+      "mentions": [
+        "cancel_construction"
+      ]
+    },
+    "dismiss_keeper_message": {
+      "game_errors": [
+        "no_message"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending"
+        ]
+      ]
+    },
+    "dock": {
+      "game_errors": [
+        "not_a_port"
+      ],
+      "mentions": [
+        "cancel_docking",
+        "fly_to",
+        "get_dock_status",
+        "jump",
+        "list_dock_ports"
+      ],
+      "partial_keys": [
+        "issued",
+        "pending",
+        "ball_id"
+      ]
+    },
+    "draw_line": {
+      "game_errors": [
+        "debug_lines_off"
+      ],
+      "key_sets": [
+        [
+          "key",
+          "seconds"
+        ]
+      ],
+      "mentions": [
+        "get_collision_shapes",
+        "get_ship_state"
+      ]
+    },
+    "edit_contact": {
+      "partial_keys": [
+        "labels",
+        "personal",
+        "tribe",
+        "blocked"
+      ]
+    },
+    "edit_structure_details": {
+      "mentions": [
+        "get_structure_details"
+      ],
+      "partial_keys": [
+        "item_id",
+        "digest",
+        "settled"
+      ]
+    },
+    "edit_tribe_details": {
+      "game_errors": [
+        "not_changed"
+      ],
+      "partial_keys": [
+        "ceo_name",
+        "founder_name"
+      ]
+    },
+    "edit_tribe_title": {
+      "game_errors": [
+        "npc_tribe",
+        "unknown_title",
+        "unknown_role",
+        "not_changed"
+      ],
+      "mentions": [
+        "get_tribe"
+      ],
+      "partial_keys": [
+        "titles"
+      ]
+    },
+    "eject_berthed_ship": {
+      "partial_keys": [
+        "issued",
+        "pending",
+        "settled",
+        "ball_id",
+        "my_berth",
+        "berthed_ship"
+      ]
+    },
+    "enter_game": {
+      "game_errors": [
+        "already_in_game",
+        "unknown_character"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "character_id"
+        ]
+      ],
+      "mentions": [
+        "get_ship_state"
+      ]
+    },
+    "exchange_currency": {
+      "game_errors": [
+        "unknown_currency",
+        "bad_amount",
+        "busy",
+        "not_exchanged"
+      ],
+      "mentions": [
+        "get_wallet"
+      ],
+      "partial_keys": [
+        "balance",
+        "eve_tokens",
+        "lux_per_eve_token"
+      ]
+    },
+    "expel_tribe_member": {
+      "game_errors": [
+        "not_a_member"
+      ],
+      "mentions": [
+        "dock",
+        "list_tribe_pending_expulsions"
+      ],
+      "partial_keys": [
+        "character_id",
+        "result"
+      ]
+    },
+    "find_character": {
+      "game_errors": [
+        "name_too_short"
+      ],
+      "key_sets": [
+        [
+          "characters"
+        ]
+      ],
+      "mentions": [
+        "add_contact",
+        "give_money"
+      ]
+    },
+    "find_services": {
+      "key_sets": [
+        [
+          "services",
+          "searched"
+        ]
+      ],
+      "mentions": [
+        "get_structure_chain"
+      ]
+    },
+    "fire_weapon": {
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "module_id",
+          "fire_mode"
+        ]
+      ],
+      "mentions": [
+        "aim_weapon",
+        "get_direction",
+        "stop_weapon"
+      ]
+    },
+    "fit_crown": {
+      "mentions": [
+        "get_character_sheet"
+      ],
+      "partial_keys": [
+        "issued",
+        "pending",
+        "settled",
+        "incarnation",
+        "crown",
+        "raiment",
+        "memories",
+        "character_memories",
+        "crown_cooldown_seconds"
+      ]
+    },
+    "fit_raiment": {
+      "partial_keys": [
+        "issued",
+        "pending",
+        "settled",
+        "incarnation",
+        "crown",
+        "raiment",
+        "memories",
+        "character_memories",
+        "crown_cooldown_seconds"
+      ]
+    },
+    "fleet_broadcast": {
+      "game_errors": [
+        "unknown_broadcast",
+        "needs_target",
+        "needs_system",
+        "too_soon",
+        "not_sent"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "kind",
+          "sent"
+        ]
+      ],
+      "mentions": [
+        "warp_to"
+      ]
+    },
+    "fly_to": {
+      "game_errors": [
+        "unknown_object",
+        "no_target",
+        "no_ship",
+        "navigation_unavailable"
+      ],
+      "mentions": [
+        "approach",
+        "cast_plot",
+        "deactivate_module",
+        "dock",
+        "get_flight_input",
+        "get_ship_state",
+        "jump",
+        "look_around",
+        "set_flight_input",
+        "warp_to"
+      ],
+      "partial_keys": [
+        "issued",
+        "gap",
+        "current_distance"
+      ]
+    },
+    "get_beam_end": {
+      "game_errors": [
+        "unknown_module"
+      ],
+      "key_sets": [
+        [
+          "module_id",
+          "end"
+        ]
+      ],
+      "mentions": [
+        "fire_weapon"
+      ]
+    },
+    "get_beam_state": {
+      "partial_keys": [
+        "module_id",
+        "firing",
+        "hitting",
+        "hit_ball_id",
+        "reach",
+        "range",
+        "failures",
+        "last_seq",
+        "last_damage_at",
+        "heat",
+        "stopping",
+        "released_s_ago",
+        "coolant"
+      ],
+      "mentions": [
+        "fire_weapon",
+        "get_temperature",
+        "list_modules",
+        "start_mining",
+        "stop_mining",
+        "stop_weapon"
+      ]
+    },
+    "get_berth": {
+      "partial_keys": [
+        "ball_id",
+        "access_range",
+        "my_berth",
+        "berth_unavailable"
+      ],
+      "mentions": [
+        "berth",
+        "undock"
+      ]
+    },
+    "get_build_plan": {
+      "partial_keys": [
+        "entries",
+        "assigned",
+        "links",
+        "warnings",
+        "builders"
+      ]
+    },
+    "get_cast_quote": {
+      "game_errors": [
+        "no_casting_vector",
+        "no_deploy_kit",
+        "not_the_kit"
+      ],
+      "partial_keys": [
+        "castable",
+        "reaches",
+        "walled",
+        "wall_mw",
+        "heat_limit_k",
+        "arrival"
+      ],
+      "mentions": [
+        "cast_abort",
+        "list_cast_targets"
+      ]
+    },
+    "get_cast_status": {
+      "key_sets": [
+        [
+          "plotted",
+          "charging",
+          "plot",
+          "phase",
+          "static",
+          "arrival"
+        ]
+      ],
+      "mentions": [
+        "cast_commit",
+        "fly_to",
+        "get_cast_quote",
+        "get_ship_state",
+        "initiate_static_cast",
+        "jump",
+        "list_game_messages"
+      ],
+      "nested": {
+        "arrival": [
+          "outcome",
+          "where",
+          "solar_system_id",
+          "short",
+          "off_m",
+          "text"
+        ]
+      }
+    },
+    "get_chain_account": {
+      "partial_keys": [
+        "wallet_address",
+        "character_object_id",
+        "character_owner_cap_id",
+        "owner_caps",
+        "coins",
+        "truncated"
+      ],
+      "nested": {
+        "coins[]": [
+          "coin_type",
+          "balance",
+          "in_objects",
+          "objects"
+        ]
+      },
+      "mentions": [
+        "build_move_call"
+      ]
+    },
+    "get_character_sheet": {
+      "game_errors": [
+        "not_in_game"
+      ],
+      "partial_keys": [
+        "character_id",
+        "character_name"
+      ],
+      "mentions": [
+        "get_shell_status"
+      ]
+    },
+    "get_collision_shapes": {
+      "game_errors": [
+        "unknown_object",
+        "no_ship"
+      ],
+      "partial_keys": [
+        "objects",
+        "triangles",
+        "truncated",
+        "next_skip_triangles",
+        "reach"
+      ],
+      "nested": {
+        "objects[]": [
+          "ball_id",
+          "type_name",
+          "spheres",
+          "boxes",
+          "faces"
+        ]
+      },
+      "mentions": [
+        "get_flight_input",
+        "list_collision_objects",
+        "look_around"
+      ]
+    },
+    "get_deposit": {
+      "key_sets": [
+        [
+          "ball_id",
+          "kind",
+          "item_id",
+          "type_id",
+          "type_name",
+          "name",
+          "items",
+          "complete",
+          "inventories",
+          "can_cancel",
+          "can_rename",
+          "gate"
+        ]
+      ],
+      "mentions": [
+        "jump"
+      ]
+    },
+    "get_direction": {
+      "game_errors": [
+        "no_ship",
+        "unknown_object"
+      ],
+      "key_sets": [
+        [
+          "ball_id",
+          "distance",
+          "centre_distance",
+          "direction",
+          "ahead",
+          "right",
+          "up",
+          "angle_off_nose"
+        ]
+      ],
+      "mentions": [
+        "approach",
+        "list_nearby"
+      ]
+    },
+    "get_dock_services": {
+      "game_errors": [
+        "not_docked"
+      ],
+      "partial_keys": [
+        "point_id",
+        "point_type_id",
+        "services",
+        "fuel_types"
+      ],
+      "mentions": [
+        "dock",
+        "list_dock_hold",
+        "refuel_at_dock",
+        "take_from_dock"
+      ]
+    },
+    "get_dock_status": {
+      "partial_keys": [
+        "docked",
+        "docking_mode",
+        "target_id",
+        "magnet",
+        "gap",
+        "tilt_degrees",
+        "approach"
+      ],
+      "mentions": [
+        "approach",
+        "dock",
+        "get_ship_state"
+      ]
+    },
+    "get_fleet": {
+      "key_sets": [
+        [
+          "fleet_id",
+          "members",
+          "boss_id",
+          "takes_fleet_warp",
+          "invite_pending",
+          "target_tags"
+        ]
+      ],
+      "nested": {
+        "members[]": [
+          "character_id",
+          "name",
+          "role"
+        ],
+        "target_tags[]": [
+          "ball_id",
+          "tag"
+        ]
+      },
+      "mentions": [
+        "tag_target"
+      ]
+    },
+    "get_fleet_structure": {
+      "partial_keys": [
+        "wings",
+        "offers",
+        "watchlist"
+      ],
+      "nested": {
+        "wings[]": [
+          "wing_id",
+          "name",
+          "commander_id",
+          "squads"
+        ],
+        "wings[].squads[]": [
+          "squad_id",
+          "name",
+          "commander_id",
+          "members",
+          "auto_join"
+        ]
+      }
+    },
+    "get_flight_input": {
+      "partial_keys": [
+        "pitch",
+        "yaw",
+        "roll",
+        "vertical_strafe",
+        "horizontal_strafe",
+        "brake",
+        "throttle",
+        "assisted_flight",
+        "suppressed",
+        "forward",
+        "up",
+        "velocity",
+        "guided"
+      ],
+      "nested": {
+        "guided": [
+          "flight",
+          "target",
+          "last_end",
+          "blocked_by",
+          "detours",
+          "ended_at"
+        ]
+      },
+      "mentions": [
+        "approach",
+        "dock",
+        "fly_to",
+        "get_direction",
+        "get_ship_state",
+        "jump",
+        "list_landmarks",
+        "look_around"
+      ]
+    },
+    "get_gate": {
+      "partial_keys": [
+        "ball_id",
+        "item_id",
+        "type_id",
+        "mine",
+        "online",
+        "slingshot",
+        "destination_system_id",
+        "linked_gate_id",
+        "link_candidates",
+        "destination_choices",
+        "can_jump"
+      ]
+    },
+    "get_guidance": {
+      "key_sets": [
+        [
+          "marks"
+        ]
+      ],
+      "mentions": [
+        "collect_output",
+        "list_objectives",
+        "list_recipes",
+        "select_industry_module",
+        "start_job",
+        "undock"
+      ]
+    },
+    "get_jump_drive_range": {
+      "key_sets": [
+        [
+          "range_ly",
+          "solar_system_id",
+          "distance_ly",
+          "in_range"
+        ],
+        [
+          "range_ly"
+        ]
+      ],
+      "mentions": [
+        "jump"
+      ]
+    },
+    "get_keeper_message": {
+      "key_sets": [
+        [
+          "message",
+          "action"
+        ]
+      ],
+      "mentions": [
+        "self_destruct"
+      ]
+    },
+    "get_map_info": {
+      "game_errors": [
+        "unknown_system",
+        "no_info"
+      ],
+      "partial_keys": [
+        "system_id",
+        "item_id"
+      ],
+      "mentions": [
+        "warp_to"
+      ]
+    },
+    "get_merge_preview": {
+      "partial_keys": [
+        "ball_id",
+        "mergeable",
+        "refusal",
+        "refusal_text",
+        "exterior_modules",
+        "section_count",
+        "module_count",
+        "shed_section_ids",
+        "root_changes",
+        "stats"
+      ]
+    },
+    "get_node_fuel": {
+      "game_errors": [
+        "not_a_network_node",
+        "not_on_chain",
+        "no_reading",
+        "unknown_structure"
+      ],
+      "key_sets": [
+        [
+          "item_id",
+          "type_id",
+          "type_name",
+          "quantity",
+          "holds",
+          "units_per_hour",
+          "fuels"
+        ]
+      ]
+    },
+    "get_relay": {
+      "partial_keys": [
+        "ball_id",
+        "online",
+        "in_reach"
+      ],
+      "mentions": [
+        "buy_lenses",
+        "put_in_storage",
+        "sell_feral_data"
+      ]
+    },
+    "get_render_off": {
+      "key_sets": [
+        [
+          "render_off"
+        ]
+      ],
+      "mentions": [
+        "set_render_off"
+      ]
+    },
+    "get_respawn_state": {
+      "key_sets": [
+        [
+          "phase",
+          "death",
+          "locations"
+        ]
+      ],
+      "mentions": [
+        "respawn_at",
+        "sever_connection"
+      ]
+    },
+    "get_rock_analysis": {
+      "game_errors": [
+        "not_a_rock"
+      ],
+      "key_sets": [
+        [
+          "ball_id",
+          "lost",
+          "analyzed_share",
+          "analyzed",
+          "solid",
+          "dwell_s",
+          "snr",
+          "materials"
+        ]
+      ],
+      "mentions": [
+        "start_mining"
+      ]
+    },
+    "get_room_ammo": {
+      "key_sets": [
+        [
+          "module_id",
+          "current",
+          "choices"
+        ]
+      ]
+    },
+    "get_route": {
+      "key_sets": [
+        [
+          "autopilot_on",
+          "waypoints",
+          "jumps",
+          "route"
+        ]
+      ],
+      "mentions": [
+        "clear_route"
+      ]
+    },
+    "get_shell_status": {
+      "game_errors": [
+        "not_in_game"
+      ],
+      "key_sets": [
+        [
+          "condition",
+          "vitality",
+          "shell_points",
+          "shell_points_cap",
+          "effects",
+          "injuries"
+        ]
+      ]
+    },
+    "get_ship_state": {
+      "game_errors": [
+        "no_character",
+        "navigation_unavailable"
+      ],
+      "partial_keys": [
+        "in_space",
+        "berthed",
+        "berth_host_id",
+        "solar_system_id",
+        "ship_item_id",
+        "ball_id",
+        "type_id",
+        "type_name",
+        "ship_name",
+        "mode",
+        "mode_name",
+        "warp_phase",
+        "position",
+        "velocity",
+        "speed",
+        "max_speed",
+        "radius",
+        "speed_fraction"
+      ],
+      "mentions": [
+        "list_landmarks",
+        "undock_berth"
+      ]
+    },
+    "get_ship_stats": {
+      "key_sets": [
+        [
+          "sections"
+        ]
+      ],
+      "mentions": [
+        "get_vitals"
+      ]
+    },
+    "get_structure_chain": {
+      "game_errors": [
+        "unknown_object"
+      ],
+      "partial_keys": [
+        "ball_id",
+        "item_id",
+        "owner"
+      ]
+    },
+    "get_structure_details": {
+      "game_errors": [
+        "no_reading"
+      ],
+      "partial_keys": [
+        "item_id",
+        "name",
+        "description",
+        "dapp_url"
+      ]
+    },
+    "get_system_map": {
+      "game_errors": [
+        "unknown_system"
+      ],
+      "key_sets": [
+        [
+          "solar_system_id",
+          "solar_system_name",
+          "resource_potential",
+          "resource_label",
+          "composition",
+          "crude_umbra",
+          "crude_label",
+          "infestation_index",
+          "infestation_label"
+        ]
+      ]
+    },
+    "get_temperature": {
+      "game_errors": [
+        "no_ship"
+      ],
+      "key_sets": [
+        [
+          "internal",
+          "external",
+          "state",
+          "overheat_at"
+        ]
+      ],
+      "mentions": [
+        "get_beam_state",
+        "get_cast_quote",
+        "get_shell_status"
+      ]
+    },
+    "get_trader": {
+      "key_sets": [
+        [
+          "ball_id",
+          "access_range",
+          "distance",
+          "for_sale",
+          "wanted",
+          "wealth"
+        ]
+      ]
+    },
+    "get_transponder_mode": {
+      "game_errors": [
+        "no_ability"
+      ],
+      "key_sets": [
+        [
+          "module_id",
+          "channel",
+          "code",
+          "channels"
+        ]
+      ],
+      "mentions": [
+        "activate_module"
+      ]
+    },
+    "get_tribe": {
+      "game_errors": [
+        "not_in_game"
+      ],
+      "partial_keys": [
+        "ceo_name",
+        "founder_name"
+      ]
+    },
+    "get_turret": {
+      "partial_keys": [
+        "ball_id",
+        "module_types",
+        "modules",
+        "charges",
+        "ammo",
+        "ammo_types"
+      ]
+    },
+    "get_view": {
+      "key_sets": [
+        [
+          "view",
+          "tab"
+        ]
+      ]
+    },
+    "get_vitals": {
+      "game_errors": [
+        "no_ship"
+      ],
+      "partial_keys": [
+        "docked_point_id",
+        "berth_host_id",
+        "warping",
+        "warp_scrambled",
+        "scrambler",
+        "fuel",
+        "fuel_capacity",
+        "fuel_offline",
+        "fuel_offline_capacity",
+        "fuel_tanks",
+        "fuel_burn_per_minute",
+        "fuel_minutes_left",
+        "warp_burn_per_second",
+        "shield",
+        "shield_max",
+        "armor",
+        "armor_max",
+        "hull_hp",
+        "hull_damage",
+        "capacitor",
+        "capacitor_capacity",
+        "power_load",
+        "power_output",
+        "engine_output",
+        "engine_output_max",
+        "fuel_energy_rating",
+        "cargo_used",
+        "cargo_capacity"
+      ],
+      "nested": {
+        "fuel_tanks[]": [
+          "module_id",
+          "type_id",
+          "fuel",
+          "capacity",
+          "online"
+        ],
+        "scrambler": [
+          "ball_id",
+          "distance",
+          "position"
+        ]
+      },
+      "mentions": [
+        "set_module_online"
+      ]
+    },
+    "get_wallet": {
+      "key_sets": [
+        [
+          "balance",
+          "eve_tokens",
+          "lux_per_eve_token"
+        ]
+      ]
+    },
+    "get_wallet_overview": {
+      "partial_keys": [
+        "group",
+        "income",
+        "expenses",
+        "income_segments",
+        "expense_segments"
+      ]
+    },
+    "give_money": {
+      "game_errors": [
+        "not_sent"
+      ],
+      "key_sets": [
+        [
+          "balance"
+        ]
+      ]
+    },
+    "give_shares": {
+      "game_errors": [
+        "not_moved"
+      ],
+      "key_sets": [
+        [
+          "tribe_id",
+          "left"
+        ]
+      ],
+      "mentions": [
+        "list_shares"
+      ]
+    },
+    "initiate_static_cast": {
+      "game_errors": [
+        "unknown_object",
+        "not_a_static",
+        "casting",
+        "too_far"
+      ],
+      "key_sets": [
+        [
+          "initiated",
+          "ball_id",
+          "static_id",
+          "destination"
+        ]
+      ],
+      "mentions": [
+        "cast_abort",
+        "cast_commit",
+        "get_cast_status",
+        "jump"
+      ]
+    },
+    "install_exterior_module": {
+      "game_errors": [
+        "bad_facing",
+        "not_an_exterior_module",
+        "no_fit"
+      ],
+      "mentions": [
+        "list_exterior_spots",
+        "list_modules",
+        "press_key"
+      ],
+      "partial_keys": [
+        "issued",
+        "item_id"
+      ]
+    },
+    "install_module": {
+      "game_errors": [
+        "not_an_interior_module",
+        "no_fit"
+      ],
+      "mentions": [
+        "list_fit_spots",
+        "list_modules",
+        "press_key"
+      ],
+      "partial_keys": [
+        "issued",
+        "item_id"
+      ]
+    },
+    "invite_to_fleet": {
+      "game_errors": [
+        "already_member"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "character_id"
+        ]
+      ],
+      "mentions": [
+        "leave_fleet",
+        "respond_fleet_invite"
+      ]
+    },
+    "jettison": {
+      "game_errors": [
+        "unknown_item",
+        "not_jettisoned"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "item_id"
+        ],
+        [
+          "issued",
+          "pending",
+          "item_ids"
+        ]
+      ],
+      "mentions": [
+        "loot",
+        "stack_all"
+      ]
+    },
+    "jettison_industry_items": {
+      "game_errors": [
+        "deliver_only"
+      ],
+      "key_sets": [
+        [
+          "jettisoned",
+          "module_id",
+          "can_id",
+          "items"
+        ]
+      ],
+      "mentions": [
+        "deliver_section",
+        "jettison_section",
+        "loot"
+      ]
+    },
+    "jettison_section": {
+      "key_sets": [
+        [
+          "jettisoned",
+          "module_id",
+          "section",
+          "creation_id",
+          "message"
+        ]
+      ],
+      "mentions": [
+        "list_nearby",
+        "merge_section"
+      ]
+    },
+    "jump": {
+      "game_errors": [
+        "not_a_gate",
+        "too_far"
+      ],
+      "mentions": [
+        "answer_prompt",
+        "get_deposit",
+        "get_ship_state",
+        "initiate_static_cast"
+      ],
+      "partial_keys": [
+        "issued",
+        "pending",
+        "ball_id",
+        "gate",
+        "from_solar_system_id"
+      ]
+    },
+    "jump_drive": {
+      "game_errors": [
+        "no_jump_drive",
+        "same_system",
+        "too_far"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "solar_system_id",
+          "from_solar_system_id",
+          "distance_ly",
+          "range_ly"
+        ]
+      ],
+      "mentions": [
+        "get_jump_drive_range",
+        "get_ship_state",
+        "jump"
+      ]
+    },
+    "jump_gate": {
+      "game_errors": [
+        "too_far",
+        "not_jumped"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "ball_id",
+          "jumped",
+          "solar_system_id"
+        ]
+      ],
+      "mentions": [
+        "jump"
+      ]
+    },
+    "kick_fleet_member": {
+      "game_errors": [
+        "not_a_member",
+        "not_kicked"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "character_id"
+        ]
+      ],
+      "mentions": [
+        "get_fleet"
+      ]
+    },
+    "launch_berthed_ship": {
+      "mentions": [
+        "berth"
+      ],
+      "partial_keys": [
+        "issued",
+        "pending",
+        "settled",
+        "ball_id",
+        "my_berth",
+        "berthed_ship"
+      ]
+    },
+    "launch_item": {
+      "game_errors": [
+        "unknown_item",
+        "not_launchable",
+        "needs_target"
+      ],
+      "key_sets": [
+        [
+          "launched",
+          "item_id",
+          "type_id",
+          "type_name",
+          "creation_id",
+          "message"
+        ]
+      ],
+      "mentions": [
+        "deploy",
+        "list_cast_targets",
+        "list_nearby"
+      ]
+    },
+    "leave_fleet": {
+      "key_sets": [
+        [
+          "issued",
+          "pending"
+        ]
+      ],
+      "mentions": [
+        "kick_fleet_member"
+      ]
+    },
+    "link_gate": {
+      "game_errors": [
+        "not_a_candidate"
+      ],
+      "mentions": [
+        "get_gate"
+      ],
+      "partial_keys": [
+        "issued",
+        "pending",
+        "ball_id"
+      ]
+    },
+    "link_modules": {
+      "mentions": [
+        "list_module_links"
+      ],
+      "partial_keys": [
+        "committed",
+        "linked",
+        "link"
+      ]
+    },
+    "list_abilities": {
+      "key_sets": [
+        [
+          "ship_powered",
+          "modules"
+        ]
+      ],
+      "nested": {
+        "modules[]": [
+          "module_id",
+          "type_id",
+          "name",
+          "online",
+          "active",
+          "cooldown",
+          "slot_mode",
+          "fire_mode",
+          "auto_fire",
+          "carried_by",
+          "abilities"
+        ],
+        "modules[].abilities[]": [
+          "ability",
+          "usable",
+          "commands"
+        ]
+      },
+      "mentions": [
+        "activate_module",
+        "cast_abort",
+        "cast_commit",
+        "cast_plot",
+        "deactivate_module",
+        "deploy",
+        "directional_scan",
+        "fire_weapon",
+        "get_cast_quote",
+        "get_cast_status",
+        "list_cast_targets",
+        "set_module_online",
+        "start_mining"
+      ]
+    },
+    "list_beacons": {
+      "key_sets": [
+        [
+          "beacons"
+        ]
+      ]
+    },
+    "list_build_options": {
+      "game_errors": [
+        "no_ship"
+      ],
+      "key_sets": [
+        [
+          "options"
+        ]
+      ],
+      "mentions": [
+        "build_structure"
+      ]
+    },
+    "list_cargo": {
+      "key_sets": [
+        [
+          "items",
+          "containers"
+        ]
+      ],
+      "nested": {
+        "items[]": [
+          "item_id",
+          "type_id",
+          "type_name",
+          "quantity",
+          "unit",
+          "volume",
+          "is_fuel",
+          "container_id"
+        ]
+      },
+      "mentions": [
+        "loot"
+      ]
+    },
+    "list_cast_targets": {
+      "key_sets": [
+        [
+          "count",
+          "truncated",
+          "targets"
+        ]
+      ]
+    },
+    "list_characters": {
+      "key_sets": [
+        [
+          "in_game",
+          "characters"
+        ]
+      ],
+      "nested": {
+        "characters[]": [
+          "character_id",
+          "name"
+        ]
+      }
+    },
+    "list_charges": {
+      "partial_keys": [
+        "module_id",
+        "loaded",
+        "available",
+        "rack"
+      ],
+      "nested": {
+        "rack": [
+          "slots",
+          "slots_used",
+          "capacity_m3",
+          "volume_used_m3",
+          "units",
+          "swap_worn"
+        ],
+        "rack.units[]": [
+          "item_id",
+          "type_id",
+          "type_name",
+          "health",
+          "spent",
+          "turret_id"
+        ]
+      }
+    },
+    "list_collision_objects": {
+      "game_errors": [
+        "no_ship"
+      ],
+      "key_sets": [
+        [
+          "reach",
+          "count",
+          "objects"
+        ]
+      ],
+      "mentions": [
+        "get_collision_shapes"
+      ]
+    },
+    "list_contacts": {
+      "key_sets": [
+        [
+          "labels",
+          "personal",
+          "tribe",
+          "blocked"
+        ]
+      ]
+    },
+    "list_container": {
+      "key_sets": [
+        [
+          "ball_id",
+          "items"
+        ]
+      ],
+      "mentions": [
+        "loot",
+        "take_from_container"
+      ]
+    },
+    "list_deliver_ports": {
+      "key_sets": [
+        [
+          "module_id",
+          "online",
+          "section",
+          "ports",
+          "ports_it_does_not_fit"
+        ]
+      ]
+    },
+    "list_dock_hold": {
+      "key_sets": [
+        [
+          "items"
+        ]
+      ],
+      "mentions": [
+        "take_from_dock"
+      ]
+    },
+    "list_dock_ports": {
+      "game_errors": [
+        "refused"
+      ],
+      "key_sets": [
+        [
+          "ball_id",
+          "lanes"
+        ]
+      ],
+      "mentions": [
+        "dock"
+      ]
+    },
+    "list_exterior_spots": {
+      "game_errors": [
+        "not_an_exterior_module"
+      ],
+      "key_sets": [
+        [
+          "item_id",
+          "count",
+          "spots"
+        ]
+      ],
+      "mentions": [
+        "install_exterior_module"
+      ]
+    },
+    "list_fit_spots": {
+      "game_errors": [
+        "not_an_interior_module"
+      ],
+      "partial_keys": [
+        "item_id",
+        "count",
+        "levels",
+        "spots"
+      ],
+      "mentions": [
+        "install_module",
+        "move_module"
+      ]
+    },
+    "list_fleet_adverts": {
+      "key_sets": [
+        [
+          "adverts"
+        ]
+      ]
+    },
+    "list_fleet_broadcasts": {
+      "key_sets": [
+        [
+          "broadcasts"
+        ]
+      ]
+    },
+    "list_fleet_join_requests": {
+      "key_sets": [
+        [
+          "requests"
+        ]
+      ],
+      "mentions": [
+        "advertise_fleet"
+      ]
+    },
+    "list_fleet_moves": {
+      "game_errors": [
+        "not_a_member"
+      ],
+      "key_sets": [
+        [
+          "character_id",
+          "moves"
+        ]
+      ]
+    },
+    "list_game_messages": {
+      "key_sets": [
+        [
+          "messages"
+        ]
+      ],
+      "nested": {
+        "messages[]": [
+          "time",
+          "kind",
+          "text"
+        ]
+      },
+      "mentions": [
+        "jump"
+      ]
+    },
+    "list_ghost_starts": {
+      "key_sets": [
+        [
+          "can_create",
+          "why_not",
+          "starts",
+          "regions",
+          "ghosts",
+          "max_ghosts",
+          "created_today",
+          "max_created_per_day"
+        ]
+      ],
+      "mentions": [
+        "create_ghost"
+      ]
+    },
+    "list_hardpoints": {
+      "game_errors": [
+        "removed"
+      ],
+      "mentions": [
+        "list_exterior_spots"
+      ],
+      "warning": "This build raises removed. For hull mounting positions see list_exterior_spots."
+    },
+    "list_industry": {
+      "key_sets": [
+        [
+          "modules"
+        ]
+      ],
+      "nested": {
+        "modules[]": [
+          "module_id",
+          "name",
+          "online",
+          "job"
+        ]
+      },
+      "mentions": [
+        "collect_output",
+        "list_recipes",
+        "stop_job"
+      ]
+    },
+    "list_keys": {
+      "key_sets": [
+        [
+          "keys"
+        ]
+      ],
+      "mentions": [
+        "press_key"
+      ]
+    },
+    "list_kill_reports": {
+      "game_errors": [
+        "unknown_kind"
+      ],
+      "key_sets": [
+        [
+          "kind",
+          "reports"
+        ]
+      ]
+    },
+    "list_known_systems": {
+      "game_errors": [
+        "not_on_map"
+      ],
+      "partial_keys": [
+        "here",
+        "known_systems",
+        "total_matching",
+        "systems"
+      ],
+      "nested": {
+        "systems[]": [
+          "id",
+          "name",
+          "region",
+          "distance_ly",
+          "visited",
+          "stargate_jumps"
+        ],
+        "here": [
+          "id",
+          "name",
+          "region"
+        ]
+      }
+    },
+    "list_landmarks": {
+      "game_errors": [
+        "disconnected"
+      ],
+      "key_sets": [
+        [
+          "solar_system_id",
+          "solar_system_name",
+          "count",
+          "landmarks"
+        ]
+      ],
+      "nested": {
+        "landmarks[]": [
+          "ball_id",
+          "kind",
+          "name",
+          "distance",
+          "position"
+        ]
+      },
+      "mentions": [
+        "jump"
+      ]
+    },
+    "list_markers": {
+      "key_sets": [
+        [
+          "markers"
+        ]
+      ],
+      "mentions": [
+        "approach",
+        "fly_to",
+        "get_ship_state",
+        "list_nearby",
+        "list_objectives",
+        "lock_target"
+      ]
+    },
+    "list_module_links": {
+      "game_errors": [
+        "unknown_module"
+      ],
+      "key_sets": [
+        [
+          "modules"
+        ]
+      ],
+      "mentions": [
+        "link_modules",
+        "unlink_modules"
+      ]
+    },
+    "list_modules": {
+      "key_sets": [
+        [
+          "modules"
+        ]
+      ],
+      "mentions": [
+        "activate_module",
+        "get_vitals",
+        "list_dock_ports",
+        "list_exterior_spots",
+        "list_fit_spots",
+        "set_module_online"
+      ],
+      "nested": {
+        "modules[]": [
+          "module_id",
+          "online",
+          "offline_reason"
+        ]
+      }
+    },
+    "list_my_structures": {
+      "key_sets": [
+        [
+          "structures"
+        ]
+      ]
+    },
+    "list_nearby": {
+      "game_errors": [
+        "disconnected"
+      ],
+      "key_sets": [
+        [
+          "distance",
+          "count",
+          "truncated",
+          "objects"
+        ]
+      ],
+      "nested": {
+        "objects[]": [
+          "ball_id",
+          "item_id",
+          "type_id",
+          "type_name",
+          "group_id",
+          "group_name",
+          "category_id",
+          "category_name",
+          "name",
+          "owner_id",
+          "owner_name",
+          "distance"
+        ]
+      },
+      "mentions": [
+        "initiate_static_cast",
+        "list_overview",
+        "list_signatures"
+      ]
+    },
+    "list_nest": {
+      "partial_keys": [
+        "shells",
+        "active_shell",
+        "crowned_count",
+        "crowned_limit"
+      ]
+    },
+    "list_notifications": {
+      "key_sets": [
+        [
+          "notifications"
+        ]
+      ],
+      "nested": {
+        "notifications[]": [
+          "seq",
+          "type_id",
+          "subject",
+          "body"
+        ]
+      }
+    },
+    "list_objectives": {
+      "key_sets": [
+        [
+          "objectives",
+          "completed",
+          "total"
+        ]
+      ],
+      "mentions": [
+        "list_keys",
+        "open_view",
+        "press_key"
+      ]
+    },
+    "list_overview": {
+      "key_sets": [
+        [
+          "total",
+          "ships",
+          "offset",
+          "truncated",
+          "objects"
+        ]
+      ],
+      "nested": {
+        "objects[]": [
+          "ball_id",
+          "item_id",
+          "type_id",
+          "type_name",
+          "group_name",
+          "name",
+          "distance",
+          "azimuth",
+          "elevation",
+          "lootable"
+        ]
+      },
+      "mentions": [
+        "initiate_static_cast",
+        "list_nearby",
+        "loot"
+      ]
+    },
+    "list_prompts": {
+      "key_sets": [
+        [
+          "prompts"
+        ]
+      ],
+      "mentions": [
+        "answer_prompt",
+        "jump"
+      ],
+      "nested": {
+        "prompts[]": [
+          "prompt_id",
+          "title",
+          "text",
+          "options",
+          "answerable",
+          "needs_scope",
+          "note"
+        ],
+        "prompts[].options[]": [
+          "option",
+          "label"
+        ]
+      }
+    },
+    "list_recipes": {
+      "game_errors": [
+        "unknown_recipe"
+      ],
+      "key_sets": [
+        [
+          "module_id",
+          "recipes"
+        ]
+      ],
+      "mentions": [
+        "preview_recipe",
+        "start_job"
+      ]
+    },
+    "list_sections": {
+      "game_errors": [
+        "no_ship"
+      ],
+      "key_sets": [
+        [
+          "sections",
+          "section_count",
+          "interior_modules",
+          "exterior_modules",
+          "exterior_limit"
+        ]
+      ],
+      "mentions": [
+        "deliver_section",
+        "dock"
+      ]
+    },
+    "list_shares": {
+      "game_errors": [
+        "unknown_view"
+      ],
+      "key_sets": [
+        [
+          "view",
+          "shares"
+        ]
+      ]
+    },
+    "list_ships": {
+      "game_errors": [
+        "disconnected"
+      ],
+      "key_sets": [
+        [
+          "count",
+          "ships"
+        ]
+      ],
+      "mentions": [
+        "get_direction",
+        "jump",
+        "list_targets"
+      ]
+    },
+    "list_signatures": {
+      "key_sets": [
+        [
+          "signatures"
+        ]
+      ],
+      "nested": {
+        "signatures[]": [
+          "scan_id",
+          "title",
+          "distance",
+          "direction",
+          "radius",
+          "bars",
+          "count"
+        ]
+      },
+      "mentions": [
+        "directional_scan",
+        "jump",
+        "list_nearby"
+      ]
+    },
+    "list_sites": {
+      "game_errors": [
+        "disconnected"
+      ],
+      "key_sets": [
+        [
+          "solar_system_id",
+          "count",
+          "sites"
+        ]
+      ],
+      "nested": {
+        "sites[]": [
+          "site_id",
+          "kind",
+          "distance"
+        ]
+      },
+      "mentions": [
+        "get_map_info",
+        "jump",
+        "warp_to"
+      ]
+    },
+    "list_storage": {
+      "key_sets": [
+        [
+          "ball_id",
+          "kind",
+          "items"
+        ]
+      ]
+    },
+    "list_targets": {
+      "key_sets": [
+        [
+          "locked",
+          "health",
+          "locking",
+          "active",
+          "targeted_by",
+          "attacking_me"
+        ]
+      ],
+      "mentions": [
+        "activate_module",
+        "select_target"
+      ]
+    },
+    "list_tribe_applications": {
+      "partial_keys": [
+        "mine",
+        "tribe"
+      ]
+    },
+    "list_tribe_members": {
+      "game_errors": [
+        "npc_tribe"
+      ],
+      "key_sets": [
+        [
+          "members"
+        ]
+      ],
+      "mentions": [
+        "list_tribe_titles"
+      ]
+    },
+    "list_tribe_pending_expulsions": {
+      "game_errors": [
+        "npc_tribe"
+      ],
+      "key_sets": [
+        [
+          "pending"
+        ]
+      ],
+      "nested": {
+        "pending[]": [
+          "character_id",
+          "name",
+          "expelled_by",
+          "expelled_by_name"
+        ]
+      },
+      "mentions": [
+        "dock"
+      ]
+    },
+    "list_tribe_titles": {
+      "game_errors": [
+        "npc_tribe"
+      ],
+      "key_sets": [
+        [
+          "titles"
+        ]
+      ],
+      "mentions": [
+        "set_tribe_member"
+      ]
+    },
+    "list_visible_structures": {
+      "key_sets": [
+        [
+          "structures"
+        ]
+      ],
+      "mentions": [
+        "set_structure_transponder",
+        "set_transponder_mode",
+        "warp_to_structure"
+      ]
+    },
+    "list_wallet_transactions": {
+      "key_sets": [
+        [
+          "transactions",
+          "total"
+        ]
+      ]
+    },
+    "load_charge": {
+      "game_errors": [
+        "not_available"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "module_id",
+          "type_id"
+        ]
+      ],
+      "mentions": [
+        "list_charges"
+      ]
+    },
+    "load_turret": {
+      "game_errors": [
+        "not_yours",
+        "unknown_slot",
+        "unknown_item",
+        "not_a_turret_module",
+        "no_module",
+        "not_its_ammo",
+        "not_loaded"
+      ],
+      "mentions": [
+        "list_game_messages"
+      ],
+      "partial_keys": [
+        "issued",
+        "pending"
+      ]
+    },
+    "load_turret_from_rack": {
+      "game_errors": [
+        "not_held_empty"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "module_id",
+          "rack_id"
+        ]
+      ]
+    },
+    "lock_target": {
+      "game_errors": [
+        "unknown_object",
+        "lock_not_started"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "ball_id",
+          "locked"
+        ]
+      ],
+      "mentions": [
+        "list_targets"
+      ]
+    },
+    "look_around": {
+      "game_errors": [
+        "unknown_directions",
+        "no_ship",
+        "unknown_object"
+      ],
+      "key_sets": [
+        [
+          "reach",
+          "width",
+          "looks"
+        ]
+      ],
+      "mentions": [
+        "get_direction",
+        "list_nearby"
+      ]
+    },
+    "loot": {
+      "game_errors": [
+        "unknown_object",
+        "not_lootable",
+        "too_far"
+      ],
+      "mentions": [
+        "answer_prompt",
+        "approach",
+        "list_cargo"
+      ],
+      "partial_keys": [
+        "issued",
+        "ball_id",
+        "contents",
+        "taken",
+        "cargo_full",
+        "prompt_id"
+      ]
+    },
+    "make_fleet_leader": {
+      "game_errors": [
+        "not_a_member",
+        "already_boss",
+        "not_offered"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "character_id"
+        ]
+      ],
+      "mentions": [
+        "get_fleet"
+      ]
+    },
+    "manage_contact_labels": {
+      "game_errors": [
+        "unknown_action"
+      ],
+      "mentions": [
+        "list_contacts"
+      ],
+      "partial_keys": [
+        "labels",
+        "personal",
+        "tribe",
+        "blocked"
+      ]
+    },
+    "merge_section": {
+      "game_errors": [
+        "nothing_to_merge",
+        "refused"
+      ],
+      "key_sets": [
+        [
+          "merged",
+          "sections",
+          "modules",
+          "shed_section_ids"
+        ]
+      ],
+      "mentions": [
+        "dock",
+        "get_merge_preview"
+      ]
+    },
+    "move_fleet_member": {
+      "game_errors": [
+        "not_a_member",
+        "not_offered",
+        "not_moved"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "character_id",
+          "role"
+        ]
+      ],
+      "mentions": [
+        "get_fleet",
+        "list_fleet_moves"
+      ]
+    },
+    "move_module": {
+      "game_errors": [
+        "not_an_interior_module",
+        "no_fit",
+        "refused"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "module_id"
+        ]
+      ],
+      "mentions": [
+        "list_fit_spots",
+        "list_modules"
+      ]
+    },
+    "move_to_container": {
+      "game_errors": [
+        "unknown_item",
+        "unknown_container",
+        "already_there",
+        "bad_quantity",
+        "does_not_fit"
+      ],
+      "mentions": [
+        "list_cargo"
+      ],
+      "partial_keys": [
+        "moved",
+        "item_id",
+        "container_id",
+        "container",
+        "quantity"
+      ]
+    },
+    "notify_player": {
+      "key_sets": [
+        [
+          "shown"
+        ]
+      ]
+    },
+    "open_view": {
+      "game_errors": [
+        "unknown_view",
+        "unknown_tab"
+      ],
+      "mentions": [
+        "press_key"
+      ],
+      "partial_keys": [
+        "issued",
+        "pending",
+        "view",
+        "tab"
+      ]
+    },
+    "pause_job": {
+      "game_errors": [
+        "no_job"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "module_id",
+          "job"
+        ]
+      ],
+      "mentions": [
+        "resume_job"
+      ]
+    },
+    "plan_section": {
+      "game_errors": [
+        "bad_anchor"
+      ],
+      "mentions": [
+        "construct_planned_section"
+      ],
+      "partial_keys": [
+        "entries",
+        "assigned",
+        "links",
+        "warnings",
+        "builders",
+        "new_entry_id"
+      ]
+    },
+    "press_key": {
+      "game_errors": [
+        "unknown_key",
+        "not_reviewed"
+      ],
+      "mentions": [
+        "fleet_broadcast",
+        "get_view",
+        "list_keys",
+        "list_modules",
+        "open_view"
+      ],
+      "partial_keys": [
+        "issued",
+        "pending",
+        "name",
+        "view",
+        "tab"
+      ]
+    },
+    "preview_dapp_transaction": {
+      "mentions": [
+        "sign_dapp_transaction"
+      ],
+      "partial_keys": [
+        "succeeds",
+        "error",
+        "gas",
+        "balance_changes",
+        "your_outflows",
+        "objects",
+        "your_objects_leaving",
+        "keys_touched",
+        "events"
+      ]
+    },
+    "preview_recipe": {
+      "partial_keys": [
+        "module_id",
+        "recipe_id",
+        "recipe",
+        "kind",
+        "runs",
+        "max_runs",
+        "seconds",
+        "inputs",
+        "outputs",
+        "skipped_outputs"
+      ],
+      "mentions": [
+        "show_info",
+        "start_job"
+      ],
+      "game_errors": [
+        "no_run"
+      ]
+    },
+    "publish_location": {
+      "game_errors": [
+        "not_published"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "ball_id",
+          "published"
+        ]
+      ]
+    },
+    "publish_move_package": {
+      "game_errors": [
+        "no_wallet"
+      ],
+      "partial_keys": [
+        "package_id",
+        "upgrade_cap_id"
+      ]
+    },
+    "put_in_storage": {
+      "game_errors": [
+        "unknown_item",
+        "refused",
+        "not_stored"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "ball_id",
+          "type_id",
+          "quantity",
+          "stored"
+        ]
+      ],
+      "mentions": [
+        "list_game_messages"
+      ]
+    },
+    "quit_tribe": {
+      "game_errors": [
+        "not_quit"
+      ],
+      "partial_keys": [
+        "ceo_name",
+        "founder_name"
+      ]
+    },
+    "read_dapp_page": {
+      "game_errors": [
+        "unknown_object",
+        "no_dapp_url",
+        "bad_url"
+      ],
+      "key_sets": [
+        [
+          "ball_id",
+          "url",
+          "title",
+          "text",
+          "truncated"
+        ]
+      ],
+      "mentions": [
+        "preview_dapp_transaction"
+      ]
+    },
+    "ready_module": {
+      "game_errors": [
+        "unknown_module",
+        "not_armable",
+        "not_in_space_view"
+      ],
+      "key_sets": [
+        [
+          "module_id",
+          "armed",
+          "changed"
+        ]
+      ],
+      "mentions": [
+        "activate_module",
+        "directional_scan",
+        "fire_weapon",
+        "open_view",
+        "start_mining"
+      ]
+    },
+    "refuel": {
+      "game_errors": [
+        "no_ship",
+        "unknown_item",
+        "not_fuel",
+        "other_fuel",
+        "tank_full"
+      ],
+      "partial_keys": [
+        "issued",
+        "pending",
+        "requested",
+        "amount",
+        "loads"
+      ]
+    },
+    "refuel_at_dock": {
+      "game_errors": [
+        "not_docked",
+        "no_refueling",
+        "wrong_fuel",
+        "tank_full",
+        "not_refuelled"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "type_id",
+          "fuel",
+          "fuel_capacity"
+        ]
+      ],
+      "mentions": [
+        "berth",
+        "dock"
+      ]
+    },
+    "regroup_fleet": {
+      "key_sets": [
+        [
+          "issued",
+          "pending"
+        ]
+      ]
+    },
+    "remove_contact": {
+      "partial_keys": [
+        "labels",
+        "personal",
+        "tribe",
+        "blocked"
+      ]
+    },
+    "remove_fleet_advert": {
+      "game_errors": [
+        "no_advert"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending"
+        ]
+      ]
+    },
+    "remove_planned_section": {
+      "game_errors": [
+        "unknown_entry"
+      ],
+      "partial_keys": [
+        "entries",
+        "assigned",
+        "links",
+        "warnings",
+        "builders"
+      ]
+    },
+    "remove_waypoint": {
+      "key_sets": [
+        [
+          "waypoints"
+        ]
+      ]
+    },
+    "rename_shell": {
+      "warning": "The Cycle 8 implementation routes to a refusal with NotOffered. Do not assume a successful result."
+    },
+    "rename_ship": {
+      "game_errors": [
+        "empty_name",
+        "too_long"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "name"
+        ]
+      ]
+    },
+    "rename_squad": {
+      "partial_keys": [
+        "issued",
+        "pending",
+        "settled"
+      ]
+    },
+    "rename_structure": {
+      "game_errors": [
+        "empty_name"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "ball_id",
+          "name"
+        ]
+      ]
+    },
+    "rename_wing": {
+      "partial_keys": [
+        "issued",
+        "pending",
+        "settled"
+      ]
+    },
+    "repackage_item": {
+      "game_errors": [
+        "unknown_item",
+        "not_offered",
+        "damaged",
+        "confirm_needed",
+        "destroys_upgrades"
+      ],
+      "key_sets": [
+        [
+          "repackaged",
+          "item_id",
+          "type_name"
+        ]
+      ]
+    },
+    "respawn_at": {
+      "game_errors": [
+        "not_choosing",
+        "unknown_location",
+        "unavailable"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "solar_system_name"
+        ]
+      ],
+      "mentions": [
+        "get_respawn_state"
+      ]
+    },
+    "respond_fleet_invite": {
+      "game_errors": [
+        "no_invite"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "accepted"
+        ]
+      ],
+      "mentions": [
+        "leave_fleet"
+      ]
+    },
+    "restart_tutorial": {
+      "key_sets": [
+        [
+          "active",
+          "completed",
+          "total"
+        ]
+      ],
+      "mentions": [
+        "list_objectives"
+      ]
+    },
+    "resume_job": {
+      "game_errors": [
+        "not_paused",
+        "module_offline"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "module_id",
+          "job"
+        ]
+      ],
+      "mentions": [
+        "set_module_online"
+      ]
+    },
+    "sedate_shell": {
+      "warning": "The Cycle 8 implementation routes to a refusal with NotOffered. Do not assume a successful result."
+    },
+    "select_industry_module": {
+      "game_errors": [
+        "not_selected"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "module_id"
+        ]
+      ]
+    },
+    "select_target": {
+      "game_errors": [
+        "not_locked"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "active"
+        ]
+      ],
+      "mentions": [
+        "activate_module",
+        "list_targets"
+      ]
+    },
+    "self_destruct": {
+      "game_errors": [
+        "not_confirmed"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending"
+        ]
+      ],
+      "mentions": [
+        "get_respawn_state"
+      ]
+    },
+    "sell_feral_data": {
+      "game_errors": [
+        "not_enough",
+        "not_sold"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "sold",
+          "feral_data_held",
+          "wallet"
+        ]
+      ],
+      "mentions": [
+        "get_relay"
+      ]
+    },
+    "sell_to_trader": {
+      "game_errors": [
+        "not_wanted",
+        "not_enough",
+        "not_sold"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "type_id",
+          "sold"
+        ]
+      ],
+      "mentions": [
+        "get_trader"
+      ]
+    },
+    "send_tribe_invitation": {
+      "game_errors": [
+        "not_invited"
+      ],
+      "mentions": [
+        "answer_tribe_application"
+      ],
+      "partial_keys": [
+        "mine",
+        "tribe"
+      ]
+    },
+    "set_auto_join_squad": {
+      "partial_keys": [
+        "issued",
+        "pending",
+        "settled"
+      ]
+    },
+    "set_flight_input": {
+      "game_errors": [
+        "assisted_flight",
+        "suppressed"
+      ],
+      "mentions": [
+        "approach",
+        "jump",
+        "set_flight_mode",
+        "set_throttle"
+      ],
+      "partial_keys": [
+        "pitch",
+        "yaw",
+        "roll",
+        "vertical_strafe",
+        "horizontal_strafe",
+        "brake",
+        "throttle",
+        "assisted_flight",
+        "suppressed",
+        "forward",
+        "up",
+        "velocity",
+        "guided"
+      ]
+    },
+    "set_flight_mode": {
+      "key_sets": [
+        [
+          "changed",
+          "assisted_flight"
+        ]
+      ],
+      "mentions": [
+        "set_flight_input"
+      ]
+    },
+    "set_gate_destination": {
+      "game_errors": [
+        "not_a_slingshot",
+        "not_a_choice"
+      ],
+      "mentions": [
+        "get_gate"
+      ],
+      "partial_keys": [
+        "issued",
+        "pending",
+        "ball_id"
+      ]
+    },
+    "set_module_online": {
+      "key_sets": [
+        [
+          "issued",
+          "changed",
+          "module_id",
+          "online"
+        ],
+        [
+          "issued",
+          "changed",
+          "pending",
+          "module_id",
+          "requested",
+          "online",
+          "offline_reason"
+        ]
+      ],
+      "game_errors": [
+        "carried",
+        "no_switch"
+      ],
+      "mentions": [
+        "list_modules"
+      ]
+    },
+    "set_render_off": {
+      "key_sets": [
+        [
+          "render_off"
+        ]
+      ]
+    },
+    "set_room_ammo": {
+      "game_errors": [
+        "already_set",
+        "not_a_choice"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "module_id",
+          "type_id"
+        ]
+      ],
+      "mentions": [
+        "get_room_ammo"
+      ]
+    },
+    "set_root_section": {
+      "game_errors": [
+        "unknown_section",
+        "already_root",
+        "refused"
+      ],
+      "key_sets": [
+        [
+          "root",
+          "name"
+        ]
+      ],
+      "mentions": [
+        "list_sections"
+      ]
+    },
+    "set_route": {
+      "key_sets": [
+        [
+          "issued",
+          "solar_system_id",
+          "jumps",
+          "route"
+        ],
+        [
+          "issued",
+          "solar_system_id",
+          "jumps",
+          "route",
+          "ended_flight"
+        ]
+      ],
+      "game_errors": [
+        "no_route",
+        "autopilot_off"
+      ],
+      "mentions": [
+        "add_waypoint",
+        "approach",
+        "clear_route",
+        "fly_to",
+        "list_cast_targets"
+      ]
+    },
+    "set_ship_power": {
+      "key_sets": [
+        [
+          "issued",
+          "changed",
+          "on"
+        ],
+        [
+          "issued",
+          "changed",
+          "pending",
+          "on"
+        ]
+      ],
+      "mentions": [
+        "list_abilities",
+        "list_modules",
+        "set_module_online"
+      ]
+    },
+    "set_structure_extension": {
+      "game_errors": [
+        "unknown_action",
+        "bad_type",
+        "unknown_structure",
+        "not_extensible",
+        "already_frozen",
+        "no_extension",
+        "confirm_freeze"
+      ],
+      "mentions": [
+        "get_structure_chain"
+      ],
+      "partial_keys": [
+        "item_id",
+        "settled",
+        "extension",
+        "extension_frozen"
+      ]
+    },
+    "set_structure_online": {
+      "game_errors": [
+        "no_fuel",
+        "not_changed"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "item_id",
+          "online"
+        ]
+      ],
+      "mentions": [
+        "deposit_fuel",
+        "list_my_structures"
+      ]
+    },
+    "set_structure_transponder": {
+      "game_errors": [
+        "unknown_channel",
+        "not_yours"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "item_id",
+          "channel"
+        ]
+      ],
+      "mentions": [
+        "list_visible_structures"
+      ]
+    },
+    "set_takes_fleet_warp": {
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "takes_fleet_warp"
+        ]
+      ]
+    },
+    "set_throttle": {
+      "game_errors": [
+        "navigation_unavailable",
+        "commands_suppressed",
+        "throttle_not_applied"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "requested_fraction",
+          "state"
+        ]
+      ]
+    },
+    "set_transponder_mode": {
+      "game_errors": [
+        "no_ability",
+        "unknown_channel"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "module_id",
+          "channel",
+          "code"
+        ]
+      ],
+      "mentions": [
+        "get_transponder_mode"
+      ]
+    },
+    "set_tribe_contact": {
+      "partial_keys": [
+        "labels",
+        "personal",
+        "tribe",
+        "blocked"
+      ]
+    },
+    "set_tribe_member": {
+      "game_errors": [
+        "npc_tribe",
+        "not_a_member",
+        "unknown_role",
+        "unknown_title",
+        "not_changed"
+      ],
+      "mentions": [
+        "get_tribe",
+        "list_tribe_members",
+        "list_tribe_titles"
+      ],
+      "partial_keys": [
+        "members"
+      ]
+    },
+    "sever_connection": {
+      "game_errors": [
+        "no_death_screen"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending"
+        ]
+      ],
+      "mentions": [
+        "get_respawn_state"
+      ]
+    },
+    "show_info": {
+      "game_errors": [
+        "one_target",
+        "not_yours",
+        "not_in_space",
+        "unknown_object",
+        "unknown_type"
+      ],
+      "partial_keys": [
+        "title",
+        "type_id",
+        "item_id",
+        "description",
+        "attributes",
+        "properties",
+        "memories"
+      ],
+      "mentions": [
+        "list_nearby",
+        "list_ships",
+        "list_storage"
+      ]
+    },
+    "sign_dapp_message": {
+      "key_sets": [
+        [
+          "bytes",
+          "signature"
+        ]
+      ]
+    },
+    "sign_dapp_transaction": {
+      "key_sets": [
+        [
+          "digest",
+          "succeeded",
+          "effects"
+        ],
+        [
+          "bytes",
+          "signature"
+        ]
+      ],
+      "mentions": [
+        "get_character_sheet"
+      ]
+    },
+    "skip_objective": {
+      "game_errors": [
+        "no_objective",
+        "not_skipped"
+      ],
+      "key_sets": [
+        [
+          "skipped",
+          "completed",
+          "total"
+        ]
+      ],
+      "mentions": [
+        "list_objectives"
+      ]
+    },
+    "skip_tutorial": {
+      "game_errors": [
+        "no_tutorial",
+        "not_skipped"
+      ],
+      "key_sets": [
+        [
+          "active"
+        ]
+      ],
+      "mentions": [
+        "restart_tutorial"
+      ]
+    },
+    "split_stack": {
+      "game_errors": [
+        "unknown_item",
+        "not_split",
+        "cannot_split"
+      ],
+      "key_sets": [
+        [
+          "split",
+          "pending",
+          "item_id",
+          "left",
+          "new_item_id",
+          "quantity",
+          "unit"
+        ]
+      ],
+      "mentions": [
+        "put_in_storage"
+      ]
+    },
+    "stack_all": {
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "stacks_before",
+          "stacks_after",
+          "still_split"
+        ]
+      ],
+      "mentions": [
+        "loot"
+      ]
+    },
+    "start_job": {
+      "game_errors": [
+        "busy",
+        "not_started",
+        "no_run"
+      ],
+      "mentions": [
+        "collect_output",
+        "preview_recipe"
+      ],
+      "partial_keys": [
+        "started",
+        "module_id",
+        "job_id"
+      ]
+    },
+    "start_mining": {
+      "game_errors": [
+        "offline",
+        "unknown_object",
+        "not_mineable"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "module_id",
+          "ball_id",
+          "point",
+          "distance"
+        ]
+      ],
+      "mentions": [
+        "aim_mining",
+        "get_collision_shapes",
+        "stop_mining"
+      ]
+    },
+    "stop": {
+      "key_sets": [
+        [
+          "issued",
+          "pending"
+        ]
+      ],
+      "mentions": [
+        "approach",
+        "get_ship_state"
+      ]
+    },
+    "stop_job": {
+      "game_errors": [
+        "no_job",
+        "already_stopping"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "module_id",
+          "job"
+        ]
+      ],
+      "mentions": [
+        "collect_output"
+      ]
+    },
+    "stop_mining": {
+      "game_errors": [
+        "not_firing"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "module_id",
+          "stopping",
+          "released_s_ago"
+        ],
+        [
+          "issued",
+          "module_id",
+          "stopped",
+          "stopping"
+        ]
+      ],
+      "mentions": [
+        "get_beam_state",
+        "start_mining"
+      ]
+    },
+    "stop_weapon": {
+      "game_errors": [
+        "not_firing"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "module_id"
+        ]
+      ],
+      "mentions": [
+        "fire_weapon"
+      ]
+    },
+    "store_shell_in_nest": {
+      "partial_keys": [
+        "issued",
+        "pending",
+        "settled",
+        "nest"
+      ],
+      "nested": {
+        "nest": [
+          "shells",
+          "active_shell",
+          "crowned_count",
+          "crowned_limit"
+        ]
+      }
+    },
+    "swap_worn_charges": {
+      "game_errors": [
+        "unavailable"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "module_id"
+        ]
+      ],
+      "mentions": [
+        "list_charges"
+      ]
+    },
+    "tag_target": {
+      "game_errors": [
+        "bad_tag"
+      ],
+      "key_sets": [
+        [
+          "ball_id",
+          "tag",
+          "target_tags"
+        ]
+      ],
+      "mentions": [
+        "get_fleet"
+      ]
+    },
+    "take": {
+      "game_errors": [
+        "unknown_object",
+        "not_takeable",
+        "too_far",
+        "too_hot"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "ball_id",
+          "type_name"
+        ]
+      ],
+      "mentions": [
+        "list_cargo",
+        "list_prompts",
+        "loot",
+        "start_mining"
+      ]
+    },
+    "take_from_container": {
+      "game_errors": [
+        "unknown_item",
+        "bad_quantity",
+        "does_not_fit"
+      ],
+      "mentions": [
+        "list_cargo",
+        "loot"
+      ],
+      "partial_keys": [
+        "issued",
+        "pending",
+        "ball_id",
+        "taken"
+      ]
+    },
+    "take_from_dock": {
+      "game_errors": [
+        "unknown_item"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending"
+        ]
+      ],
+      "mentions": [
+        "dock"
+      ]
+    },
+    "take_from_storage": {
+      "game_errors": [
+        "no_stack",
+        "unknown_item"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "ball_id",
+          "type_id",
+          "quantity",
+          "in_cargo"
+        ]
+      ],
+      "mentions": [
+        "list_storage"
+      ]
+    },
+    "take_shell_from_nest": {
+      "mentions": [
+        "activate_shell",
+        "store_shell_in_nest"
+      ],
+      "warning": "The Cycle 8 implementation routes to a refusal with NotOffered. Do not assume a successful result."
+    },
+    "uncrown_shell": {
+      "partial_keys": [
+        "issued",
+        "pending",
+        "settled",
+        "nest"
+      ],
+      "nested": {
+        "nest": [
+          "shells",
+          "active_shell",
+          "crowned_count",
+          "crowned_limit"
+        ]
+      }
+    },
+    "undock": {
+      "game_errors": [
+        "not_docked"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "point_id"
+        ]
+      ]
+    },
+    "undock_berth": {
+      "game_errors": [
+        "not_berthed"
+      ],
+      "mentions": [
+        "berth",
+        "get_ship_state",
+        "undock"
+      ],
+      "partial_keys": [
+        "issued",
+        "pending",
+        "settled",
+        "ball_id",
+        "my_berth",
+        "berthed_ship"
+      ]
+    },
+    "uninstall_module": {
+      "game_errors": [
+        "unknown_module"
+      ],
+      "mentions": [
+        "list_modules"
+      ],
+      "partial_keys": [
+        "issued",
+        "module_id"
+      ]
+    },
+    "unlink_gate": {
+      "game_errors": [
+        "not_linked"
+      ],
+      "mentions": [
+        "set_gate_destination"
+      ],
+      "partial_keys": [
+        "issued",
+        "pending",
+        "ball_id"
+      ]
+    },
+    "unlink_modules": {
+      "mentions": [
+        "list_module_links"
+      ],
+      "partial_keys": [
+        "committed",
+        "linked",
+        "link"
+      ]
+    },
+    "unload_charge": {
+      "game_errors": [
+        "empty"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "module_id",
+          "rack_id"
+        ],
+        [
+          "issued",
+          "pending",
+          "module_id"
+        ]
+      ],
+      "mentions": [
+        "load_turret_from_rack"
+      ]
+    },
+    "unlock_target": {
+      "game_errors": [
+        "not_locked"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "ball_id"
+        ]
+      ]
+    },
+    "use_item": {
+      "game_errors": [
+        "unknown_item",
+        "not_used"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "item_id"
+        ]
+      ],
+      "mentions": [
+        "get_shell_status"
+      ]
+    },
+    "warp_fleet_to": {
+      "game_errors": [
+        "warping",
+        "unknown_object"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "ball_id",
+          "distance"
+        ]
+      ]
+    },
+    "warp_to": {
+      "game_errors": [
+        "warping"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "ball_id",
+          "distance"
+        ]
+      ],
+      "mentions": [
+        "approach",
+        "get_ship_state",
+        "jump"
+      ]
+    },
+    "warp_to_beacon": {
+      "game_errors": [
+        "warping",
+        "unknown_beacon"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "beacon_id"
+        ]
+      ],
+      "mentions": [
+        "get_ship_state",
+        "jump"
+      ]
+    },
+    "warp_to_member": {
+      "game_errors": [
+        "not_a_member",
+        "warping"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "character_id"
+        ]
+      ],
+      "mentions": [
+        "approach"
+      ]
+    },
+    "warp_to_structure": {
+      "game_errors": [
+        "warping",
+        "no_target",
+        "unknown_structure",
+        "other_system"
+      ],
+      "key_sets": [
+        [
+          "issued",
+          "pending",
+          "item_id"
+        ]
+      ],
+      "mentions": [
+        "approach",
+        "get_ship_state",
+        "jump",
+        "list_my_structures",
+        "list_nearby",
+        "list_visible_structures",
+        "warp_to"
+      ]
+    },
+    "watch_squad": {
+      "partial_keys": [
+        "issued",
+        "pending",
+        "settled"
+      ]
+    }
+  },
+  "events": {
+    "attacked_by": "The HUD registered the start of aggression from a ship with a lock. Do not count this as individual damage ticks.",
+    "beam_failed": "A beam attempt failed. Preserve the reason key separately from any display text.",
+    "beam_hit_changed": "Contact with a solid surface began or ended. A false hitting flag alone does not identify the cause.",
+    "came_to_rest": "Outside warp, speed dropped below 2 m/s after exceeding 20 m/s. This can also follow an impact.",
+    "cast_arrived": "A reported landing includes an outcome and a separate location category. See [cast results](../docs/changes-3856649.md#cast-results) for units and unknowns.",
+    "chat_message": "Includes the sender's own lines. A zero sender_id indicates a system line. Keep player text private and untrusted.",
+    "collision": "Reports a fresh contact. A zero ball_id means the other object was unspecified.",
+    "death_screen": "A loss screen appeared. Read get_respawn_state to distinguish this stage from selection of a new location.",
+    "dock_changed": "The docked flag changed. A committed docking plan alone does not establish attachment.",
+    "fleet_broadcast": "Includes your own broadcasts. A zero ball_id means no object was specified.",
+    "fleet_invite": "An invitation is waiting for a decision. The nominal window is about 30 seconds.",
+    "fleet_invite_declined": "An outbound invitation failed. The reason distinguishes declined, expired and in_fleet. Automatic rejection can look like a decline.",
+    "fleet_joined": "Your own fleet membership began. Refresh the roster to include existing members.",
+    "fleet_left": "Your own membership ended. The notification does not distinguish departure, removal or logout.",
+    "fleet_member_changed": "Includes changes to your own membership. Check changed before comparing role, wing, squad or leadership.",
+    "fleet_member_joined": "Another member arrived. A wing or squad ID of zero can mean unassigned.",
+    "fleet_member_left": "Another member disappeared from the roster. The reason cannot be inferred from this event.",
+    "fuel_low": "Below 20% fuel, reminders can recur every 120 seconds. The watcher uses a 25% rearm threshold.",
+    "game_message": "One player log entry arrived. Warnings and refusal messages can help explain why an operation did not finish.",
+    "hull_critical": "Fires on a downward crossing to 30% hull or less. Track ship loss separately.",
+    "hull_low": "Fires on a downward crossing to 60% hull or less. Recovery above the line allows another crossing.",
+    "industry_job_ready": "Completion notices can repeat upstream. The watcher deduplicates job IDs. A stopped job can become ready when its final run ends.",
+    "jumped": "A system transition completed. Invalidate old object IDs and take a new local snapshot.",
+    "keeper_message": "A Keeper message appeared. Treat its content and any associated link as untrusted display data.",
+    "lock_released": "An incoming lock ended. This says nothing about your own target selection.",
+    "locked_by": "Another ship has acquired a lock on your ship. This is an incoming lock.",
+    "module_empty": "The loaded count reached zero. Manual unloading can produce the same transition as depletion.",
+    "notification": "A notification appeared in the HUD. Its subject and body are display content.",
+    "object_added": "Reports resolved arrivals after the initial snapshot. Asteroids are excluded. A zero item_id can indicate a withheld identity.",
+    "object_removed": "An object left the tracked set. This does not establish destruction. Leaving a system can clear the set silently.",
+    "prompt_opened": "A player decision window opened. Inspect list_prompts for current choices. Opening a prompt conveys no approval.",
+    "respawn_map": "The location picker opened. The player has not necessarily selected a destination.",
+    "scan_finished": "Check outcome before using the count. A failed scan can still report the system's current signature count.",
+    "server_shutdown": "The at field is Unix time in seconds. Zero cancels a prior shutdown announcement. Repeated countdown notices may share the same deadline.",
+    "shell_injured": "Injury increased. Compare the current total with the shell cap in get_shell_status.",
+    "ship_lost": "The client reports loss once per ship. Discard previous ship-specific observations.",
+    "speed_reached": "The signed speed fraction stayed within 0.02 of the requested throttle for one second. A replacement target can prevent the event.",
+    "status_effect_armed": "The underlying condition began and the grace counter started rising. Injury can still be avoided at this stage.",
+    "status_effect_disarmed": "The cause ended and the counter is draining. Injury can continue while triggered remains true.",
+    "status_effect_triggered": "The grace counter reached its trigger. Already active effects require a get_shell_status snapshot.",
+    "target_locked": "Your outgoing lock completed. Keep the acquisition request separate from this observation.",
+    "target_lost": "An outgoing lock ended. Range, loss of the object and manual release can look alike.",
+    "warp_finished": "Follows actual warp entry. A cancelled alignment emits neither warp event. A zero target_id can mean there was no named object.",
+    "warp_started": "The ship left alignment and entered warp. A request or the start of alignment alone is insufficient."
+  }
+}

@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [Event directory](../reference/README.md) · [Transport](transport.md)
 
+For cast telemetry, see [cast results](changes-3856649.md#cast-results) before interpreting an arrival as a successful landing.
+
 Use the [event checks](../reference/reconciliation.md) for candidate follow-up reads and [freshness guide](freshness.md) for late replies.
 
 A subscription reports changes. Start with a snapshot too. The nearby watcher can silently initialize its list when you enter space or a new system.

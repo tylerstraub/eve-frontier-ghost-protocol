@@ -1,6 +1,6 @@
 # ship
 
-[Directory](README.md) · Build 3847335 · Static declarations · [How to read the tables](../docs/catalog.md)
+[Directory](README.md) · Build 3856649 · Static declarations · [How to read the tables](../docs/catalog.md)
 
 ## Command abort_self_destruct
 
@@ -357,6 +357,8 @@ No arguments.
 
 **Return path** `modules`
 
+**Inside `modules[]`** `module_id`, `online`, `offline_reason`
+
 **Related names** [`activate_module`](combat.md#command-activate_module) · [`get_vitals`](ship.md#command-get_vitals) · [`list_dock_ports`](nav.md#command-list_dock_ports) · [`list_exterior_spots`](ship.md#command-list_exterior_spots) · [`list_fit_spots`](ship.md#command-list_fit_spots) · [`set_module_online`](ship.md#command-set_module_online)
 
 ## Command list_sections
@@ -514,7 +516,7 @@ No arguments.
 
 **Return path** `issued`, `changed`, `module_id`, `online`
 
-**Return path** `issued`, `changed`, `pending`, `module_id`, `online`
+**Return path** `issued`, `changed`, `pending`, `module_id`, `requested`, `online`, `offline_reason`
 
 **Possible game errors** `carried`, `no_switch`
 

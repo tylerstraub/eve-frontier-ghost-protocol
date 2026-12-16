@@ -61,7 +61,7 @@ def check(row, arguments):
 
 
 def main():
-    entries = json.loads((ROOT / "data/3847335.json").read_text())["entries"]
+    entries = json.loads((ROOT / "data/3856649.json").read_text())["entries"]
     rows = {r["name"]: r for r in entries if r["kind"] == "command"}
 
     subset = [r for r in rows.values() if (r["scope"], r["effect"]) == ("observe", "read")]

@@ -1,6 +1,6 @@
 # After an event
 
-Build 3847335 · Proposed checks from static declarations · [Handling stale replies](../docs/freshness.md)
+Build 3856649 · Proposed checks from static declarations · [Handling stale replies](../docs/freshness.md)
 
 These are leads for checking current state or recent history. A later read cannot prove delivery, ordering or the original cause. Fields may be absent. Check availability first.
 
@@ -12,6 +12,7 @@ Group related changes into one refresh where possible. Keep separate requests fo
 | [`beam_failed`](mining.md#event-beam_failed) | [`get_beam_state`](mining.md#command-get_beam_state) with `module_id` | `failures` | Inspect the same module if still fitted. A failure list may cover more than one attempt. |
 | [`beam_hit_changed`](mining.md#event-beam_hit_changed) | [`get_beam_state`](mining.md#command-get_beam_state) with `module_id` | `hitting`, `hit_ball_id` | Compare contact only while the module is still current. A later miss cannot explain a previous hit. |
 | [`came_to_rest`](nav.md#event-came_to_rest) | [`get_ship_state`](nav.md#command-get_ship_state) | `speed`, `warp_phase` | Check present speed. A single sample cannot establish the earlier speed or threshold crossing. |
+| [`cast_arrived`](nav.md#event-cast_arrived) | [`get_cast_status`](nav.md#command-get_cast_status) | `arrival` | The latest report can be null or belong to another cast. No cast identifier is declared in this event. |
 | [`chat_message`](chat.md#event-chat_message) | No direct check identified | — | No matching chat history read identified. Do not substitute game messages. |
 | [`collision`](nav.md#event-collision) | No direct check identified | — | Geometry describes possible contact. It cannot confirm an impact or recover the other party. |
 | [`death_screen`](respawn.md#event-death_screen) | [`get_respawn_state`](respawn.md#command-get_respawn_state) | `phase`, `death` | Check whether the player has already moved on to the picker. |

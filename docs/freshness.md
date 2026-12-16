@@ -2,7 +2,7 @@
 
 [Event checks](../reference/reconciliation.md) · [Offline example](../examples/freshness.py) · [Connection diagnostics](health.md)
 
-**Proposed observer policy for 3847335.** The checks below use static field names and fictional timing. The client has no verified snapshot and event ordering guarantee.
+**Proposed observer policy for 3856649.** The checks below use static field names and fictional timing. The client has no verified snapshot and event ordering guarantee.
 
 ## Start with the question
 
@@ -16,7 +16,7 @@ A player sees a lock warning. Five different notifications point to [list_target
 
 If the lock has already ended, an empty current list and a genuine earlier warning can both be correct. Keep the observation time and the refresh time separate.
 
-The [event table](../reference/reconciliation.md) proposes 17 different reads for 39 events. Four have no direct match identified. Chat history, a past collision, an invitation refusal and a shutdown notice cannot be reconstructed reliably from a later state read. Keep missing history unknown. Avoid persisting chat or other private content.
+The [event table](../reference/reconciliation.md) proposes 18 different reads for 40 events. Four have no direct match identified. Chat history, a past collision, an invitation refusal and a shutdown notice cannot be reconstructed reliably from a later state read. Keep missing history unknown. Avoid persisting chat or other private content.
 
 ## Bind observations to their context
 

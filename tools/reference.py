@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data/3847335.json"
+DATA = ROOT / "data/3856649.json"
 OUT = ROOT / "reference"
 
 
@@ -38,7 +38,7 @@ def condition_title(key):
 def condition_page(checks, commands):
     lines = ["# Availability conditions", "",
              "[Directory](README.md) · [How availability works](../docs/availability.md)", "",
-             "Static evidence for build 3847335. Each heading links back to all commands "
+             "Static evidence for build 3856649. Each heading links back to all commands "
              "declaring the check. The situation key is the spelling expected in "
              "`available_commands`. Reasons are examples, not an exhaustive list.", ""]
     for key, check in checks.items():
@@ -127,7 +127,7 @@ def lookup_pages(commands, links, notes):
         depths.update(dict.fromkeys(found, level))
         level += 1
 
-    intro = ["Build 3847335 · Static · [Worked examples and limits](../docs/lookups.md)", ""]
+    intro = ["Build 3856649 · Static · [Worked examples and limits](../docs/lookups.md)", ""]
     lines = ["# Read lookup map", ""] + intro + [
         f"{len(reads)} reads. The levels count references in required argument notes. "
         "They do not predict successful calls. A dash means no recorded entry.", "",
@@ -181,12 +181,12 @@ def lookup_pages(commands, links, notes):
 
 
 def reconciliation_page(rows, commands, notes):
-    plan = json.loads(DATA.with_name("3847335-reconciliation.json").read_text())
+    plan = json.loads(DATA.with_name("3856649-reconciliation.json").read_text())
     events = {row["name"]: row for row in rows if row["kind"] == "event"}
-    if (plan["build"], plan["evidence"]) != (3847335, "proposed") or plan["events"].keys() != events.keys():
+    if (plan["build"], plan["evidence"]) != (3856649, "proposed") or plan["events"].keys() != events.keys():
         raise ValueError("Mismatched reconciliation plan")
     lines = ["# After an event", "",
-             "Build 3847335 · Proposed checks from static declarations · [Handling stale replies](../docs/freshness.md)", "",
+             "Build 3856649 · Proposed checks from static declarations · [Handling stale replies](../docs/freshness.md)", "",
              "These are leads for checking current state or recent history. A later read cannot prove "
              "delivery, ordering or the original cause. Fields may be absent. Check availability first.", "",
              "Group related changes into one refresh where possible. Keep separate requests for "
@@ -222,7 +222,7 @@ def reconciliation_page(rows, commands, notes):
 def pages():
     data = json.loads(DATA.read_text())
     rows = data["entries"]
-    if data["build"] != 3847335 or data["evidence"] != "static":
+    if data["build"] != 3856649 or data["evidence"] != "static":
         raise ValueError("Unexpected snapshot")
     seen = set()
     for row in rows:
@@ -235,9 +235,9 @@ def pages():
                 raise ValueError(text)
         if row["effect"] not in ("read", "act", "value"):
             raise ValueError(key)
-    if [sum(k == kind for k, _ in seen) for kind in ("command", "event")] != [297, 43]:
+    if [sum(k == kind for k, _ in seen) for kind in ("command", "event")] != [297, 44]:
         raise ValueError("Unexpected entry count")
-    notes = json.loads(DATA.with_name("3847335-notes.json").read_text())
+    notes = json.loads(DATA.with_name("3856649-notes.json").read_text())
     groups = {r["name"]: r["group"] for r in rows if r["kind"] == "command"}
     if notes["build"] != data["build"] or notes["evidence"] != data["evidence"]:
         raise ValueError("Mismatched evidence")
@@ -253,7 +253,7 @@ def pages():
             if not keys or len(keys) != len(set(keys)) or any(
                     not re.fullmatch("[A-Za-z_][A-Za-z_0-9]*", v) for v in keys):
                 raise ValueError("Invalid key list for " + name)
-    context = json.loads(DATA.with_name("3847335-conditions.json").read_text())
+    context = json.loads(DATA.with_name("3856649-conditions.json").read_text())
     commands = {r["name"]: r for r in rows if r["kind"] == "command"}
     checks = context["conditions"]
     if context["build"] != data["build"] or context["evidence"] != data["evidence"]:
@@ -273,7 +273,7 @@ def pages():
     yield "reconciliation.md", reconciliation_page(rows, commands, notes["commands"])
     yield from lookup_pages(commands, context["argument_reads"], notes["commands"])
     yield "conditions.md", condition_page(checks, commands)
-    note = "Build 3847335 · Static declarations · [How to read the tables](../docs/catalog.md)"
+    note = "Build 3856649 · Static declarations · [How to read the tables](../docs/catalog.md)"
     index = ["# Command and event directory", "", note, "",
              "[Event checks](reconciliation.md) · [Read lookup map](reads.md) · [Reverse index](consumers.md) · "
              "[Condition index](conditions.md) · [Argument notes](../docs/availability.md)", "",

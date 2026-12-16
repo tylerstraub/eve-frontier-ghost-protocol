@@ -1,6 +1,6 @@
 # Command and event directory
 
-Build 3847335 · Static declarations · [How to read the tables](../docs/catalog.md)
+Build 3856649 · Static declarations · [How to read the tables](../docs/catalog.md)
 
 [Event checks](reconciliation.md) · [Read lookup map](reads.md) · [Reverse index](consumers.md) · [Condition index](conditions.md) · [Argument notes](../docs/availability.md)
 
@@ -23,7 +23,7 @@ Find a name on this page, then follow its link for fields and limits. The same n
 | [keeper](keeper.md) | 2 | 1 |
 | [messages](messages.md) | 2 | 3 |
 | [mining](mining.md) | 5 | 2 |
-| [nav](nav.md) | 55 | 9 |
+| [nav](nav.md) | 55 | 10 |
 | [objectives](objectives.md) | 6 | 0 |
 | [player](player.md) | 2 | 0 |
 | [prompts](prompts.md) | 2 | 1 |
@@ -125,7 +125,7 @@ Find a name on this page, then follow its link for fields and limits. The same n
 
 **Commands** [`add_waypoint`](nav.md#command-add_waypoint) · [`approach`](nav.md#command-approach) · [`berth`](nav.md#command-berth) · [`board_berthed_ship`](nav.md#command-board_berthed_ship) · [`board_ship`](nav.md#command-board_ship) · [`cancel_docking`](nav.md#command-cancel_docking) · [`cast_abort`](nav.md#command-cast_abort) · [`cast_commit`](nav.md#command-cast_commit) · [`cast_plot`](nav.md#command-cast_plot) · [`clear_route`](nav.md#command-clear_route) · [`dock`](nav.md#command-dock) · [`eject_berthed_ship`](nav.md#command-eject_berthed_ship) · [`fly_to`](nav.md#command-fly_to) · [`get_berth`](nav.md#command-get_berth) · [`get_cast_quote`](nav.md#command-get_cast_quote) · [`get_cast_status`](nav.md#command-get_cast_status) · [`get_collision_shapes`](nav.md#command-get_collision_shapes) · [`get_direction`](nav.md#command-get_direction) · [`get_dock_status`](nav.md#command-get_dock_status) · [`get_flight_input`](nav.md#command-get_flight_input) · [`get_jump_drive_range`](nav.md#command-get_jump_drive_range) · [`get_map_info`](nav.md#command-get_map_info) · [`get_merge_preview`](nav.md#command-get_merge_preview) · [`get_route`](nav.md#command-get_route) · [`get_ship_state`](nav.md#command-get_ship_state) · [`get_system_map`](nav.md#command-get_system_map) · [`initiate_static_cast`](nav.md#command-initiate_static_cast) · [`jump`](nav.md#command-jump) · [`jump_drive`](nav.md#command-jump_drive) · [`jump_gate`](nav.md#command-jump_gate) · [`launch_berthed_ship`](nav.md#command-launch_berthed_ship) · [`list_beacons`](nav.md#command-list_beacons) · [`list_cast_targets`](nav.md#command-list_cast_targets) · [`list_collision_objects`](nav.md#command-list_collision_objects) · [`list_dock_ports`](nav.md#command-list_dock_ports) · [`list_known_systems`](nav.md#command-list_known_systems) · [`list_landmarks`](nav.md#command-list_landmarks) · [`list_nearby`](nav.md#command-list_nearby) · [`list_overview`](nav.md#command-list_overview) · [`list_ships`](nav.md#command-list_ships) · [`list_sites`](nav.md#command-list_sites) · [`list_visible_structures`](nav.md#command-list_visible_structures) · [`look_around`](nav.md#command-look_around) · [`merge_section`](nav.md#command-merge_section) · [`remove_waypoint`](nav.md#command-remove_waypoint) · [`set_flight_input`](nav.md#command-set_flight_input) · [`set_flight_mode`](nav.md#command-set_flight_mode) · [`set_route`](nav.md#command-set_route) · [`set_throttle`](nav.md#command-set_throttle) · [`stop`](nav.md#command-stop) · [`undock`](nav.md#command-undock) · [`undock_berth`](nav.md#command-undock_berth) · [`warp_to`](nav.md#command-warp_to) · [`warp_to_beacon`](nav.md#command-warp_to_beacon) · [`warp_to_structure`](nav.md#command-warp_to_structure)
 
-**Events** [`came_to_rest`](nav.md#event-came_to_rest) · [`collision`](nav.md#event-collision) · [`dock_changed`](nav.md#event-dock_changed) · [`jumped`](nav.md#event-jumped) · [`object_added`](nav.md#event-object_added) · [`object_removed`](nav.md#event-object_removed) · [`speed_reached`](nav.md#event-speed_reached) · [`warp_finished`](nav.md#event-warp_finished) · [`warp_started`](nav.md#event-warp_started)
+**Events** [`came_to_rest`](nav.md#event-came_to_rest) · [`cast_arrived`](nav.md#event-cast_arrived) · [`collision`](nav.md#event-collision) · [`dock_changed`](nav.md#event-dock_changed) · [`jumped`](nav.md#event-jumped) · [`object_added`](nav.md#event-object_added) · [`object_removed`](nav.md#event-object_removed) · [`speed_reached`](nav.md#event-speed_reached) · [`warp_finished`](nav.md#event-warp_finished) · [`warp_started`](nav.md#event-warp_started)
 
 
 ## objectives

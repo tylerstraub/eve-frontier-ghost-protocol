@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Events](events.md) · [Decoding](decoding.md)
 
-**Static evidence · 3847335.** The game has separate paths for discovery, ping, ordinary command handling and periodic event producers. One can be healthy while another is stalled. No recovery timing below has been measured in a live session.
+**Static evidence · 3856649.** The game has separate paths for discovery, ping, ordinary command handling and periodic event producers. One can be healthy while another is stalled. No recovery timing below has been measured in a live session.
 
 ## Four checks, four different questions
 
