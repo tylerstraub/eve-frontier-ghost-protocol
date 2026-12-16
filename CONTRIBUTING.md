@@ -20,6 +20,7 @@ Edit hand-written guides in `docs/`. For the reference, change reviewed factual 
 ```sh
 python3 tools/reference.py
 python3 tools/reference.py --check
+python3 tools/test_lookup.py
 python3 examples/arguments.py
 python3 examples/observer.py
 python3 examples/decoding.py

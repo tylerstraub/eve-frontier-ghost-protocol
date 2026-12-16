@@ -41,6 +41,8 @@ All command and event declarations are **static**. Examples use invented inputs.
 
 ## Using the JSON snapshot
 
+For one entry, run `python3 tools/lookup.py command list_nearby` from the repository root. See the [file map and query examples](../data/README.md) for older builds and event lookups.
+
 The file contains `build`, `evidence` and `entries`. Key entries by **kind and name**. For example, `fleet_broadcast` appears as both a command and an event. Fields describe command inputs or event payloads. This compact index differs from a live catalog, which uses `commands` and `events` arrays with `input_schema` and `payload_schema`. Do not use the input schema to validate a command result.
 
 This offline example prints the declared navigation reads for an observer. Run it from the repository root with Python 3.

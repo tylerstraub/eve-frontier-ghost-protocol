@@ -10,6 +10,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 tools/reference.py --check
+      - run: python3 tools/test_lookup.py
       - run: python3 examples/arguments.py
       - run: python3 examples/observer.py
       - run: python3 examples/decoding.py

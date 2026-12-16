@@ -1,5 +1,9 @@
 # Change history
 
+## 2026-12-16 · Offline lookups for developers and agents
+
+Added a [build-aware lookup](data/README.md#query-one-record), [agent guide](AGENTS.md) and regression tests across both reviewed editions. The command and event snapshots are unchanged.
+
 ## 2026-12-16 · Extended observer sweep on Stillness 3856649
 
 Recorded [37 successful reads and two docking refusals](docs/observer-3856649.md#extended-read-only-sweep), optional module placement fields, two identifier cross-checks and passive waits with capped and uncapped nearby samples. Event delivery remains open.

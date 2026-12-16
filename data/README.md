@@ -1,0 +1,39 @@
+# Choosing the right JSON
+
+[Build index](builds.json) · [Lookup tool](../tools/lookup.py) · [Catalog conventions](../docs/catalog.md) · [Result interpretation](../docs/results.md)
+
+Start with `builds.json`. The `current` value identifies the latest reviewed edition in this checkout. Match your game by numeric build and [file fingerprints](../docs/builds.md). A comparison record can point to an earlier API baseline without a snapshot of its own. Companion behavior can change independently. Pin a Git commit when you need exact reproducibility, since notes on main can be corrected after a release tag.
+
+## File map
+
+Replace the numeric prefix with the selected edition. The links below use 3856649.
+
+| Question | File | Selection |
+| --- | --- | --- |
+| What inputs or payload fields exist? | [Declarations](3856649.json) | Find one entry in `entries` by both `kind` and `name`. |
+| What can a command return? | [Static notes](3856649-notes.json) | `commands[name]` includes possible shapes, nested fields and refusal evidence. |
+| Which checks or ID sources matter? | [Conditions](3856649-conditions.json) | Resolve each `requires` label in `conditions`. Look up `argument_reads[name]` and `argument_notes[name]` when present. |
+| What triggers an event? | [Static notes](3856649-notes.json) | Read `events[name]` and, where recorded, `event_sources[name]`. |
+| What might a consumer read afterward? | [Proposals](3856649-reconciliation.json) | `events[name].read` can be null. These suggestions do not establish delivery. |
+| How do MCP tools accept arguments? | [Observed schemas](3856649-mcp.json) | Inspect `tools` and the pairing state. |
+| What did isolated input tests return? | [Unpaired observations](3856649-unpaired.json) | Inspect `cases` with the recorded protocol and modes. This file is specific to 3856649. |
+
+## Query one record
+
+Run from the repository root. Output is JSON on standard output. The tool checks the snapshot digest and the build and evidence labels of the joined files. It makes no network or game calls.
+
+```sh
+python3 tools/lookup.py command get_direction
+python3 tools/lookup.py --build 3847335 command take_from_container
+python3 tools/lookup.py event fleet_broadcast
+python3 tools/lookup.py command fleet_broadcast
+python3 tools/lookup.py list --kind command --scope observe --effect read
+```
+
+A lookup returns `build`, repository-relative `sources` and `static`. For a command, inspect `static.declaration.fields` for arguments and `static.notes` for possible results. For example, `get_direction` needs `ball_id`. Its `static.argument_reads.ball_id` suggests `list_nearby`. Check that read separately and verify the ID still identifies the intended object.
+
+For an event, `static.notes` is a trigger summary. A null `static.producer` means the review did not find a source. An absent property means that edition did not record producer evidence. The separate `proposed` object describes a possible follow-up. Interpret Markdown links embedded in notes relative to their source file.
+
+The list command intersects any supplied kind, group, scope and effect filters. An empty list is valid. For build 3856649, the observer filter above returns 103 declared reads. The [observed session](../docs/observer-3856649.md#catalog-and-permissions) exposed 102 of them and marked 95 available. A static filter cannot authorize a live call. An unknown name, wrong kind, unavailable edition or failed validation exits with status 2 and a diagnostic on standard error. No edition fallback occurs. Omitting `--build` selects `current`.
+
+The lookup cannot tell which commands a player can see or run. For observed field counts and exceptions, see the [3856649 observer sweep](../docs/observer-3856649.md#extended-read-only-sweep).
