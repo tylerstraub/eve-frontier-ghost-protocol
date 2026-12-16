@@ -6,7 +6,7 @@
 
 > [!IMPORTANT]
 > **Cycle 8 · Stillness 3856649 · December 16, 2026**
-> This snapshot describes Windows client declarations. Command results and event delivery have not been tested on this build. A declaration can be hidden, disabled or unavailable to your character.
+> This snapshot describes Windows client declarations. A [live observe-only check](docs/observer-3856649.md) confirmed 295 visible commands, 44 event declarations and eight read results. Event delivery remains unverified. A declaration can be hidden, disabled or unavailable to your character.
 
 [Find your build and tagged docs](docs/builds.md) · [What changed in 3856649](docs/changes-3856649.md) · [Previous snapshot](data/3847335.json)
 

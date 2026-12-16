@@ -25,16 +25,16 @@ Each annotated Git tag preserves a reviewed edition of the entire repository, in
 
 On December 16, 2026 we compared both snapshots with the shipped Windows command and event declarations. We checked names, groups, scopes, effects, field names, types and defaults, excluding injected caller context. The 3856649 snapshot has 610 input and event fields. The [companion checks](mcp-inputs.md#unpaired-tool-tests) cover discovery, local input validation and empty-selection behavior in an isolated environment.
 
-The `client-3856649` tag preserves the initial edition. Later corrections on main include the [cast report interpretation](changes-3856649.md#cast-results), [helper and nested result review](results.md), [producer coverage](events.md#producer-coverage-and-cast-history) and unpaired tool tests.
+The `client-3856649` tag preserves the initial edition. Later corrections on main include the [cast report interpretation](changes-3856649.md#cast-results), [helper and nested result review](results.md), [producer coverage](events.md#producer-coverage-and-cast-history) and [live observer findings](observer-3856649.md).
 
 ## What remains open
 
 | Question | Evidence still needed |
 | --- | --- |
-| Which declarations are exposed to a particular pilot? | Compare catalog visibility, current scopes and availability separately for the same session. Record feature flags and game state where known. |
+| How does visibility vary across pilots? | One observer saw 295 commands and 44 events. Compare visibility, scopes and availability across sessions. Record feature flags and game state where known. |
 | Which result fields are present in practice? | [Result notes](results.md) trace 108 merged or conditional results and 314 nested paths across the reference. Of the 108 commands, 30 declare read under observe, 64 declare act and 14 declare value. Compare success, pending and refusal branches with observed keys. A missing key differs from a null value. |
 | Does a landing report belong to the current cast? | Compare event timing with status across a system change and reconnect. The payload has no cast ID. The [landing categories](changes-3856649.md#cast-results) describe outcomes without identifying the cast. |
-| Do the advertised tools work after pairing? | Check authenticated discovery, command routing, timeouts and event delivery separately. A successful MCP ping only tests the companion. |
+| Which MCP behaviors remain open? | One paired character returned eight tools, read results and a passive timeout. Event delivery, reconnects and multi-character routing need separate evidence. |
 | What changed outside the API? | Cockpit behavior is based on [patch notes](changes-3856649.md). Current [settings](start.md) and [fleet and Chista](companion.md) code paths have static coverage. Runtime behavior remains open. |
 
 Report a [sanitized finding](../CONTRIBUTING.md) with the exact build and evidence level. Never upload client files, pairing material or raw session output.

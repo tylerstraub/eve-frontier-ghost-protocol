@@ -2,7 +2,7 @@
 
 [Tool layouts](mcp.md) · [Machine-readable input schemas](../data/3856649-mcp.json) · [Game command directory](../reference/README.md)
 
-**Observed unpaired · Stillness 3856649 · December 16, 2026.** The bundled Windows companion ran in an isolated prefix using the Wine runtime from Proton Experimental 11.0 (20261209). These are the inputs advertised by `tools/list`. Required fields and limits below describe the advertised schema. Separate [unpaired tool tests](#unpaired-tool-tests) checked local validation. No game was reachable.
+**Observed unpaired · Stillness 3856649 · December 16, 2026.** The bundled Windows companion ran in an isolated prefix using the Wine runtime from Proton Experimental 11.0 (20261209). These are the inputs advertised by `tools/list`. Required fields and limits below describe the advertised schema. Separate [unpaired tool tests](#unpaired-tool-tests) checked local validation. No game was reachable in those tests. For the three additional tools seen with a game, see [paired discovery](observer-3856649.md#paired-mcp-discovery).
 
 ## Three version numbers
 

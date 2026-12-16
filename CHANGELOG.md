@@ -1,5 +1,9 @@
 # Change history
 
+## 2026-12-16 · Live observer on Stillness 3856649
+
+Compared the [visible catalog and eight read results](docs/observer-3856649.md) with the static index. Recorded compact MCP discovery and a passive timeout. No action or event delivery was tested.
+
 ## 2026-12-16 · Stillness 3856649 offline audit
 
 Traced all 108 [partial replies](docs/results.md), expanded nested coverage to 314 paths in 154 commands and separated shared helper reasons from command-specific evidence. Cross-checked [untrusted paths](docs/decoding.md#check-paths-before-selecting-fields), [cast history and producer references](docs/events.md#producer-coverage-and-cast-history), [detached replies](docs/transport.md#detached-replies-and-event-ordering), settings and the Chista bridge. Recorded [19 unpaired tool cases](docs/mcp-inputs.md#unpaired-tool-tests) in each of two modes. No live session was used.
