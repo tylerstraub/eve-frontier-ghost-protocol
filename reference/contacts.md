@@ -17,6 +17,18 @@
 
 **Partial result** `labels`, `personal`, `tribe`, `blocked`
 
+The settlement check reads the full contact book on success. A missing online status can be unknown.
+
+**Inside `labels[]`** `label_id`, `name`
+
+**Inside `personal[]`** `character_id`, `watchlist`, `online`, `labels`, `name`
+
+**Inside `tribe[]`** `owner_id`, `name`
+
+**Inside `blocked[]`** `owner_id`, `name`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_changed`, `refused`
+
 **Related names** [`answer_prompt`](prompts.md#command-answer_prompt)
 
 ## Command block_contact
@@ -31,6 +43,18 @@
 | `blocked` | `bool` | `true` | — |
 
 **Partial result** `labels`, `personal`, `tribe`, `blocked`
+
+The settlement check reads the full contact book on success. A missing online status can be unknown.
+
+**Inside `labels[]`** `label_id`, `name`
+
+**Inside `personal[]`** `character_id`, `watchlist`, `online`, `labels`, `name`
+
+**Inside `tribe[]`** `owner_id`, `name`
+
+**Inside `blocked[]`** `owner_id`, `name`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_changed`
 
 ## Command edit_contact
 
@@ -47,6 +71,18 @@
 
 **Partial result** `labels`, `personal`, `tribe`, `blocked`
 
+The settlement check reads the full contact book on success. A missing online status can be unknown.
+
+**Inside `labels[]`** `label_id`, `name`
+
+**Inside `personal[]`** `character_id`, `watchlist`, `online`, `labels`, `name`
+
+**Inside `tribe[]`** `owner_id`, `name`
+
+**Inside `blocked[]`** `owner_id`, `name`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_changed`
+
 ## Command find_character
 
 `observe` scope · `read` effect · 10 s budget
@@ -59,6 +95,8 @@
 | `exact` | `bool` | `false` | — |
 
 **Return path** `characters`
+
+**Inside `characters[]`** `character_id`, `name`
 
 **Possible game errors** `name_too_short`
 
@@ -73,6 +111,14 @@
 No arguments.
 
 **Return path** `labels`, `personal`, `tribe`, `blocked`
+
+**Inside `labels[]`** `label_id`, `name`
+
+**Inside `personal[]`** `character_id`, `watchlist`, `online`, `labels`, `name`
+
+**Inside `tribe[]`** `owner_id`, `name`
+
+**Inside `blocked[]`** `owner_id`, `name`
 
 ## Command manage_contact_labels
 
@@ -91,7 +137,19 @@ No arguments.
 
 **Partial result** `labels`, `personal`, `tribe`, `blocked`
 
+The settlement check reads the full contact book on success. A missing online status can be unknown.
+
+**Inside `labels[]`** `label_id`, `name`
+
+**Inside `personal[]`** `character_id`, `watchlist`, `online`, `labels`, `name`
+
+**Inside `tribe[]`** `owner_id`, `name`
+
+**Inside `blocked[]`** `owner_id`, `name`
+
 **Possible game errors** `unknown_action`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_changed`
 
 **Related names** [`list_contacts`](contacts.md#command-list_contacts)
 
@@ -109,6 +167,18 @@ No arguments.
 
 **Partial result** `labels`, `personal`, `tribe`, `blocked`
 
+The settlement check reads the full contact book on success. A missing online status can be unknown.
+
+**Inside `labels[]`** `label_id`, `name`
+
+**Inside `personal[]`** `character_id`, `watchlist`, `online`, `labels`, `name`
+
+**Inside `tribe[]`** `owner_id`, `name`
+
+**Inside `blocked[]`** `owner_id`, `name`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_changed`
+
 ## Command set_tribe_contact
 
 `social` scope · `act` effect · 20 s budget
@@ -121,3 +191,15 @@ No arguments.
 | `add` | `bool` | `true` | — |
 
 **Partial result** `labels`, `personal`, `tribe`, `blocked`
+
+The settlement check reads the full contact book on success. A missing online status can be unknown.
+
+**Inside `labels[]`** `label_id`, `name`
+
+**Inside `personal[]`** `character_id`, `watchlist`, `online`, `labels`, `name`
+
+**Inside `tribe[]`** `owner_id`, `name`
+
+**Inside `blocked[]`** `owner_id`, `name`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_changed`

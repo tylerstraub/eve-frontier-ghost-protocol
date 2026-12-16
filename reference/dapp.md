@@ -16,6 +16,20 @@
 
 **Partial result** `succeeds`, `error`, `gas`, `balance_changes`, `your_outflows`, `objects`, `your_objects_leaving`, `keys_touched`, `events`
 
+The simulation separates balance changes, outgoing objects and affected keys. Event summaries contain type names. A simulated success cannot establish execution.
+
+**Inside `balance_changes[]`** `owner`, `coin_type`, `amount`
+
+**Inside `objects[]`** `object_id`, `change`, `type`, `owner`
+
+**Inside `your_objects_leaving[]`** `object_id`, `type`, `to`
+
+**Inside `keys_touched[]`** `object_id`, `type`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `bad_transaction`, `chain_reply`, `too_many_changes`
+
+**Reason prefixes** `chain_`
+
 **Related names** [`sign_dapp_transaction`](dapp.md#command-sign_dapp_transaction)
 
 ## Command sign_dapp_message
@@ -29,6 +43,8 @@
 | `message` | `str` | Required | `max_length=10000` |
 
 **Return path** `bytes`, `signature`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `blockchain_off`, `wallet_refused`
 
 ## Command sign_dapp_transaction
 
@@ -47,5 +63,7 @@
 **Return path** `digest`, `succeeded`, `effects`
 
 **Return path** `bytes`, `signature`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `bad_limits`, `blockchain_off`, `objects_leaving`, `over_limit`, `uses_your_caps`, `wallet_refused`, `would_fail`
 
 **Related names** [`get_character_sheet`](shell.md#command-get_character_sheet)

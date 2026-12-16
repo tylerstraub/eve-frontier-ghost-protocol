@@ -4,7 +4,7 @@
 
 **Static evidence · Windows build 3847335.** The game package and companion help describe several distinct ways to interact with the same command system. No character creation, fleet launch, model execution or pairing was tested.
 
-A [3856649 recheck](builds.md) confirmed the three executable names still have identical bytes within that build. The binary changed between builds. The fleet and Chista descriptions below remain scoped to 3847335.
+A [3856649 recheck](builds.md) confirmed the three executable names still have identical bytes within that build. The binary changed between builds. The earlier fleet help describes 3847335. The following 3856649 checks cover the client package and offline Windows companion only.
 
 ## Four names that are easy to confuse
 
@@ -14,6 +14,12 @@ A [3856649 recheck](builds.md) confirmed the three executable names still have i
 | Ghost | An additional pilot on the same account with its own progression, ship and cargo. Creation and program approval are separate player decisions. |
 | Army of One / Swarm | Names associated with the companion's multi-character interfaces. The Windows files `armyofone.exe`, `swarm.exe` and `ghostprotocol.exe` have identical SHA-256 digests in this build. The launch name or arguments may still select different behavior. |
 | Chista | The in-game shipmind. Its internal game bridge imports the client command registry and applies a separate allowlist. |
+
+### What changed in 3856649
+
+The client-side fleet and worker policy modules matched 3847335 after excluding bytecode headers. Separate worker control and input handling modules changed. The worker control code specifies a default window size of 1920 by 1080. Input handling now includes explicit window-close handling and checks for an open settings page. These are static observations. We did not start a fleet or a worker.
+
+The newer cockpit help advertises a text snapshot, optional ANSI colors and a timed recording mode. A recording can contain private player data. Keep it local. The newer executable contains Pilot memory labels absent from the earlier binary. The [memory choices and key behavior](changes-3856649.md#cockpit-and-built-in-pilot) come from the release notes. We have no measured retention window or evidence of persistence across restarts.
 
 ### Discovering eligibility
 
@@ -32,13 +38,15 @@ Companion help describes a local Windows prototype with a supervisor and workers
 
 ### The shipmind's narrower bridge
 
-The internal bridge declares these twelve default command names. The list is a default argument to an internal call path. It cannot establish which commands Chista actually uses in a given session.
+The 3856649 internal bridge still declares these twelve default command names. The list is a default argument to an internal call path. It cannot establish which commands Chista actually uses in a given session.
 
 | Area | Names |
 | --- | --- |
 | Ship and modules | `get_ship_state`, `get_vitals`, `list_modules`, `list_abilities`, `set_module_online` |
 | Navigation and sensing | `list_landmarks`, `list_known_systems`, `list_overview`, `directional_scan` |
 | Industry and objectives | `list_industry`, `list_recipes`, `list_objectives` |
+
+Separate tool handlers reference ship and vitals reads, overview, known systems, industry modules and recipes. The scanner path references ability checks and directional scan. The module path references module listing and switching. These are code references only. A configured allowlist or a particular conversation may differ.
 
 The bridge checks the allowed names and validates arguments and conditions. It rejects detached commands and commands requiring caller context. The list includes actions. External pairing scopes must be evaluated independently.
 

@@ -1,0 +1,180 @@
+{
+  "build": 3856649,
+  "evidence": "observed",
+  "paired": false,
+  "protocol": "2025-06-18",
+  "modes": [
+    "ordinary",
+    "--meta"
+  ],
+  "cases": [
+    {
+      "tool": "wait_for_event",
+      "arguments": {
+        "events": [
+          "object_added"
+        ],
+        "timeout_s": 0
+      },
+      "outcome": "invalid_params"
+    },
+    {
+      "tool": "wait_for_event",
+      "arguments": {
+        "events": [
+          "object_added"
+        ],
+        "timeout_s": -1
+      },
+      "outcome": "invalid_params"
+    },
+    {
+      "tool": "wait_for_event",
+      "arguments": {
+        "events": [
+          "object_added"
+        ],
+        "timeout_s": 0.25
+      },
+      "outcome": "no_client"
+    },
+    {
+      "tool": "wait_for_event",
+      "arguments": {
+        "events": [
+          "object_added"
+        ],
+        "timeout_s": 600
+      },
+      "outcome": "no_client"
+    },
+    {
+      "tool": "wait_for_event",
+      "arguments": {
+        "events": [
+          "object_added"
+        ],
+        "timeout_s": 600.01
+      },
+      "outcome": "invalid_params"
+    },
+    {
+      "tool": "wait_for_event",
+      "arguments": {
+        "events": [
+          "object_added"
+        ],
+        "timeout_s": 1,
+        "call": {
+          "name": "get_ship_state"
+        }
+      },
+      "outcome": "invalid_params"
+    },
+    {
+      "tool": "wait_for_event",
+      "arguments": {
+        "events": [
+          "object_added"
+        ],
+        "timeout_s": 1,
+        "call": {
+          "command": "get_ship_state"
+        }
+      },
+      "outcome": "no_client"
+    },
+    {
+      "tool": "wait_for_event",
+      "arguments": {
+        "events": [
+          "object_added"
+        ],
+        "timeout_s": 1,
+        "call": {
+          "command": "get_ship_state",
+          "params": []
+        }
+      },
+      "outcome": "invalid_params"
+    },
+    {
+      "tool": "find_commands",
+      "arguments": {
+        "extra": true
+      },
+      "outcome": "invalid_params"
+    },
+    {
+      "tool": "call_command",
+      "arguments": {
+        "name": "get_ship_state",
+        "params": []
+      },
+      "outcome": "invalid_params"
+    },
+    {
+      "tool": "use_character",
+      "arguments": {},
+      "outcome": "empty_selection"
+    },
+    {
+      "tool": "describe_command",
+      "arguments": {
+        "name": ""
+      },
+      "outcome": "no_client"
+    },
+    {
+      "tool": "find_commands",
+      "arguments": {
+        "query": "get_ship_state"
+      },
+      "outcome": "no_client"
+    },
+    {
+      "tool": "describe_command",
+      "arguments": {
+        "name": "get_ship_state"
+      },
+      "outcome": "no_client"
+    },
+    {
+      "tool": "call_command",
+      "arguments": {
+        "name": "get_ship_state"
+      },
+      "outcome": "no_client"
+    },
+    {
+      "tool": "wait_for_event",
+      "arguments": {
+        "events": [
+          "object_added"
+        ],
+        "timeout_s": 1
+      },
+      "outcome": "no_client"
+    },
+    {
+      "tool": "call_command",
+      "arguments": {},
+      "outcome": "invalid_params"
+    },
+    {
+      "tool": "describe_command",
+      "arguments": {
+        "name": 42
+      },
+      "outcome": "invalid_params"
+    },
+    {
+      "tool": "wait_for_event",
+      "arguments": {
+        "events": [],
+        "timeout_s": 1
+      },
+      "outcome": "invalid_params"
+    }
+  ]
+}

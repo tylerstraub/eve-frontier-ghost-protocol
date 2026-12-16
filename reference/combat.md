@@ -18,7 +18,13 @@
 
 **Return path** `issued`, `pending`, `module_id`
 
-**Possible game errors** `use_`, `offline`, `no_booster`
+**Conditional fields** `held`, `active`, `note`
+
+**Possible game errors** `offline`, `no_booster`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_activatable`, `unknown_module`
+
+**Reason prefixes** `use_`
 
 **Related names** [`deactivate_module`](combat.md#command-deactivate_module) · [`fly_to`](nav.md#command-fly_to) · [`list_abilities`](ship.md#command-list_abilities) · [`set_throttle`](nav.md#command-set_throttle)
 
@@ -38,6 +44,8 @@
 **Return path** `module_id`, `aimed`
 
 **Possible game errors** `not_firing`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `no_direction`
 
 ## Command cancel_lock
 
@@ -73,6 +81,8 @@
 
 **Possible game errors** `not_active`
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_activatable`, `unknown_module`
+
 ## Command fire_weapon
 
 `combat` scope · `act` effect · 10 s budget
@@ -90,6 +100,8 @@
 
 **Return path** `issued`, `pending`, `module_id`, `fire_mode`
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `no_direction`, `not_a_weapon`, `unknown_module`
+
 **Related names** [`aim_weapon`](combat.md#command-aim_weapon) · [`get_direction`](nav.md#command-get_direction) · [`stop_weapon`](combat.md#command-stop_weapon)
 
 ## Command get_beam_end
@@ -105,6 +117,8 @@
 **Reads for `module_id`** [`list_modules`](ship.md#command-list_modules)
 
 **Return path** `module_id`, `end`
+
+**Inside `end`** `distance`, `ball_id`
 
 **Possible game errors** `unknown_module`
 
@@ -122,6 +136,12 @@
 
 **Return path** `kind`, `reports`
 
+**Inside `reports[]`** `kill_id`, `kill_time`, `solar_system_id`, `solar_system_name`, `victim_id`, `victim_name`, `victim_ship`, `damage_taken`, `attackers`, `items`
+
+**Inside `reports[].attackers[]`** `character_id`, `name`, `ship`, `weapon`, `damage`, `final_blow`
+
+**Inside `reports[].items[]`** `type_id`, `type_name`, `dropped`, `destroyed`
+
 **Possible game errors** `unknown_kind`
 
 ## Command list_targets
@@ -131,6 +151,8 @@
 No arguments.
 
 **Return path** `locked`, `health`, `locking`, `active`, `targeted_by`, `attacking_me`
+
+**Inside `health[]`** `ball_id`, `shield`, `armor`, `hull`
 
 **Related names** [`activate_module`](combat.md#command-activate_module) · [`select_target`](combat.md#command-select_target)
 
@@ -149,6 +171,8 @@ No arguments.
 **Return path** `issued`, `ball_id`, `locked`
 
 **Possible game errors** `unknown_object`, `lock_not_started`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `no_ship`
 
 **Related names** [`list_targets`](combat.md#command-list_targets)
 
@@ -225,6 +249,8 @@ No arguments.
 
 The HUD registered the start of aggression from a ship with a lock. Do not count this as individual damage ticks.
 
+**Producer** The aggression watcher compares aggressor state at 0.25 s intervals.
+
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
@@ -234,6 +260,8 @@ The HUD registered the start of aggression from a ship with a lock. Do not count
 `observe` scope · `read` effect
 
 Fires on a downward crossing to 30% hull or less. Track ship loss separately.
+
+**Producer** The health watcher checks vitals and fitted modules at 0.5 s intervals.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -246,6 +274,8 @@ Fires on a downward crossing to 30% hull or less. Track ship loss separately.
 
 Fires on a downward crossing to 60% hull or less. Recovery above the line allows another crossing.
 
+**Producer** The health watcher checks vitals and fitted modules at 0.5 s intervals.
+
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
 | `hull` | `float` | Required | — |
@@ -257,6 +287,8 @@ Fires on a downward crossing to 60% hull or less. Recovery above the line allows
 
 An incoming lock ended. This says nothing about your own target selection.
 
+**Producer** The aggression watcher compares aggressor state at 0.25 s intervals.
+
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
@@ -266,6 +298,8 @@ An incoming lock ended. This says nothing about your own target selection.
 `observe` scope · `read` effect
 
 Another ship has acquired a lock on your ship. This is an incoming lock.
+
+**Producer** The aggression watcher compares aggressor state at 0.25 s intervals.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -277,6 +311,8 @@ Another ship has acquired a lock on your ship. This is an incoming lock.
 
 Your outgoing lock completed. Keep the acquisition request separate from this observation.
 
+**Producer** The target watcher samples the current target set at 0.25 s intervals.
+
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
@@ -286,6 +322,8 @@ Your outgoing lock completed. Keep the acquisition request separate from this ob
 `observe` scope · `read` effect
 
 An outgoing lock ended. Range, loss of the object and manual release can look alike.
+
+**Producer** The target watcher samples the current target set at 0.25 s intervals.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|

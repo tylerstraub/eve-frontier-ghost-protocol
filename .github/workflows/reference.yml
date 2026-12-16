@@ -14,3 +14,4 @@ jobs:
       - run: python3 examples/observer.py
       - run: python3 examples/decoding.py
       - run: python3 examples/freshness.py
+      - run: python3 examples/unpaired.py

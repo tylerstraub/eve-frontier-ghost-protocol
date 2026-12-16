@@ -86,20 +86,24 @@ def check_template_coverage(rows, guide):
         name = row["name"]
         note = notes[name]
         recorded = set(note.get("partial_keys", []))
+        recorded.update(note.get("conditional_keys", []))
         for keys in note.get("key_sets", []):
             recorded.update(keys)
         for template in row.get("untrusted", []):
             total += 1
-            if template.split("/")[1] in recorded:
+            parts = template[1:].replace("/*", "[]").split("/")
+            if parts[0].removesuffix("[]") in recorded:
+                for i, part in enumerate(parts[1:], 1):
+                    parent = ".".join(parts[:i])
+                    assert part.removesuffix("[]") in note["nested"][parent], (name, template)
                 continue
             if "partial_keys" in note:
                 counts["partial"] += 1
+                missing.setdefault(name, []).append(template)
             else:
                 assert "warning" in note and "key_sets" not in note
                 counts["refusal"] += 1
-            if row["effect"] == "read":
-                missing.setdefault(name, []).append(template)
-    assert total == 190 and counts == {"partial": 48, "refusal": 16}
+    assert total == 190 and counts == {"partial": 10, "refusal": 16}
     table = guide.split("## Check paths before selecting fields")[1]
     documented = {}
     for line in table.splitlines():
@@ -146,6 +150,12 @@ def main():
     assert expected_paths(near, scene) == {"/objects/0/name", "/objects/1/name",
                                           "/objects/1/owner_name"}
     assert expected_paths(near, {"objects": []}) == set()
+    nest = {"shells": [{"name": "Example"}], "active_shell": {"name": "Example"}}
+    flat = {"/shells/0/name", "/active_shell/name"}
+    assert expected_paths(index["command", "list_nest"], nest) == flat
+    assert expected_paths(index["command", "activate_shell"], {"nest": nest}) == {
+        "/nest" + path for path in flat
+    }
     fleet = index["command", "get_fleet_structure"]
     wings = [{"squads": []}, {"squads": [{"name": "Example"}]}]
     assert expected_paths(fleet, {"wings": wings}) == {"/wings/1/squads/0/name"}

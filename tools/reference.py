@@ -23,10 +23,19 @@ def result_notes(note, groups):
         lines.extend(["**Return path** " + ", ".join(map(code, keys)), ""])
     if note.get("partial_keys"):
         lines.extend(["**Partial result** " + ", ".join(map(code, note["partial_keys"])), ""])
+    if note.get("conditional_keys"):
+        lines.extend(["**Conditional fields** " + ", ".join(map(code, note["conditional_keys"])), ""])
+    if note.get("result_path"):
+        lines.extend([note["result_path"], ""])
     for path, keys in note.get("nested", {}).items():
         lines.extend(["**Inside " + code(path) + "** " + ", ".join(map(code, keys)), ""])
     if note.get("game_errors"):
         lines.extend(["**Possible game errors** " + ", ".join(map(code, note["game_errors"])), ""])
+    if note.get("helper_errors"):
+        lines.extend(["**[Shared helper reasons](../docs/results.md#refusal-evidence)** "
+                      + ", ".join(map(code, note["helper_errors"])), ""])
+    if note.get("error_prefixes"):
+        lines.extend(["**Reason prefixes** " + ", ".join(map(code, note["error_prefixes"])), ""])
     if note.get("mentions"):
         refs = [f"[{code(n)}]({groups[n]}.md#command-{n})" for n in note["mentions"]]
         lines.extend(["**Related names** " + " · ".join(refs), ""])
@@ -74,6 +83,9 @@ def detail(row, notes, groups, context):
         lines.extend(["**Untrusted output paths** " + ", ".join(map(code, row["untrusted"])), ""])
     if row["kind"] == "event":
         lines.extend([notes["events"][row["name"]], ""])
+        producer = notes["event_sources"][row["name"]]
+        if producer:
+            lines.extend(["**Producer** " + producer, ""])
     if not row["fields"]:
         lines.extend(["No arguments." if row["kind"] == "command" else "No payload fields.", ""])
     else:
@@ -151,6 +163,9 @@ def lookup_pages(commands, links, notes):
                 fields.append(code(f) + " ← " + (" or ".join(map(link, sources)) or "unspecified"))
             conditions = ", ".join(map(code, row.get("requires", [])))
             errors = ", ".join(map(code, notes[n].get("game_errors", [])))
+            if notes[n].get("helper_errors"):
+                shared = ", ".join(map(code, notes[n]["helper_errors"]))
+                errors += ("<br>" if errors else "") + "Shared helper · " + shared
             lines.append(f'| {link(n)} | {row["scope"]} | {"<br>".join(fields) or "—"} | '
                          f'{conditions or "—"} | {errors or "—"} |')
         lines.append("")
@@ -246,11 +261,32 @@ def pages():
     for kind in ("command", "event"):
         if set(notes[kind + "s"]) != {n for k, n in seen if k == kind}:
             raise ValueError("Missing or stale notes for " + kind)
+    if notes["event_sources"].keys() != notes["events"].keys():
+        raise ValueError("Event producer coverage changed")
+    if {name for name, text in notes["event_sources"].items() if not text} != {"chat_message"}:
+        raise ValueError("Review unresolved event producers")
     for name, entry in notes["commands"].items():
         if not any(entry.get(k) for k in ("key_sets", "partial_keys", "warning")):
             raise ValueError("No result evidence for " + name)
-        fields = entry.get("key_sets", []) + list(entry.get("nested", {}).values())
-        fields += [entry[k] for k in ("partial_keys", "game_errors") if k in entry]
+        if bool(entry.get("partial_keys")) != bool(entry.get("result_path")):
+            raise ValueError("Missing or misplaced result explanation for " + name)
+        nested = entry.get("nested", {})
+        roots = set(entry.get("partial_keys", []) + entry.get("conditional_keys", []))
+        for variant in entry.get("key_sets", []):
+            roots.update(variant)
+        for path in nested:
+            parent, _, key = path.rpartition(".")
+            if key == "*" and parent in roots:
+                continue
+            if key.removesuffix("[]") not in (nested.get(parent, []) if parent else roots):
+                raise ValueError(f"Unknown result path {name}.{path}")
+        fields = entry.get("key_sets", []) + list(nested.values())
+        fields += [entry[k] for k in ("partial_keys", "conditional_keys", "game_errors",
+                                      "helper_errors", "error_prefixes") if k in entry]
+        if set(entry.get("game_errors", [])) & set(entry.get("helper_errors", [])):
+            raise ValueError("Duplicate refusal evidence for " + name)
+        if any(not prefix.endswith("_") for prefix in entry.get("error_prefixes", [])):
+            raise ValueError("Invalid reason prefix for " + name)
         for keys in fields:
             if not keys or len(keys) != len(set(keys)) or any(
                     not re.fullmatch("[A-Za-z_][A-Za-z_0-9]*", v) for v in keys):
@@ -298,6 +334,22 @@ def pages():
             lines.extend(detail(row, notes, groups, context))
         yield group + ".md", "\n".join(lines).rstrip() + "\n"
     yield "README.md", "\n".join(index + links).rstrip() + "\n"
+
+
+def check_coverage():
+    """Keep the published coverage table consistent with the reviewed notes."""
+    notes = json.loads(DATA.with_name(f"{DATA.stem}-notes.json").read_text())["commands"]
+    guide = (ROOT / "docs/results.md").read_text()
+    for field, label in (("key_sets", "Return path"), ("partial_keys", "Partial result"),
+                         ("nested", "Inside"), ("game_errors", "Possible game errors"),
+                         ("helper_errors", "Shared helper reasons"), ("mentions", "Related names")):
+        count = sum(bool(note.get(field)) for note in notes.values())
+        if f"| {label} | {count} commands |" not in guide:
+            raise ValueError("Stale result coverage for " + label)
+    paths = sum(len(note.get("nested", {})) for note in notes.values())
+    reasons = sum(bool(note.get("game_errors") or note.get("helper_errors")) for note in notes.values())
+    if f"{paths} selected nested paths" not in guide or f"total of {reasons} commands" not in guide:
+        raise ValueError("Stale nested field or refusal counts")
 
 
 def check_builds():
@@ -351,6 +403,7 @@ def main():
     expected = dict(pages())
     if check:
         check_builds()
+        check_coverage()
         if set(expected) != {p.name for p in OUT.glob("*.md")}:
             raise SystemExit("Missing or extra reference page")
         for name, text in expected.items():

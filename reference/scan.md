@@ -41,6 +41,8 @@ No arguments.
 
 **Inside `signatures[]`** `scan_id`, `title`, `distance`, `direction`, `radius`, `bars`, `count`
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `no_ship`
+
 **Related names** [`directional_scan`](scan.md#command-directional_scan) · [`jump`](nav.md#command-jump) · [`list_nearby`](nav.md#command-list_nearby)
 
 ## Event scan_finished
@@ -48,6 +50,8 @@ No arguments.
 `observe` scope · `read` effect
 
 Check outcome before using the count. A failed scan can still report the system's current signature count.
+
+**Producer** The scan watcher allows 0.5 s for results to settle before reporting the signature count.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|

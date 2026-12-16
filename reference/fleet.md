@@ -20,6 +20,10 @@
 
 **Return path** `issued`, `pending`, `advert`
 
+**Inside `advert`** `name`, `description`, `tribe`, `public`, `needs_approval`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_in_fleet`
+
 ## Command answer_fleet_join_request
 
 `fleet` scope · `act` effect · 10 s budget
@@ -36,6 +40,8 @@
 **Return path** `issued`, `pending`, `character_id`, `accepted`
 
 **Possible game errors** `unknown_request`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_in_fleet`
 
 ## Command apply_to_fleet
 
@@ -63,7 +69,17 @@
 
 No arguments.
 
-**Partial result** `issued`, `pending`, `settled`
+**Partial result** `issued`, `pending`, `settled`, `wings`, `offers`, `watchlist`
+
+The action merges its progress flags with a fresh fleet structure. Check settled before treating the refreshed roster as confirmation.
+
+**Inside `wings[]`** `wing_id`, `name`, `commander_id`, `squads`
+
+**Inside `wings[].squads[]`** `squad_id`, `name`, `commander_id`, `members`, `auto_join`
+
+**Inside `offers`** `create_wing`, `wing_menu`, `squad_menu`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_in_fleet`
 
 ## Command create_fleet
 
@@ -93,7 +109,19 @@ No arguments.
 
 **Reads for `wing_id`** [`get_fleet_structure`](fleet.md#command-get_fleet_structure)
 
-**Partial result** `issued`, `pending`, `settled`
+**Partial result** `issued`, `pending`, `settled`, `wings`, `offers`, `watchlist`
+
+The action merges its progress flags with a fresh fleet structure. Check settled before treating the refreshed roster as confirmation.
+
+**Inside `wings[]`** `wing_id`, `name`, `commander_id`, `squads`
+
+**Inside `wings[].squads[]`** `squad_id`, `name`, `commander_id`, `members`, `auto_join`
+
+**Inside `offers`** `create_wing`, `wing_menu`, `squad_menu`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_in_fleet`
+
+**Reason prefixes** `unknown_`
 
 ## Command create_wing
 
@@ -105,7 +133,17 @@ No arguments.
 
 No arguments.
 
-**Partial result** `issued`, `pending`, `settled`
+**Partial result** `issued`, `pending`, `settled`, `wings`, `offers`, `watchlist`
+
+The action merges its progress flags with a fresh fleet structure. Check settled before treating the refreshed roster as confirmation.
+
+**Inside `wings[]`** `wing_id`, `name`, `commander_id`, `squads`
+
+**Inside `wings[].squads[]`** `squad_id`, `name`, `commander_id`, `members`, `auto_join`
+
+**Inside `offers`** `create_wing`, `wing_menu`, `squad_menu`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_in_fleet`
 
 ## Command delete_squad
 
@@ -121,7 +159,19 @@ No arguments.
 
 **Reads for `squad_id`** [`get_fleet_structure`](fleet.md#command-get_fleet_structure)
 
-**Partial result** `issued`, `pending`, `settled`
+**Partial result** `issued`, `pending`, `settled`, `wings`, `offers`, `watchlist`
+
+The action merges its progress flags with a fresh fleet structure. Check settled before treating the refreshed roster as confirmation.
+
+**Inside `wings[]`** `wing_id`, `name`, `commander_id`, `squads`
+
+**Inside `wings[].squads[]`** `squad_id`, `name`, `commander_id`, `members`, `auto_join`
+
+**Inside `offers`** `create_wing`, `wing_menu`, `squad_menu`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_in_fleet`
+
+**Reason prefixes** `unknown_`
 
 ## Command delete_wing
 
@@ -137,7 +187,19 @@ No arguments.
 
 **Reads for `wing_id`** [`get_fleet_structure`](fleet.md#command-get_fleet_structure)
 
-**Partial result** `issued`, `pending`, `settled`
+**Partial result** `issued`, `pending`, `settled`, `wings`, `offers`, `watchlist`
+
+The action merges its progress flags with a fresh fleet structure. Check settled before treating the refreshed roster as confirmation.
+
+**Inside `wings[]`** `wing_id`, `name`, `commander_id`, `squads`
+
+**Inside `wings[].squads[]`** `squad_id`, `name`, `commander_id`, `members`, `auto_join`
+
+**Inside `offers`** `create_wing`, `wing_menu`, `squad_menu`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_in_fleet`
+
+**Reason prefixes** `unknown_`
 
 ## Command fleet_broadcast
 
@@ -185,9 +247,15 @@ No arguments.
 
 **Partial result** `wings`, `offers`, `watchlist`
 
+The fleet snapshot groups squads by wing. Offers describe available menus. A missing fleet is a separate refusal.
+
 **Inside `wings[]`** `wing_id`, `name`, `commander_id`, `squads`
 
 **Inside `wings[].squads[]`** `squad_id`, `name`, `commander_id`, `members`, `auto_join`
+
+**Inside `offers`** `create_wing`, `wing_menu`, `squad_menu`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_in_fleet`
 
 ## Command invite_to_fleet
 
@@ -202,6 +270,8 @@ No arguments.
 **Return path** `issued`, `pending`, `character_id`
 
 **Possible game errors** `already_member`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_in_fleet`
 
 **Related names** [`leave_fleet`](fleet.md#command-leave_fleet) · [`respond_fleet_invite`](fleet.md#command-respond_fleet_invite)
 
@@ -233,6 +303,8 @@ No arguments.
 
 **Return path** `issued`, `pending`
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_in_fleet`
+
 **Related names** [`kick_fleet_member`](fleet.md#command-kick_fleet_member)
 
 ## Command list_fleet_adverts
@@ -244,6 +316,8 @@ No arguments.
 No arguments.
 
 **Return path** `adverts`
+
+**Inside `adverts[]`** `fleet_id`, `name`, `description`, `leader_id`, `members`, `solar_system_id`, `join_needs_approval`, `open_to`
 
 ## Command list_fleet_broadcasts
 
@@ -257,6 +331,8 @@ No arguments.
 
 **Return path** `broadcasts`
 
+**Inside `broadcasts[]`** `name`, `char_id`, `char_name`, `solar_system_id`, `ball_id`, `label`, `time`
+
 ## Command list_fleet_join_requests
 
 `fleet` scope · `read` effect · 10 s budget
@@ -268,6 +344,10 @@ No arguments.
 No arguments.
 
 **Return path** `requests`
+
+**Inside `requests[]`** `character_id`, `name`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_in_fleet`
 
 **Related names** [`advertise_fleet`](fleet.md#command-advertise_fleet)
 
@@ -284,6 +364,8 @@ No arguments.
 **Reads for `character_id`** [`get_fleet`](fleet.md#command-get_fleet)
 
 **Return path** `character_id`, `moves`
+
+**Inside `moves[]`** `role`, `wing_id`, `squad_id`
 
 **Possible game errors** `not_a_member`
 
@@ -340,6 +422,8 @@ No arguments.
 
 **Return path** `issued`, `pending`
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`, `no_ship`, `not_in_fleet`
+
 ## Command remove_fleet_advert
 
 `fleet` scope · `act` effect · 10 s budget
@@ -351,6 +435,8 @@ No arguments.
 **Return path** `issued`, `pending`
 
 **Possible game errors** `no_advert`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_in_fleet`
 
 ## Command rename_squad
 
@@ -367,7 +453,19 @@ No arguments.
 
 **Reads for `squad_id`** [`get_fleet_structure`](fleet.md#command-get_fleet_structure)
 
-**Partial result** `issued`, `pending`, `settled`
+**Partial result** `issued`, `pending`, `settled`, `wings`, `offers`, `watchlist`
+
+The action merges its progress flags with a fresh fleet structure. Check settled before treating the refreshed roster as confirmation.
+
+**Inside `wings[]`** `wing_id`, `name`, `commander_id`, `squads`
+
+**Inside `wings[].squads[]`** `squad_id`, `name`, `commander_id`, `members`, `auto_join`
+
+**Inside `offers`** `create_wing`, `wing_menu`, `squad_menu`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_in_fleet`
+
+**Reason prefixes** `unknown_`
 
 ## Command rename_wing
 
@@ -384,7 +482,19 @@ No arguments.
 
 **Reads for `wing_id`** [`get_fleet_structure`](fleet.md#command-get_fleet_structure)
 
-**Partial result** `issued`, `pending`, `settled`
+**Partial result** `issued`, `pending`, `settled`, `wings`, `offers`, `watchlist`
+
+The action merges its progress flags with a fresh fleet structure. Check settled before treating the refreshed roster as confirmation.
+
+**Inside `wings[]`** `wing_id`, `name`, `commander_id`, `squads`
+
+**Inside `wings[].squads[]`** `squad_id`, `name`, `commander_id`, `members`, `auto_join`
+
+**Inside `offers`** `create_wing`, `wing_menu`, `squad_menu`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_in_fleet`
+
+**Reason prefixes** `unknown_`
 
 ## Command respond_fleet_invite
 
@@ -418,7 +528,19 @@ No arguments.
 
 **Reads for `squad_id`** [`get_fleet_structure`](fleet.md#command-get_fleet_structure)
 
-**Partial result** `issued`, `pending`, `settled`
+**Partial result** `issued`, `pending`, `settled`, `wings`, `offers`, `watchlist`
+
+The action merges its progress flags with a fresh fleet structure. Check settled before treating the refreshed roster as confirmation.
+
+**Inside `wings[]`** `wing_id`, `name`, `commander_id`, `squads`
+
+**Inside `wings[].squads[]`** `squad_id`, `name`, `commander_id`, `members`, `auto_join`
+
+**Inside `offers`** `create_wing`, `wing_menu`, `squad_menu`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_in_fleet`
+
+**Reason prefixes** `unknown_`
 
 ## Command set_takes_fleet_warp
 
@@ -447,7 +569,11 @@ No arguments.
 
 **Return path** `ball_id`, `tag`, `target_tags`
 
+**Inside `target_tags[]`** `ball_id`, `tag`
+
 **Possible game errors** `bad_tag`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`, `no_ship`, `not_in_fleet`
 
 **Related names** [`get_fleet`](fleet.md#command-get_fleet)
 
@@ -468,6 +594,8 @@ No arguments.
 
 **Possible game errors** `warping`, `unknown_object`
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`, `no_ship`, `not_in_fleet`
+
 ## Command warp_to_member
 
 `fleet` scope · `act` effect · 10 s budget
@@ -485,6 +613,8 @@ No arguments.
 
 **Possible game errors** `not_a_member`, `warping`
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`, `no_ship`, `not_in_fleet`, `too_close`
+
 **Related names** [`approach`](nav.md#command-approach)
 
 ## Command watch_squad
@@ -501,7 +631,19 @@ No arguments.
 
 **Reads for `squad_id`** [`get_fleet_structure`](fleet.md#command-get_fleet_structure)
 
-**Partial result** `issued`, `pending`, `settled`
+**Partial result** `issued`, `pending`, `settled`, `wings`, `offers`, `watchlist`
+
+The action merges its progress flags with a fresh fleet structure. Check settled before treating the refreshed roster as confirmation.
+
+**Inside `wings[]`** `wing_id`, `name`, `commander_id`, `squads`
+
+**Inside `wings[].squads[]`** `squad_id`, `name`, `commander_id`, `members`, `auto_join`
+
+**Inside `offers`** `create_wing`, `wing_menu`, `squad_menu`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_in_fleet`
+
+**Reason prefixes** `unknown_`
 
 ## Event fleet_broadcast
 
@@ -510,6 +652,8 @@ No arguments.
 **Untrusted output paths** `/char_name`
 
 Includes your own broadcasts. A zero ball_id means no object was specified.
+
+**Producer** The broadcast watcher checks the current fleet and broadcast history at 0.5 s intervals.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -527,6 +671,8 @@ Includes your own broadcasts. A zero ball_id means no object was specified.
 
 An invitation is waiting for a decision. The nominal window is about 30 seconds.
 
+**Producer** The invite watcher polls the open invitation at 0.5 s intervals.
+
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
 | `inviter_id` | `int` | Required | — |
@@ -541,6 +687,8 @@ An invitation is waiting for a decision. The nominal window is about 30 seconds.
 
 An outbound invitation failed. The reason distinguishes declined, expired and in_fleet. Automatic rejection can look like a decline.
 
+**Producer** The fleet update watcher uses a local sequence and a history of up to 100 updates.
+
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
 | `char_id` | `int` | Required | — |
@@ -553,6 +701,8 @@ An outbound invitation failed. The reason distinguishes declined, expired and in
 
 Your own fleet membership began. Refresh the roster to include existing members.
 
+**Producer** The membership watcher compares the current fleet ID with its prior state.
+
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
 | `fleet_id` | `int` | Required | — |
@@ -562,6 +712,8 @@ Your own fleet membership began. Refresh the roster to include existing members.
 `observe` scope · `read` effect
 
 Your own membership ended. The notification does not distinguish departure, removal or logout.
+
+**Producer** The membership watcher compares the current fleet ID with its prior state.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -574,6 +726,8 @@ Your own membership ended. The notification does not distinguish departure, remo
 **Untrusted output paths** `/char_name`
 
 Includes changes to your own membership. Check changed before comparing role, wing, squad or leadership.
+
+**Producer** The fleet update watcher uses a local sequence and a history of up to 100 updates.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -595,6 +749,8 @@ Includes changes to your own membership. Check changed before comparing role, wi
 
 Another member arrived. A wing or squad ID of zero can mean unassigned.
 
+**Producer** The fleet update watcher uses a local sequence and a history of up to 100 updates.
+
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
 | `char_id` | `int` | Required | — |
@@ -610,6 +766,8 @@ Another member arrived. A wing or squad ID of zero can mean unassigned.
 **Untrusted output paths** `/char_name`
 
 Another member disappeared from the roster. The reason cannot be inferred from this event.
+
+**Producer** The fleet update watcher uses a local sequence and a history of up to 100 updates.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|

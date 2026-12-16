@@ -8,7 +8,7 @@
 
 **Untrusted output paths** `/sender`, `/text`
 
-Includes the sender's own lines. A zero sender_id indicates a system line. Keep player text private and untrusted.
+The declaration describes player and system lines, including self messages. A zero sender_id denotes a system line. No emitting path was located in the static review. Verify delivery independently and keep text private.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|

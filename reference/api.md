@@ -10,7 +10,9 @@
 |---|---|---|---|
 | `only_available` | `bool` | `false` | — |
 
-**Partial result** `situation`, `commands`
+**Partial result** `situation`, `commands`, `player_accepted_terms`
+
+The availability scan skips hidden groups. A refusal can add a reason and message. A spend condition can add wallet guidance. The terms acknowledgement is merged separately.
 
 **Inside `commands[]`** `name`, `group`, `scope`, `available`, `reason`, `message`, `wallet_when`, `wallet_fix`
 
@@ -45,6 +47,8 @@ No arguments.
 
 **Possible game errors** `debug_lines_off`
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `bad_color`
+
 **Related names** [`get_collision_shapes`](nav.md#command-get_collision_shapes) · [`get_ship_state`](nav.md#command-get_ship_state)
 
 ## Command get_render_off
@@ -73,6 +77,8 @@ No arguments.
 
 **Return path** `keys`
 
+**Inside `keys[]`** `name`, `label`, `category`, `key`, `reviewed`
+
 **Related names** [`press_key`](api.md#command-press_key)
 
 ## Command open_view
@@ -86,7 +92,9 @@ No arguments.
 | `view` | `str` | Required | `choices=["inflight", "system_view", "starmap_new", "character_sheet"]` |
 | `tab` | `str` | `""` | `choices=["", "character", "shell", "combat_log", "wallet"]` |
 
-**Partial result** `issued`, `pending`, `view`, `tab`
+**Partial result** `issued`, `pending`, `view`, `tab`, `undocked`, `undocked_why`
+
+The current view and tab are sampled after issuing the request. A detected undock can add an explanation.
 
 **Possible game errors** `unknown_view`, `unknown_tab`
 
@@ -102,7 +110,9 @@ No arguments.
 
 **Reads for `name`** [`list_keys`](api.md#command-list_keys)
 
-**Partial result** `issued`, `pending`, `name`, `view`, `tab`
+**Partial result** `issued`, `pending`, `name`, `view`, `tab`, `undocked`, `undocked_why`
+
+The current view and tab are sampled after issuing the request. A detected undock can add an explanation.
 
 **Possible game errors** `unknown_key`, `not_reviewed`
 

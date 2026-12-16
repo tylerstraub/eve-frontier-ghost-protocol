@@ -26,6 +26,14 @@ Unresolved objects may appear later. An `item_id` of zero can indicate a withhel
 
 See [connection health](health.md) when only one stream goes quiet. Check [runtime metadata](decoding.md) before rejecting extra payload fields.
 
+## Producer coverage and cast history
+
+A static review of 3856649 found watcher or emitter references for 43 of the 44 declared event names. Each [event entry](../reference/README.md) describes its producer where identified. Intervals are local scheduling settings. Busy ticks, availability and transport can change actual timing. The remaining [chat_message](../reference/chat.md#event-chat_message) has a payload and scope declaration. We found no direct publisher for that name in the reviewed client modules. An indirect or external producer may exist. A subscription acknowledgement cannot establish delivery.
+
+The [cast_arrived](../reference/nav.md#event-cast_arrived) watcher and [get_cast_status](../reference/nav.md#command-get_cast_status) both read a local listener. The client registers the listener on first access. It retains up to ten reports and assigns an internal sequence number. The periodic watcher takes entries newer than its last sequence and resets its comparison if the latest sequence goes backwards. Status exposes only the latest report, or null.
+
+The emitted payload omits that sequence. There is no client-supplied cast ID in these fields. The ten-entry buffer does not promise replay to a new subscriber. Reports can predate a subscription, a long gap can exceed the buffer, and identical landing fields can describe separate casts. Keep status and events as separate observations.
+
 ## Reading the stream
 
 The JSON-RPC notification method is `event`. Its params include `event`, `time` and `payload`. The timestamp comes from the publisher's wall clock. Record local monotonic receipt time separately for age and latency measurements. A companion can wrap or transform output.
@@ -36,5 +44,7 @@ The JSON-RPC notification method is `event`. Its params include `event`, `time` 
 | Flight state interval 0.25 s | Events do not form a continuous position feed. |
 | Fuel check 5 s, reminder 120 s | Low threshold 20%, rearm 25%. |
 | `came_to_rest` below 2 m/s after exceeding 20 m/s outside warp | A slow drift can end without a fresh notification. |
+
+Producer histories and subscription queues are separate. For example, fleet update history holds up to 100 entries, while collisions and notifications each have a 50-entry history. An internal sequence counter does not provide a subscriber cursor.
 
 The local implementation limits a notification to 1 MiB. Its pending queue has limits of 256 messages and 4 MiB. An overflow clears pending messages and closes the subscription. Keep the reader responsive and move expensive processing elsewhere. A silent stream alone proves neither success nor failure.

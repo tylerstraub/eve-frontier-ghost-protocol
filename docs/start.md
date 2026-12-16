@@ -13,7 +13,7 @@ Use the game launcher to update. [Identify the game build](builds.md) and record
 Look for **Settings → GHOST PROTOCOL**. Review the current terms yourself. The bundled preview directs research, evaluation and commercial users to contact Fenris. Server configuration and account state may affect whether the feature appears.
 
 > [!WARNING]
-> On build 3847335, enabling **Allow external programs** could also enable **Blockchain inside the client** and save the setting immediately. Check both settings before and after. Wallet permission is a separate decision.
+> In the 3856649 settings handler, enabling **Allow external programs** after terms acceptance also selects **Blockchain inside the client** when the external-program setting becomes active. The client requests an immediate save. Disabling external programs does not restore the earlier blockchain choice in this handler. Check both settings before and after. Wallet permission is a separate decision.
 
 ## 2. Confirm discovery
 

@@ -45,6 +45,8 @@ No arguments.
 
 A player decision window opened. Inspect list_prompts for current choices. Opening a prompt conveys no approval.
 
+**Producer** The prompt watcher checks open decisions at 0.5 s intervals.
+
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
 | `prompt_id` | `str` | Required | — |

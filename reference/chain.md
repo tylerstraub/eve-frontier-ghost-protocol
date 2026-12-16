@@ -16,6 +16,10 @@
 
 **Possible game errors** `bad_target`, `bad_argument`
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `chain_reply`, `no_chain_character`, `too_many_changes`
+
+**Reason prefixes** `chain_`
+
 **Related names** [`get_structure_chain`](chain.md#command-get_structure_chain) · [`preview_dapp_transaction`](dapp.md#command-preview_dapp_transaction) · [`sign_dapp_transaction`](dapp.md#command-sign_dapp_transaction)
 
 ## Command find_services
@@ -32,6 +36,12 @@
 
 **Return path** `services`, `searched`
 
+**Inside `services[]`** `ball_id`, `item_id`, `type_name`, `distance`, `owner_id`, `kind`, `status`, `extension`, `extension_frozen`, `name`, `dapp_url`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `chain_reply`, `no_chain_character`, `too_many_changes`
+
+**Reason prefixes** `chain_`
+
 **Related names** [`get_structure_chain`](chain.md#command-get_structure_chain)
 
 ## Command get_chain_account
@@ -44,7 +54,17 @@ No arguments.
 
 **Partial result** `wallet_address`, `character_object_id`, `character_owner_cap_id`, `owner_caps`, `coins`, `truncated`
 
+Account resolution groups coin objects by type and reports ownership capabilities separately. Check truncation before summing balances.
+
 **Inside `coins[]`** `coin_type`, `balance`, `in_objects`, `objects`
+
+**Inside `owner_caps[]`** `cap_id`, `kind`, `object_id`, `item_id`
+
+**Inside `coins[].objects[]`** `object_id`, `balance`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `chain_reply`, `too_many_changes`
+
+**Reason prefixes** `chain_`
 
 **Related names** [`build_move_call`](chain.md#command-build_move_call)
 
@@ -62,9 +82,21 @@ No arguments.
 
 **Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
-**Partial result** `ball_id`, `item_id`, `owner`
+**Partial result** `ball_id`, `item_id`, `owner`, `object_id`, `kind`, `world_package`, `status`, `extension`, `extension_frozen`, `name`, `description`, `dapp_url`, `inventories`
+
+The public projection removes internal structure and owner capability data. Owner lookup and inventory details can be incomplete.
+
+**Inside `owner`** `character_id`, `name`, `wallet_address`
+
+**Inside `inventories[]`** `inventory`, `used`, `capacity`, `items`
+
+**Inside `inventories[].items[]`** `type_id`, `type_name`, `quantity`
 
 **Possible game errors** `unknown_object`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `chain_reply`, `no_chain_character`, `not_on_chain`, `too_many_changes`
+
+**Reason prefixes** `chain_`
 
 ## Command publish_move_package
 
@@ -77,7 +109,9 @@ No arguments.
 | `modules` | `list[str]` | Required | `min_items=1`, `max_items=64`, `max_length=400000` |
 | `dependencies` | `list[str]` | Required | `max_items=64`, `max_length=70` |
 
-**Partial result** `package_id`, `upgrade_cap_id`
+**Partial result** `package_id`, `upgrade_cap_id`, `digest`, `succeeded`
+
+The execution result is augmented with identifiers found among created objects. Verify success before using either identifier.
 
 **Possible game errors** `no_wallet`
 
@@ -99,6 +133,10 @@ No arguments.
 
 **Possible game errors** `unknown_object`, `no_dapp_url`, `bad_url`
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `chain_reply`, `no_chain_character`, `not_on_chain`, `too_many_changes`
+
+**Reason prefixes** `chain_`
+
 **Related names** [`preview_dapp_transaction`](dapp.md#command-preview_dapp_transaction)
 
 ## Command set_structure_extension
@@ -117,8 +155,14 @@ No arguments.
 
 **Reads for `item_id`** [`list_my_structures`](build.md#command-list_my_structures)
 
-**Partial result** `item_id`, `settled`, `extension`, `extension_frozen`
+**Partial result** `item_id`, `settled`, `extension`, `extension_frozen`, `digest`, `succeeded`
+
+Transaction success and the later structure read have separate flags. Indexing can lag execution.
 
 **Possible game errors** `unknown_action`, `bad_type`, `unknown_structure`, `not_extensible`, `already_frozen`, `no_extension`, `confirm_freeze`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `chain_reply`, `no_chain_character`, `not_on_chain`, `too_many_changes`
+
+**Reason prefixes** `chain_`
 
 **Related names** [`get_structure_chain`](chain.md#command-get_structure_chain)

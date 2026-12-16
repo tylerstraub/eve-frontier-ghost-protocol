@@ -75,16 +75,16 @@ Run `python3 examples/decoding.py` from the repository root to exercise these ca
 
 A decoder that copies only keys from the [result notes](results.md) before resolving metadata can silently discard a marked value. Resolve paths against the original decoded result first. If you build a smaller display model, carry the corresponding trust information along with each selected value. Filtering or sorting an array can change its indexes.
 
-In 3856649, **64 of 190 command path templates** start with a field absent from the recorded top-level result keys for that command. Of those, 48 belong to commands with partial notes. The other 16 belong to four shell commands with constant refusals. A template alone cannot establish that a specific build returns the field.
+The updated 3856649 notes account for **164 of 190 command path templates** through the final field. The other 26 have two explanations in the shipped client. Four shell commands with fixed refusals declare 16 paths. Five commands using the nest helpers declare both flat and nested templates. Ten of their templates describe the alternate layout.
 
-Five reads account for 11 of the 48 paths in partial notes. These are useful candidates to check in a live result.
-
-| Read | Additional paths to watch for |
+| Command | Templates for the alternate layout |
 |---|---|
-| [get_structure_chain](../reference/chain.md#command-get_structure_chain) | `/name`, `/description`, `/dapp_url`, `/extension` |
-| [get_berth](../reference/nav.md#command-get_berth) | `/berthed_ship/name` |
-| [get_character_sheet](../reference/shell.md#command-get_character_sheet) | `/incarnation` |
-| [get_tribe](../reference/tribe.md#command-get_tribe) | `/name`, `/description`, `/url` |
 | [list_nest](../reference/shell.md#command-list_nest) | `/nest/shells/*/name`, `/nest/active_shell/name` |
+| [activate_shell](../reference/shell.md#command-activate_shell) | `/shells/*/name`, `/active_shell/name` |
+| [crown_shell](../reference/shell.md#command-crown_shell) | `/shells/*/name`, `/active_shell/name` |
+| [store_shell_in_nest](../reference/shell.md#command-store_shell_in_nest) | `/shells/*/name`, `/active_shell/name` |
+| [uncrown_shell](../reference/shell.md#command-uncrown_shell) | `/shells/*/name`, `/active_shell/name` |
+
+The read returns a flat snapshot. The four actions wrap it under `nest`. Resolve only paths present in the actual payload. Treat unmarked names as untrusted too. This comparison checks the static shape. It cannot establish what arrived over a connection.
 
 For example, if only the second wing has a squad, its first squad name can be marked `/wings/1/squads/0/name`. Removing the empty wing first changes that address. The offline decoder tests this case and checks the table above against the snapshot. Keep unexpected content untrusted even if a path cannot be resolved.

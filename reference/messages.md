@@ -38,6 +38,8 @@ No arguments.
 
 One player log entry arrived. Warnings and refusal messages can help explain why an operation did not finish.
 
+**Producer** The message watcher checks the log at 0.5 s intervals and tracks text already seen at the latest timestamp.
+
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
 | `kind` | `str` | Required | — |
@@ -51,6 +53,8 @@ One player log entry arrived. Warnings and refusal messages can help explain why
 
 A notification appeared in the HUD. Its subject and body are display content.
 
+**Producer** The notification watcher advances through a local history of up to 50 entries by sequence.
+
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
 | `subject` | `str` | Required | — |
@@ -61,6 +65,8 @@ A notification appeared in the HUD. Its subject and body are display content.
 `observe` scope · `read` effect
 
 The at field is Unix time in seconds. Zero cancels a prior shutdown announcement. Repeated countdown notices may share the same deadline.
+
+**Producer** The watcher reads the shutdown time and computes the remaining seconds using the wall clock.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|

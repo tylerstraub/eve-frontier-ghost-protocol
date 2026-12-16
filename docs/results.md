@@ -7,15 +7,29 @@
 | Label | Coverage | Interpretation |
 | --- | ---: | --- |
 | Return path | 184 commands | One directly returned dictionary shape per line. Different branches can return different fields. |
-| Partial result | 108 commands | Selected keys from a helper, a merged dictionary or a conditional response. They may not all occur together. |
+| Partial result | 108 commands | Reviewed helper, merge and conditional paths. Each summary explains how the command builds its result. The listed keys can come from different branches. |
 | Compatibility | 5 refusal paths plus a caution for delete_crown | A command can be registered even though this build refuses it. |
-| Inside | 29 commands | Selected nested keys. `[]` denotes a row in a collection. |
-| Possible game errors | 176 commands | Reasons found in commands and their helpers. Shared checks, game state and server replies can add others. |
+| Inside | 154 commands | 314 selected nested paths. `[]` denotes a collection element and `*` a variable property name. |
+| Possible game errors | 176 commands | Selected literal reasons in a command or a reviewed branch. |
+| Shared helper reasons | 196 commands | Candidate reasons from shared routines. See [refusal evidence](#refusal-evidence). |
 | Related names | 202 commands | Other command names mentioned in shipped help, linked for exploration. No implied ordering or permission. |
 
-The first three rows account for all 297 commands, with the extra caution overlapping the partial results. Never assume that every returned key is required, non-null, or the same type across builds. A dispatcher or companion can add information around a result. Preserve unknown fields in memory when comparing versions. Do not post raw responses.
+The first three rows account for all 297 commands, with the extra caution overlapping the partial results. The other labels can overlap. A total of 253 commands have a recorded reason or a candidate from a helper. Never assume that every returned key is required, non-null, or the same type across builds. A dispatcher or companion can add information around a result. Preserve unknown fields in memory when comparing versions. Do not post raw responses.
 
 The dispatcher can add [untrusted path metadata](decoding.md) after constructing a result. See [availability](availability.md) for gate failures that happen before the command body runs.
+
+## Refusal evidence
+
+A reason listed under a command can depend on a particular input, state or earlier check. The separate **shared helper** lists come from following references to functions within the command module and common command helpers. They include literal reasons from alternate branches of those functions. For example, link and unlink use the same selection logic. A particular operation may never reach the opposite branch. Use these lists for diagnosis only. Neither list covers every server refusal, dynamically assembled reason or availability check.
+
+A **reason prefix** is incomplete. For example, [activate_module](../reference/combat.md#command-activate_module) can append a command name to `use_`. Preserve the complete reason. Error details and success fields belong to different envelopes. See [decoding](decoding.md) before selecting fields.
+
+## What a merged reply can tell you
+
+- [Fleet changes](../reference/fleet.md#command-create_squad) can return the current wing and squad tree alongside progress flags. A roster alone cannot confirm settlement.
+- [Character sheet](../reference/shell.md#command-get_character_sheet) can return memory records, while [progression](../reference/shell.md#command-ascend) summarizes memories as counts. Keep null distinct from zero.
+- [Recipe previews](../reference/industry.md#command-preview_recipe) and [job starts](../reference/industry.md#command-start_job) share input draws and yield fields. A started job can also report a reduced run count.
+- [Module activation](../reference/combat.md#command-activate_module) can add fields to a base dictionary after construction. Check for `held`, `active` and `note` independently. The return paths describe local construction. The wire response may include other fields.
 
 ## Four cases worth testing
 
@@ -45,7 +59,7 @@ Six reads have a top-level `truncated` field in the static result notes. Their i
 | Read | Continuation evidence | Conservative handling |
 |---|---|---|
 | [list_overview](../reference/nav.md#command-list_overview) | `offset` and `limit` inputs, with `offset`, `total` and `objects` in the result | Keep filters and ordering fixed. Check returned offset and progress. Moving objects can produce gaps or duplicates. |
-| [list_cast_targets](../reference/nav.md#command-list_cast_targets) | `offset` input, with `count` and `targets` in the result | Check what count means in a live sample before using it as a page size. No limit argument is declared. |
+| [list_cast_targets](../reference/nav.md#command-list_cast_targets) | `offset` input, with `count` and `targets` in the result | The client counts the entire target list, then returns up to 60 targets starting at offset. Advance by the number received. Stop on an empty page or when truncation clears. |
 | [get_collision_shapes](../reference/nav.md#command-get_collision_shapes) | Dedicated `next_skip_triangles` for a single object | Follow the [geometry instructions](geometry.md). Never advance by counting objects. |
 | [list_nearby](../reference/nav.md#command-list_nearby) | Radius and filters only | Narrow the query and label its coverage. Two capped subsets can overlap or miss objects. |
 | [read_dapp_page](../reference/chain.md#command-read_dapp_page) | Only `ball_id` is declared | Treat text as an incomplete excerpt. There is no declared page or byte offset. |

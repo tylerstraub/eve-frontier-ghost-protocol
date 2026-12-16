@@ -18,6 +18,8 @@
 
 **Possible game errors** `already_in_game`, `unknown_character`
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `disconnected`, `not_logged_in`
+
 **Related names** [`get_ship_state`](nav.md#command-get_ship_state)
 
 ## Command list_characters
@@ -31,3 +33,5 @@ No arguments.
 **Return path** `in_game`, `characters`
 
 **Inside `characters[]`** `character_id`, `name`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `disconnected`, `not_logged_in`

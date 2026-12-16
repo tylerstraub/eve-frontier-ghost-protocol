@@ -13,6 +13,8 @@
 
 **Partial result** `outcome`, `answer`
 
+The deferred reply pairs the outcome with a nullable answer. Expiry is distinct from a selected option.
+
 ## Command notify_player
 
 `player` scope · `act` effect · 10 s budget

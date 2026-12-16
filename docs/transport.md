@@ -34,6 +34,16 @@ The implementation declares a connection rate of 20 requests/s with a burst of 4
 
 For batches of up to 16 read calls and the structure of individual failures, see [decoding](decoding.md). A successful ping can be independent of ordinary command processing. See [connection health](health.md).
 
+## Detached replies and event ordering
+
+In 3856649 only [ask_player](../reference/player.md#command-ask_player) and [create_ghost](../reference/ghosts.md#command-create_ghost) carry the detached flag. The dispatcher can hand an outstanding decision to a separate wait. The bridge completes the original request when the wait returns. Both are excluded from read batches. The pipe handler can mark an outstanding request abandoned after detecting a hangup. The wait checks abandonment and expiry. Neither a lost reply nor a local timeout guarantees that an already answered decision was undone.
+
+On a subscribed pipe, the handler drains pending notifications before checking an outstanding reply in its normal loop. Notifications can therefore arrive while a request is pending. This does not guarantee a relative order for an individual state change and its reply. Keep matching replies by ID and process notifications independently. [MCP waits](mcp.md#waits-have-boundaries) have a separate contract.
+
+## Empty discovery on 3856649
+
+With the Windows companion alone in an isolated Wine prefix, `list` exited 0 with an empty array. Catalog discovery, a subscription request for `object_added` and a 100 by 30 cockpit snapshot each exited 3 with `no_client` on standard error. No game was present. This is a useful diagnostic for the empty case. Standard error can contain private paths. See the [MCP comparison](mcp-inputs.md#unpaired-tool-tests) for the different wrapper used there.
+
 ## Troubleshooting by symptom
 
 | Symptom | Check first |

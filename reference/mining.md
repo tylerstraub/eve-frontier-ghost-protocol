@@ -36,6 +36,16 @@
 
 **Partial result** `module_id`, `firing`, `hitting`, `hit_ball_id`, `reach`, `range`, `failures`, `last_seq`, `last_damage_at`, `heat`, `stopping`, `released_s_ago`, `coolant`
 
+The read combines current aim with recent failures. Release timing and coolant appear only when available.
+
+**Inside `failures[]`** `seq`, `reason`, `at`, `module_id`, `cause`
+
+**Inside `heat`** `level`, `overheated`, `release_in_s`
+
+**Inside `coolant`** `room_id`, `units`, `capacity`, `percent`, `refills_from`, `standby`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_a_beam`, `unknown_module`
+
 **Related names** [`fire_weapon`](combat.md#command-fire_weapon) · [`get_temperature`](shell.md#command-get_temperature) · [`list_modules`](ship.md#command-list_modules) · [`start_mining`](mining.md#command-start_mining) · [`stop_mining`](mining.md#command-stop_mining) · [`stop_weapon`](combat.md#command-stop_weapon)
 
 ## Command get_rock_analysis
@@ -52,7 +62,15 @@
 
 **Return path** `ball_id`, `lost`, `analyzed_share`, `analyzed`, `solid`, `dwell_s`, `snr`, `materials`
 
+**Inside `materials[]`** `material`, `type_id`, `type_name`, `voxels`, `share`, `variant`
+
+**Inside `materials[].variant`** `variant_id`, `bands`, `ruled_out`
+
+**Inside `materials[].variant.bands[]`** `property_id`, `name`, `low`, `high`
+
 **Possible game errors** `not_a_rock`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `no_ship`
 
 **Related names** [`start_mining`](mining.md#command-start_mining)
 
@@ -78,6 +96,8 @@
 
 **Possible game errors** `offline`, `unknown_object`, `not_mineable`
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`, `no_ship`, `not_a_beam`, `unknown_module`
+
 **Related names** [`aim_mining`](mining.md#command-aim_mining) · [`get_collision_shapes`](nav.md#command-get_collision_shapes) · [`stop_mining`](mining.md#command-stop_mining)
 
 ## Command stop_mining
@@ -98,6 +118,8 @@
 
 **Possible game errors** `not_firing`
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_a_beam`, `unknown_module`
+
 **Related names** [`get_beam_state`](mining.md#command-get_beam_state) · [`start_mining`](mining.md#command-start_mining)
 
 ## Event beam_failed
@@ -105,6 +127,8 @@
 `observe` scope · `read` effect
 
 A beam attempt failed. Preserve the reason key separately from any display text.
+
+**Producer** The failure watcher tracks the latest local failure sequence.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -117,6 +141,8 @@ A beam attempt failed. Preserve the reason key separately from any display text.
 `observe` scope · `read` effect
 
 Contact with a solid surface began or ended. A false hitting flag alone does not identify the cause.
+
+**Producer** The hit watcher compares beam endpoints by module.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|

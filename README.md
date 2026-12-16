@@ -10,6 +10,8 @@
 
 [Find your build and tagged docs](docs/builds.md) · [What changed in 3856649](docs/changes-3856649.md) · [Previous snapshot](data/3847335.json)
 
+The [offline audit](docs/results.md) covers merged replies, nested fields and shared refusal reasons. See [unpaired tool tests](docs/mcp-inputs.md#unpaired-tool-tests) and [remaining live questions](docs/builds.md#what-remains-open).
+
 ## What do you want to do?
 
 | Goal | Start with |

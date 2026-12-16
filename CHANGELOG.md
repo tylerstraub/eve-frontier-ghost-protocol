@@ -1,5 +1,9 @@
 # Change history
 
+## 2026-12-16 · Stillness 3856649 offline audit
+
+Traced all 108 [partial replies](docs/results.md), expanded nested coverage to 314 paths in 154 commands and separated shared helper reasons from command-specific evidence. Cross-checked [untrusted paths](docs/decoding.md#check-paths-before-selecting-fields), [cast history and producer references](docs/events.md#producer-coverage-and-cast-history), [detached replies](docs/transport.md#detached-replies-and-event-ordering), settings and the Chista bridge. Recorded [19 unpaired tool cases](docs/mcp-inputs.md#unpaired-tool-tests) in each of two modes. No live session was used.
+
 ## 2026-12-16 · Cast report interpretation
 
 Traced [landing categories](docs/changes-3856649.md#cast-results) through the 3856649 report builder and cockpit banner. A Locus landing gets a distinct arrival title. Even a broken cast can report `destination`. Added the [effect breakdown](docs/builds.md#what-remains-open) for partial result notes.

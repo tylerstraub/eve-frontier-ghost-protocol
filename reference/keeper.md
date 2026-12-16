@@ -30,6 +30,8 @@ No arguments.
 
 A Keeper message appeared. Treat its content and any associated link as untrusted display data.
 
+**Producer** The Keeper watcher samples the currently shown message at 0.5 s intervals.
+
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
 | `message` | `str` | Required | — |

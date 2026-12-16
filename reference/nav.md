@@ -14,7 +14,11 @@
 
 **Return path** `stargate_route`, `waypoints`
 
+**Inside `waypoints[]`** `solar_system_id`, `name`
+
 **Possible game errors** `refused`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `ambiguous_system`, `unknown_system`
 
 **Related names** [`get_route`](nav.md#command-get_route) · [`list_cast_targets`](nav.md#command-list_cast_targets) · [`set_route`](nav.md#command-set_route)
 
@@ -37,6 +41,8 @@
 
 **Possible game errors** `not_approachable`
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`, `no_ship`, `unknown_object`, `unresolved`
+
 **Related names** [`dock`](nav.md#command-dock) · [`get_direction`](nav.md#command-get_direction) · [`get_ship_state`](nav.md#command-get_ship_state) · [`jump`](nav.md#command-jump) · [`set_flight_input`](nav.md#command-set_flight_input) · [`set_throttle`](nav.md#command-set_throttle) · [`warp_to`](nav.md#command-warp_to)
 
 ## Command berth
@@ -55,7 +61,15 @@
 
 **Partial result** `issued`, `pending`, `settled`, `ball_id`, `my_berth`, `berthed_ship`
 
+After the offer check, the action reads the current contract and occupied ship. Check settled separately from pending.
+
+**Inside `my_berth`** `host_id`, `ship_id`, `phase`
+
+**Inside `berthed_ship`** `ship_id`, `name`
+
 **Possible game errors** `too_far`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_a_refuge`, `not_offered`
 
 **Related names** [`approach`](nav.md#command-approach) · [`get_berth`](nav.md#command-get_berth)
 
@@ -74,6 +88,14 @@
 **Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Partial result** `issued`, `pending`, `settled`, `ball_id`, `my_berth`, `berthed_ship`
+
+After the offer check, the action reads the current contract and occupied ship. Check settled separately from pending.
+
+**Inside `my_berth`** `host_id`, `ship_id`, `phase`
+
+**Inside `berthed_ship`** `ship_id`, `name`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_a_refuge`, `not_offered`
 
 **Related names** [`berth`](nav.md#command-berth)
 
@@ -104,6 +126,8 @@
 No arguments.
 
 **Return path** `cancelled`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `no_ship`
 
 **Related names** [`available_commands`](api.md#command-available_commands) · [`dock`](nav.md#command-dock)
 
@@ -160,9 +184,19 @@ No arguments.
 
 **Reads for `x`** [`get_ship_state`](nav.md#command-get_ship_state)
 
-**Partial result** `plotted`, `target_id`, `aligning`, `plot`
+**Partial result** `plotted`, `target_id`, `aligning`, `plot`, `hop`
+
+The plotted direction and quote are a snapshot. A hop adds its own distance and direction. Inspect current alignment separately.
+
+**Inside `hop`** `distance`, `direction`
+
+**Inside `plot`** `direction`, `turns_ship`, `circle_rad`, `quote`
+
+**Inside `plot.quote`** `limit`, `castable`, `distance`, `draw`, `energy`, `charge_s`, `transit_s`, `landing_spread`, `arrival`, `cooldown_s`, `fuel_units`, `heat_k`, `reaches`, `walled`, `spare_mw`, `fuel_kg`, `fuel_held_kg`, `fuel_short`, `no_generator`, `overcharge`, `overcharge_room`, `charge_need`, `charge_held`, `temperature_k`, `wall_mw`, `heat_limit_k`, `settle_left_s`, `wait_after_s`, `fuel_open_kg`, `fuel_travel_kg`, `fuel_kind`, `payload_kg`, `capacity_kg`, `over_capacity`
 
 **Possible game errors** `refused`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `bad_direction`, `bad_target`, `no_target`, `too_close`
 
 **Related names** [`cast_commit`](nav.md#command-cast_commit) · [`get_cast_status`](nav.md#command-get_cast_status) · [`list_cast_targets`](nav.md#command-list_cast_targets)
 
@@ -194,9 +228,13 @@ No arguments.
 
 **Reads for `target_port`** [`list_dock_ports`](nav.md#command-list_dock_ports)
 
-**Partial result** `issued`, `pending`, `ball_id`
+**Partial result** `issued`, `pending`, `ball_id`, `target_id`, `ship_port`, `target_port`, `gap`
+
+An issued request includes the selected port plan when available. Its gap is a planning measurement. Confirm attachment with get_dock_status.
 
 **Possible game errors** `not_a_port`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `bad_port`, `docked`, `no_ship`, `port_not_ready`, `too_far`, `unknown_object`, `unknown_port`, `unresolved`
 
 **Related names** [`cancel_docking`](nav.md#command-cancel_docking) · [`fly_to`](nav.md#command-fly_to) · [`get_dock_status`](nav.md#command-get_dock_status) · [`jump`](nav.md#command-jump) · [`list_dock_ports`](nav.md#command-list_dock_ports)
 
@@ -215,6 +253,14 @@ No arguments.
 **Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Partial result** `issued`, `pending`, `settled`, `ball_id`, `my_berth`, `berthed_ship`
+
+After the offer check, the action reads the current contract and occupied ship. Check settled separately from pending.
+
+**Inside `my_berth`** `host_id`, `ship_id`, `phase`
+
+**Inside `berthed_ship`** `ship_id`, `name`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_a_refuge`, `not_offered`
 
 ## Command fly_to
 
@@ -237,9 +283,13 @@ No arguments.
 
 `distance` — Zero requests a 500 metre gap.
 
-**Partial result** `issued`, `gap`, `current_distance`
+**Partial result** `issued`, `gap`, `current_distance`, `ball_id`, `point`, `dock_range`
+
+Object targets return a ball ID and can add a docking range. Coordinate targets use a point. Current distance is sampled at issue.
 
 **Possible game errors** `unknown_object`, `no_target`, `no_ship`, `navigation_unavailable`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`
 
 **Related names** [`approach`](nav.md#command-approach) · [`cast_plot`](nav.md#command-cast_plot) · [`deactivate_module`](combat.md#command-deactivate_module) · [`dock`](nav.md#command-dock) · [`get_flight_input`](nav.md#command-get_flight_input) · [`get_ship_state`](nav.md#command-get_ship_state) · [`jump`](nav.md#command-jump) · [`look_around`](nav.md#command-look_around) · [`set_flight_input`](nav.md#command-set_flight_input) · [`warp_to`](nav.md#command-warp_to)
 
@@ -257,7 +307,17 @@ No arguments.
 
 **Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
-**Partial result** `ball_id`, `access_range`, `my_berth`, `berth_unavailable`
+**Partial result** `ball_id`, `access_range`, `my_berth`, `berth_unavailable`, `item_id`, `offers`, `berthed_ship`
+
+The Refuge lookup adds the selected ball ID to the offer snapshot. Both the contract and occupied ship can be null.
+
+**Inside `my_berth`** `host_id`, `ship_id`, `phase`
+
+**Inside `berthed_ship`** `ship_id`, `name`
+
+**Inside `offers`** `berth`, `undock`, `board`, `swap_and_board`, `eject`, `launch`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_a_refuge`
 
 **Related names** [`berth`](nav.md#command-berth) · [`undock`](nav.md#command-undock)
 
@@ -288,9 +348,15 @@ No arguments.
 
 **Reads for `x`** [`get_ship_state`](nav.md#command-get_ship_state)
 
-**Partial result** `castable`, `reaches`, `walled`, `wall_mw`, `heat_limit_k`, `arrival`
+**Partial result** `castable`, `reaches`, `walled`, `wall_mw`, `heat_limit_k`, `arrival`, `limit`, `distance`, `draw`, `energy`, `charge_s`, `transit_s`, `landing_spread`, `cooldown_s`, `fuel_units`, `heat_k`, `spare_mw`, `fuel_kg`, `fuel_held_kg`, `fuel_short`, `no_generator`, `overcharge`, `overcharge_room`, `charge_need`, `charge_held`, `temperature_k`, `settle_left_s`, `wait_after_s`, `fuel_open_kg`, `fuel_travel_kg`, `fuel_kind`, `payload_kg`, `capacity_kg`, `over_capacity`, `target_id`, `what_if_lanterns`, `hop`, `why_not`
+
+The quote maps limits to reaches. Power, fuel and card fields depend on the available rules. A hop adds distance and direction. A refusal explanation can appear in why_not.
+
+**Inside `hop`** `distance`, `direction`
 
 **Possible game errors** `no_casting_vector`, `no_deploy_kit`, `not_the_kit`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `bad_direction`, `bad_target`, `no_target`, `too_close`
 
 **Related names** [`cast_abort`](nav.md#command-cast_abort) · [`list_cast_targets`](nav.md#command-list_cast_targets)
 
@@ -305,6 +371,20 @@ No arguments.
 **Return path** `plotted`, `charging`, `plot`, `phase`, `static`, `arrival`
 
 **Inside `arrival`** `outcome`, `where`, `solar_system_id`, `short`, `off_m`, `text`
+
+**Inside `plot`** `direction`, `turns_ship`, `circle_rad`, `quote`, `off_rad`, `aligned`
+
+**Inside `plot.quote`** `limit`, `castable`, `distance`, `draw`, `energy`, `charge_s`, `transit_s`, `landing_spread`, `arrival`, `cooldown_s`, `fuel_units`, `heat_k`, `reaches`, `walled`, `spare_mw`, `fuel_kg`, `fuel_held_kg`, `fuel_short`, `no_generator`, `overcharge`, `overcharge_room`, `charge_need`, `charge_held`, `temperature_k`, `wall_mw`, `heat_limit_k`, `settle_left_s`, `wait_after_s`, `fuel_open_kg`, `fuel_travel_kg`, `fuel_kind`, `payload_kg`, `capacity_kg`, `over_capacity`
+
+**Inside `phase`** `name`, `left_s`, `within_system`
+
+**Inside `static`** `static_id`, `destination`, `inside`, `ready`, `waiting`, `refused`, `quote`, `field`
+
+**Inside `static.waiting`** `cistern_share`, `ready_in_s`
+
+**Inside `static.quote`** `limit`, `castable`, `distance`, `draw`, `energy`, `charge_s`, `transit_s`, `landing_spread`, `arrival`, `cooldown_s`, `fuel_units`, `heat_k`, `reaches`, `walled`, `spare_mw`, `fuel_kg`, `fuel_held_kg`, `fuel_short`, `no_generator`, `overcharge`, `overcharge_room`, `charge_need`, `charge_held`, `temperature_k`, `wall_mw`, `heat_limit_k`, `settle_left_s`, `wait_after_s`, `fuel_open_kg`, `fuel_travel_kg`, `fuel_kind`, `payload_kg`, `capacity_kg`, `over_capacity`
+
+**Inside `static.field`** `centre`, `semi_axes_m`, `axes`, `cast_axis`, `hull_radius_m`, `distance`, `to_edge`
 
 **Related names** [`cast_commit`](nav.md#command-cast_commit) · [`fly_to`](nav.md#command-fly_to) · [`get_cast_quote`](nav.md#command-get_cast_quote) · [`get_ship_state`](nav.md#command-get_ship_state) · [`initiate_static_cast`](nav.md#command-initiate_static_cast) · [`jump`](nav.md#command-jump) · [`list_game_messages`](messages.md#command-list_game_messages)
 
@@ -329,9 +409,13 @@ No arguments.
 
 **Partial result** `objects`, `triangles`, `truncated`, `next_skip_triangles`, `reach`
 
-**Inside `objects[]`** `ball_id`, `type_name`, `spheres`, `boxes`, `faces`
+The wrapper adds reach and object type names. Use the continuation offset only when provided. Pieces and sent counts depend on geometry.
+
+**Inside `objects[]`** `ball_id`, `type_name`, `spheres`, `boxes`, `faces`, `pieces`, `pieces_sent`
 
 **Possible game errors** `unknown_object`, `no_ship`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`, `too_soon`
 
 **Related names** [`get_flight_input`](nav.md#command-get_flight_input) · [`list_collision_objects`](nav.md#command-list_collision_objects) · [`look_around`](nav.md#command-look_around)
 
@@ -363,6 +447,12 @@ No arguments.
 
 **Partial result** `docked`, `docking_mode`, `target_id`, `magnet`, `gap`, `tilt_degrees`, `approach`
 
+The dock read combines attachment with approach progress. Geometry can be absent while no port pair is held.
+
+**Inside `approach`** `state`, `gap`, `tilt_degrees`, `ended`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `no_ship`
+
 **Related names** [`approach`](nav.md#command-approach) · [`dock`](nav.md#command-dock) · [`get_ship_state`](nav.md#command-get_ship_state)
 
 ## Command get_flight_input
@@ -375,7 +465,17 @@ No arguments.
 
 **Partial result** `pitch`, `yaw`, `roll`, `vertical_strafe`, `horizontal_strafe`, `brake`, `throttle`, `assisted_flight`, `suppressed`, `forward`, `up`, `velocity`, `guided`
 
+The client samples current controls and guidance. The previous ending can outlive a flight. A session change can prevent the read entirely.
+
 **Inside `guided`** `flight`, `target`, `last_end`, `blocked_by`, `detours`, `ended_at`
+
+**Inside `guided.blocked_by`** `ball_id`, `type_name`, `distance`, `bearing`, `clearest`, `cause`
+
+**Inside `guided.ended_at`** `position`, `distance`, `dock_pair`, `short_of_gap`
+
+**Inside `guided.blocked_by.bearing`** `ahead`, `right`, `up`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `no_ship`, `session_changing`, `system_loading`
 
 **Related names** [`approach`](nav.md#command-approach) · [`dock`](nav.md#command-dock) · [`fly_to`](nav.md#command-fly_to) · [`get_direction`](nav.md#command-get_direction) · [`get_ship_state`](nav.md#command-get_ship_state) · [`jump`](nav.md#command-jump) · [`list_landmarks`](nav.md#command-list_landmarks) · [`look_around`](nav.md#command-look_around)
 
@@ -397,6 +497,8 @@ No arguments.
 
 **Return path** `range_ly`
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `unknown_system`
+
 **Related names** [`jump`](nav.md#command-jump)
 
 ## Command get_map_info
@@ -410,7 +512,15 @@ No arguments.
 
 `item_id` — Zero selects the system itself.
 
-**Partial result** `system_id`, `item_id`
+**Partial result** `system_id`, `item_id`, `title`, `type_name`, `description`, `header`, `body`, `celestials`
+
+The information panel provides header and body entries. A system lookup can add celestial rows.
+
+**Inside `header[]`** `caption`, `text`
+
+**Inside `body[]`** `caption`, `text`
+
+**Inside `celestials[]`** `item_id`, `kind`, `name`, `warpable`
 
 **Possible game errors** `unknown_system`, `no_info`
 
@@ -430,6 +540,14 @@ No arguments.
 
 **Partial result** `ball_id`, `mergeable`, `refusal`, `refusal_text`, `exterior_modules`, `section_count`, `module_count`, `shed_section_ids`, `root_changes`, `stats`
 
+The selected docked creation supplies the preview. A refusal can still leave comparative statistics.
+
+**Inside `exterior_modules`** `now`, `after`, `limit`
+
+**Inside `stats.*`** `now`, `after`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_docked`, `not_docked_with`, `several_docked`
+
 ## Command get_route
 
 `observe` scope · `read` effect · 10 s budget
@@ -437,6 +555,10 @@ No arguments.
 No arguments.
 
 **Return path** `autopilot_on`, `waypoints`, `jumps`, `route`
+
+**Inside `waypoints[]`** `solar_system_id`, `name`
+
+**Inside `route[]`** `solar_system_id`, `name`
 
 **Related names** [`clear_route`](nav.md#command-clear_route)
 
@@ -449,6 +571,8 @@ No arguments.
 No arguments.
 
 **Partial result** `in_space`, `berthed`, `berth_host_id`, `solar_system_id`, `ship_item_id`, `ball_id`, `type_id`, `type_name`, `ship_name`, `mode`, `mode_name`, `warp_phase`, `position`, `velocity`, `speed`, `max_speed`, `radius`, `speed_fraction`
+
+When the ship object is absent, all 13 motion and identity fields starting with ball_id can be null. Session identifiers and berth state are sampled separately.
 
 **Possible game errors** `no_character`, `navigation_unavailable`
 
@@ -467,6 +591,8 @@ No arguments.
 **Reads for `solar_system_id`** [`list_landmarks`](nav.md#command-list_landmarks)
 
 **Return path** `solar_system_id`, `solar_system_name`, `resource_potential`, `resource_label`, `composition`, `crude_umbra`, `crude_label`, `infestation_index`, `infestation_label`
+
+**Inside `composition[]`** `category`, `fraction`
 
 **Possible game errors** `unknown_system`
 
@@ -500,9 +626,13 @@ No arguments.
 
 **Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
-**Partial result** `issued`, `pending`, `ball_id`, `gate`, `from_solar_system_id`
+**Partial result** `issued`, `pending`, `ball_id`, `gate`, `from_solar_system_id`, `prompt_id`, `question`
+
+A newly detected prompt can add its ID and question. A pending reply leaves the destination system unconfirmed.
 
 **Possible game errors** `not_a_gate`, `too_far`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`, `no_ship`, `system_loading`, `unknown_object`, `unresolved`
 
 **Related names** [`answer_prompt`](prompts.md#command-answer_prompt) · [`get_deposit`](build.md#command-get_deposit) · [`get_ship_state`](nav.md#command-get_ship_state) · [`initiate_static_cast`](nav.md#command-initiate_static_cast)
 
@@ -522,6 +652,8 @@ No arguments.
 
 **Possible game errors** `no_jump_drive`, `same_system`, `too_far`
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`, `no_ship`, `system_loading`, `unknown_system`
+
 **Related names** [`get_jump_drive_range`](nav.md#command-get_jump_drive_range) · [`get_ship_state`](nav.md#command-get_ship_state) · [`jump`](nav.md#command-jump)
 
 ## Command jump_gate
@@ -539,6 +671,8 @@ No arguments.
 **Return path** `issued`, `pending`, `ball_id`, `jumped`, `solar_system_id`
 
 **Possible game errors** `too_far`, `not_jumped`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_a_gate`
 
 **Related names** [`jump`](nav.md#command-jump)
 
@@ -558,6 +692,14 @@ No arguments.
 
 **Partial result** `issued`, `pending`, `settled`, `ball_id`, `my_berth`, `berthed_ship`
 
+After the offer check, the action reads the current contract and occupied ship. Check settled separately from pending.
+
+**Inside `my_berth`** `host_id`, `ship_id`, `phase`
+
+**Inside `berthed_ship`** `ship_id`, `name`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_a_refuge`, `not_offered`
+
 **Related names** [`berth`](nav.md#command-berth)
 
 ## Command list_beacons
@@ -569,6 +711,10 @@ No arguments.
 No arguments.
 
 **Return path** `beacons`
+
+**Inside `beacons[]`** `beacon_id`, `type_id`, `type_name`, `channel`, `mine`, `distance`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `no_ship`
 
 ## Command list_cast_targets
 
@@ -582,6 +728,8 @@ No arguments.
 
 **Return path** `count`, `truncated`, `targets`
 
+**Inside `targets[]`** `target_id`, `kind`, `name`, `distance`
+
 ## Command list_collision_objects
 
 `observe` scope · `read` effect · 10 s budget
@@ -594,7 +742,11 @@ No arguments.
 
 **Return path** `reach`, `count`, `objects`
 
+**Inside `objects[]`** `ball_id`, `gap`, `radius`, `spheres`, `boxes`, `pieces`, `triangles`, `type_name`
+
 **Possible game errors** `no_ship`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`, `too_soon`
 
 **Related names** [`get_collision_shapes`](nav.md#command-get_collision_shapes)
 
@@ -612,7 +764,15 @@ No arguments.
 
 **Return path** `ball_id`, `lanes`
 
+**Inside `lanes[]`** `kind`, `ship_ports`, `target_ports`
+
+**Inside `lanes[].ship_ports[]`** `port`, `mark`, `facing`, `position`
+
+**Inside `lanes[].target_ports[]`** `port`, `mark`, `facing`, `position`
+
 **Possible game errors** `refused`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`, `no_ship`, `too_far`, `unknown_object`, `unresolved`
 
 **Related names** [`dock`](nav.md#command-dock)
 
@@ -633,7 +793,9 @@ No arguments.
 
 **Partial result** `here`, `known_systems`, `total_matching`, `systems`
 
-**Inside `systems[]`** `id`, `name`, `region`, `distance_ly`, `visited`, `stargate_jumps`
+The ranker counts matches before limiting the list. A multihop path can include intermediate system names.
+
+**Inside `systems[]`** `id`, `name`, `region`, `distance_ly`, `visited`, `stargate_jumps`, `via`
 
 **Inside `here`** `id`, `name`, `region`
 
@@ -656,6 +818,8 @@ No arguments.
 **Inside `landmarks[]`** `ball_id`, `kind`, `name`, `distance`, `position`
 
 **Possible game errors** `disconnected`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `system_loading`
 
 **Related names** [`jump`](nav.md#command-jump)
 
@@ -706,7 +870,7 @@ No arguments.
 
 **Return path** `total`, `ships`, `offset`, `truncated`, `objects`
 
-**Inside `objects[]`** `ball_id`, `item_id`, `type_id`, `type_name`, `group_name`, `name`, `distance`, `azimuth`, `elevation`, `lootable`
+**Inside `objects[]`** `ball_id`, `item_id`, `type_id`, `type_name`, `group_name`, `name`, `distance`, `azimuth`, `elevation`, `lootable`, `static`
 
 **Related names** [`initiate_static_cast`](nav.md#command-initiate_static_cast) · [`list_nearby`](nav.md#command-list_nearby) · [`loot`](cargo.md#command-loot)
 
@@ -724,7 +888,11 @@ No arguments.
 
 **Return path** `count`, `ships`
 
+**Inside `ships[]`** `ball_id`, `type_name`, `name`, `owner_id`, `owner_name`, `pilot_id`, `pilot_name`, `distance`, `speed`, `npc`, `iff`, `targeting_me`, `attacking_me`, `resolved`
+
 **Possible game errors** `disconnected`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `system_loading`
 
 **Related names** [`get_direction`](nav.md#command-get_direction) · [`jump`](nav.md#command-jump) · [`list_targets`](combat.md#command-list_targets)
 
@@ -742,6 +910,8 @@ No arguments.
 
 **Possible game errors** `disconnected`
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `system_loading`
+
 **Related names** [`get_map_info`](nav.md#command-get_map_info) · [`jump`](nav.md#command-jump) · [`warp_to`](nav.md#command-warp_to)
 
 ## Command list_visible_structures
@@ -755,6 +925,10 @@ No arguments.
 No arguments.
 
 **Return path** `structures`
+
+**Inside `structures[]`** `item_id`, `type_id`, `kind`, `name`, `channel`, `code`, `mine`, `distance`, `type_name`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `no_ship`
 
 **Related names** [`set_structure_transponder`](build.md#command-set_structure_transponder) · [`set_transponder_mode`](ship.md#command-set_transponder_mode) · [`warp_to_structure`](nav.md#command-warp_to_structure)
 
@@ -779,7 +953,11 @@ No arguments.
 
 **Return path** `reach`, `width`, `looks`
 
+**Inside `looks[]`** `name`, `ahead`, `right`, `up`, `direction`, `target`, `distance`, `ball_id`, `type_name`, `clear`
+
 **Possible game errors** `unknown_directions`, `no_ship`, `unknown_object`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`
 
 **Related names** [`get_direction`](nav.md#command-get_direction) · [`list_nearby`](nav.md#command-list_nearby)
 
@@ -799,6 +977,8 @@ No arguments.
 
 **Possible game errors** `nothing_to_merge`, `refused`
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_docked`, `not_docked_with`, `several_docked`
+
 **Related names** [`dock`](nav.md#command-dock) · [`get_merge_preview`](nav.md#command-get_merge_preview)
 
 ## Command remove_waypoint
@@ -810,6 +990,10 @@ No arguments.
 | `system` | `str` | Required | `or_id=true` |
 
 **Return path** `waypoints`
+
+**Inside `waypoints[]`** `solar_system_id`, `name`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `ambiguous_system`, `unknown_system`
 
 ## Command set_flight_input
 
@@ -828,7 +1012,19 @@ No arguments.
 
 **Partial result** `pitch`, `yaw`, `roll`, `vertical_strafe`, `horizontal_strafe`, `brake`, `throttle`, `assisted_flight`, `suppressed`, `forward`, `up`, `velocity`, `guided`
 
+The client samples current controls and guidance. The previous ending can outlive a flight. A session change can prevent the read entirely.
+
+**Inside `guided`** `flight`, `target`, `last_end`, `blocked_by`, `detours`, `ended_at`
+
+**Inside `guided.blocked_by`** `ball_id`, `type_name`, `distance`, `bearing`, `clearest`, `cause`
+
+**Inside `guided.ended_at`** `position`, `distance`, `dock_pair`, `short_of_gap`
+
+**Inside `guided.blocked_by.bearing`** `ahead`, `right`, `up`
+
 **Possible game errors** `assisted_flight`, `suppressed`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`, `no_ship`, `session_changing`, `system_loading`
 
 **Related names** [`approach`](nav.md#command-approach) · [`jump`](nav.md#command-jump) · [`set_flight_mode`](nav.md#command-set_flight_mode) · [`set_throttle`](nav.md#command-set_throttle)
 
@@ -858,7 +1054,11 @@ No arguments.
 
 **Return path** `issued`, `solar_system_id`, `jumps`, `route`, `ended_flight`
 
+**Inside `route[]`** `solar_system_id`, `name`
+
 **Possible game errors** `no_route`, `autopilot_off`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `ambiguous_system`, `docked`, `no_ship`, `unknown_system`
 
 **Related names** [`add_waypoint`](nav.md#command-add_waypoint) · [`approach`](nav.md#command-approach) · [`clear_route`](nav.md#command-clear_route) · [`fly_to`](nav.md#command-fly_to) · [`list_cast_targets`](nav.md#command-list_cast_targets)
 
@@ -876,6 +1076,8 @@ No arguments.
 
 **Possible game errors** `navigation_unavailable`, `commands_suppressed`, `throttle_not_applied`
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `no_character`
+
 ## Command stop
 
 `nav` scope · `act` effect · 10 s budget
@@ -885,6 +1087,8 @@ No arguments.
 No arguments.
 
 **Return path** `issued`, `pending`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`, `no_ship`
 
 **Related names** [`approach`](nav.md#command-approach) · [`get_ship_state`](nav.md#command-get_ship_state)
 
@@ -914,9 +1118,17 @@ No arguments.
 
 `ball_id` — Zero selects the current Refuge.
 
-**Partial result** `issued`, `pending`, `settled`, `ball_id`, `my_berth`, `berthed_ship`
+**Partial result** `issued`, `pending`, `settled`, `ball_id`, `my_berth`, `berthed_ship`, `max_speed`
+
+After the offer check, the action reads the current contract and occupied ship. Check settled separately from pending. The undock reply can also include speed.
+
+**Inside `my_berth`** `host_id`, `ship_id`, `phase`
+
+**Inside `berthed_ship`** `ship_id`, `name`
 
 **Possible game errors** `not_berthed`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_a_refuge`, `not_offered`
 
 **Related names** [`berth`](nav.md#command-berth) · [`get_ship_state`](nav.md#command-get_ship_state) · [`undock`](nav.md#command-undock)
 
@@ -937,6 +1149,8 @@ No arguments.
 
 **Possible game errors** `warping`
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `beyond_target`, `distance_not_offered`, `docked`, `no_ship`, `too_close`, `unknown_object`, `unresolved`
+
 **Related names** [`approach`](nav.md#command-approach) · [`get_ship_state`](nav.md#command-get_ship_state) · [`jump`](nav.md#command-jump)
 
 ## Command warp_to_beacon
@@ -954,6 +1168,8 @@ No arguments.
 **Return path** `issued`, `pending`, `beacon_id`
 
 **Possible game errors** `warping`, `unknown_beacon`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`, `no_ship`
 
 **Related names** [`get_ship_state`](nav.md#command-get_ship_state) · [`jump`](nav.md#command-jump)
 
@@ -978,6 +1194,8 @@ No arguments.
 
 **Possible game errors** `warping`, `no_target`, `unknown_structure`, `other_system`
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`, `no_ship`, `not_a_structure`, `too_close`, `unknown_object`, `unresolved`
+
 **Related names** [`approach`](nav.md#command-approach) · [`get_ship_state`](nav.md#command-get_ship_state) · [`jump`](nav.md#command-jump) · [`list_my_structures`](build.md#command-list_my_structures) · [`list_nearby`](nav.md#command-list_nearby) · [`list_visible_structures`](nav.md#command-list_visible_structures) · [`warp_to`](nav.md#command-warp_to)
 
 ## Event came_to_rest
@@ -985,6 +1203,8 @@ No arguments.
 `observe` scope · `read` effect
 
 Outside warp, speed dropped below 2 m/s after exceeding 20 m/s. This can also follow an impact.
+
+**Producer** The flight watcher samples ship, location and movement state at 0.25 s intervals.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -997,6 +1217,8 @@ Outside warp, speed dropped below 2 m/s after exceeding 20 m/s. This can also fo
 **Untrusted output paths** `/text`
 
 A reported landing includes an outcome and a separate location category. See [cast results](../docs/changes-3856649.md#cast-results) for units and unknowns.
+
+**Producer** The cast watcher uses a local sequence over up to ten reports. See [cast history](../docs/events.md#producer-coverage-and-cast-history).
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -1013,6 +1235,8 @@ A reported landing includes an outcome and a separate location category. See [ca
 
 Reports a fresh contact. A zero ball_id means the other object was unspecified.
 
+**Producer** The collision watcher advances through a local history of up to 50 contacts by sequence.
+
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
 | `intensity` | `float` | Required | — |
@@ -1023,6 +1247,8 @@ Reports a fresh contact. A zero ball_id means the other object was unspecified.
 `observe` scope · `read` effect
 
 The docked flag changed. A committed docking plan alone does not establish attachment.
+
+**Producer** The flight watcher samples ship, location and movement state at 0.25 s intervals.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -1035,6 +1261,8 @@ The docked flag changed. A committed docking plan alone does not establish attac
 
 A system transition completed. Invalidate old object IDs and take a new local snapshot.
 
+**Producer** The flight watcher samples ship, location and movement state at 0.25 s intervals.
+
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
 | `from_solar_system_id` | `int` | Required | — |
@@ -1046,6 +1274,8 @@ A system transition completed. Invalidate old object IDs and take a new local sn
 `observe` scope · `read` effect
 
 Reports resolved arrivals after the initial snapshot. Asteroids are excluded. A zero item_id can indicate a withheld identity.
+
+**Producer** The nearby watcher checks the current system and local object set at 0.5 s intervals.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -1064,6 +1294,8 @@ Reports resolved arrivals after the initial snapshot. Asteroids are excluded. A 
 
 An object left the tracked set. This does not establish destruction. Leaving a system can clear the set silently.
 
+**Producer** The nearby watcher checks the current system and local object set at 0.5 s intervals.
+
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
 | `ball_id` | `int` | Required | — |
@@ -1076,6 +1308,8 @@ An object left the tracked set. This does not establish destruction. Leaving a s
 
 The signed speed fraction stayed within 0.02 of the requested throttle for one second. A replacement target can prevent the event.
 
+**Producer** The watcher samples speed while armed. A throttle change can disarm it before the dwell completes.
+
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
 | `target` | `float` | Required | — |
@@ -1086,6 +1320,8 @@ The signed speed fraction stayed within 0.02 of the requested throttle for one s
 `observe` scope · `read` effect
 
 Follows actual warp entry. A cancelled alignment emits neither warp event. A zero target_id can mean there was no named object.
+
+**Producer** The flight watcher samples ship, location and movement state at 0.25 s intervals.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
@@ -1101,6 +1337,8 @@ Follows actual warp entry. A cancelled alignment emits neither warp event. A zer
 `observe` scope · `read` effect
 
 The ship left alignment and entered warp. A request or the start of alignment alone is insufficient.
+
+**Producer** The flight watcher samples ship, location and movement state at 0.25 s intervals.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|

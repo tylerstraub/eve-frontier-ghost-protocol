@@ -24,10 +24,11 @@ python3 examples/arguments.py
 python3 examples/observer.py
 python3 examples/decoding.py
 python3 examples/freshness.py
+python3 examples/unpaired.py
 git diff --check
 ```
 
-Keep the matching supplemental notes file in sync. In commands, key_sets lists direct return shapes, partial_keys lists possible fields, nested lists selected children by path, game_errors lists literal reasons and mentions links related commands. Use warning for compatibility issues. In events, summarize the trigger and any important exclusions in original language. Never fill missing fields from a guess.
+Keep the matching supplemental notes file in sync. In commands, key_sets lists direct return shapes, partial_keys lists possible fields, nested lists selected children by path, game_errors lists literal reasons and mentions links related commands. Use warning for compatibility issues. In events, summarize the trigger and any important exclusions in original language. Record producer evidence separately in `event_sources`. Null means the static review did not locate a producer. Never fill missing fields from a guess.
 
 The matching conditions file maps declared checks to situation names. Keep argument links limited to commands classified as reads, review zero values against the current annotations and rerun the decoder if its guide examples change.
 
@@ -38,3 +39,7 @@ The generator uses Python 3.10+ and the standard library. No game, downloads or 
 Read the [build identification guide](docs/builds.md). Add fingerprints and the reviewed baseline to `data/builds.json`. Set `current` only for a reviewed snapshot. Keep comparison-only builds distinct, even when their API modules match an earlier edition. Record companion observations independently. Update the build table, current links and examples, then verify from a clean checkout.
 
 For an approved edition, a maintainer creates an annotated `client-<build>` tag at the verified commit. Keep published tags fixed. Document corrections on main and use a new suffix such as `-r2` if another archived edition is warranted.
+
+For a result assembled by helpers, record the union in `partial_keys` and explain branch differences in `result_path`. Keep optional additions to a direct shape in `conditional_keys`. Validate each child against its parent in `nested`. Use `helper_errors` for candidate reasons from shared routines and `error_prefixes` for dynamically completed reasons. Review reachability before calling a reason specific to an operation. Rerun the template coverage check after changes.
+
+The unpaired example checks recorded synthetic arguments and outcome labels offline. Repeating actual companion tests requires isolation from real clients, pairing material and player data. Publish no raw errors, client output or private directories.

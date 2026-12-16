@@ -34,7 +34,7 @@ All command and event declarations are **static**. Examples use invented inputs.
 | `requires` | Declared condition labels. Absence does not promise the operation will succeed. |
 | `untrusted` | Paths to output that can include player-controlled data. A star indicates a collection element. |
 | `wallet_when` | The live definition has a conditional wallet requirement. Check the actual condition. |
-| `detached` | Client registration flag. Completion and disconnect semantics remain unverified. |
+| `detached` | The reply can wait separately for a player decision. See [detached replies](transport.md#detached-replies-and-event-ordering) for the static path and limits. |
 | Budget | Declared maximum duration in seconds. A timeout does not imply rollback. |
 
 **Keep IDs exact.** The client can serialize integers beyond ±9,007,199,254,740,991 as decimal strings. Integer arguments can accept decimal strings. Preserve received strings without round-tripping through a floating-point number.

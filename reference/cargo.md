@@ -14,7 +14,11 @@
 
 **Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
-**Partial result** `ball_id`
+**Partial result** `ball_id`, `item_id`, `online`, `in_reach`, `feral_data_held`, `feral_data_price`, `wallet`, `lenses_held`, `lens_price`, `eve_tokens`, `trade_protocols_held`
+
+The relay window reports holdings, prices and reach. The action returns a refreshed view. Compare holdings with a prior read.
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`, `no_ship`, `not_your_relay`
 
 **Related names** [`get_relay`](cargo.md#command-get_relay) · [`get_trader`](cargo.md#command-get_trader) · [`put_in_storage`](cargo.md#command-put_in_storage)
 
@@ -38,6 +42,8 @@
 
 **Possible game errors** `unknown_item`, `not_enough`, `not_bought`
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`, `no_ship`, `not_a_trader`, `too_far`
+
 **Related names** [`get_trader`](cargo.md#command-get_trader)
 
 ## Command buy_lenses
@@ -53,9 +59,13 @@
 
 **Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
-**Partial result** `ball_id`
+**Partial result** `ball_id`, `item_id`, `online`, `in_reach`, `feral_data_held`, `feral_data_price`, `wallet`, `lenses_held`, `lens_price`, `eve_tokens`, `trade_protocols_held`
+
+The relay window reports holdings, prices and reach. The action returns a refreshed view. Compare holdings with a prior read.
 
 **Possible game errors** `not_bought`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`, `no_ship`, `not_your_relay`
 
 **Related names** [`get_relay`](cargo.md#command-get_relay) · [`take_from_storage`](cargo.md#command-take_from_storage)
 
@@ -66,6 +76,10 @@
 No arguments.
 
 **Partial result** `point_id`, `point_type_id`, `services`, `fuel_types`
+
+Fuel choices are resolved to type IDs and names for the current docking point.
+
+**Inside `fuel_types[]`** `type_id`, `type_name`
 
 **Possible game errors** `not_docked`
 
@@ -83,7 +97,11 @@ No arguments.
 
 **Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
-**Partial result** `ball_id`, `online`, `in_reach`
+**Partial result** `ball_id`, `online`, `in_reach`, `item_id`, `feral_data_held`, `feral_data_price`, `wallet`, `lenses_held`, `lens_price`, `eve_tokens`, `trade_protocols_held`
+
+The relay window reports holdings, prices and reach.
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`, `no_ship`, `not_your_relay`
 
 **Related names** [`buy_lenses`](cargo.md#command-buy_lenses) · [`put_in_storage`](cargo.md#command-put_in_storage) · [`sell_feral_data`](cargo.md#command-sell_feral_data)
 
@@ -100,6 +118,12 @@ No arguments.
 **Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
 **Return path** `ball_id`, `access_range`, `distance`, `for_sale`, `wanted`, `wealth`
+
+**Inside `for_sale[]`** `item_id`, `type_id`, `quantity`, `price`, `type_name`
+
+**Inside `wanted[]`** `type_id`, `quantity`, `price`, `type_name`, `carried`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`, `no_ship`, `not_a_trader`, `too_far`
 
 ## Command jettison
 
@@ -124,6 +148,8 @@ No arguments.
 
 **Possible game errors** `unknown_item`, `not_jettisoned`
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`, `no_ship`, `refused`
+
 **Related names** [`loot`](cargo.md#command-loot) · [`stack_all`](cargo.md#command-stack_all)
 
 ## Command launch_item
@@ -145,6 +171,8 @@ No arguments.
 
 **Possible game errors** `unknown_item`, `not_launchable`, `needs_target`
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `no_ship`
+
 **Related names** [`deploy`](ship.md#command-deploy) · [`list_cast_targets`](nav.md#command-list_cast_targets) · [`list_nearby`](nav.md#command-list_nearby)
 
 ## Command list_cargo
@@ -158,6 +186,8 @@ No arguments.
 **Return path** `items`, `containers`
 
 **Inside `items[]`** `item_id`, `type_id`, `type_name`, `quantity`, `unit`, `volume`, `is_fuel`, `container_id`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `no_ship`
 
 **Related names** [`loot`](cargo.md#command-loot)
 
@@ -175,6 +205,10 @@ No arguments.
 
 **Return path** `ball_id`, `items`
 
+**Inside `items[]`** `item_id`, `type_id`, `type_name`, `quantity`, `unit`, `volume`, `is_fuel`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_lootable`, `too_far`, `unknown_object`
+
 **Related names** [`loot`](cargo.md#command-loot) · [`take_from_container`](cargo.md#command-take_from_container)
 
 ## Command list_dock_hold
@@ -186,6 +220,10 @@ No arguments.
 No arguments.
 
 **Return path** `items`
+
+**Inside `items[]`** `item_id`, `type_id`, `type_name`, `quantity`, `unit`, `volume`, `is_fuel`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `no_hold`
 
 **Related names** [`take_from_dock`](cargo.md#command-take_from_dock)
 
@@ -203,6 +241,10 @@ No arguments.
 
 **Return path** `ball_id`, `kind`, `items`
 
+**Inside `items[]`** `item_id`, `type_id`, `type_name`, `quantity`, `unit`, `volume`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_a_storage`
+
 ## Command loot
 
 `cargo` scope · `act` effect · 10 s budget
@@ -215,9 +257,19 @@ No arguments.
 
 **Reads for `ball_id`** [`list_nearby`](nav.md#command-list_nearby)
 
-**Partial result** `issued`, `ball_id`, `contents`, `taken`, `cargo_full`, `prompt_id`
+**Partial result** `issued`, `ball_id`, `contents`, `taken`, `cargo_full`, `prompt_id`, `pending`, `message`, `containers`
+
+Check the actual taken rows. A delayed transfer can add pending and message. A capacity problem or prompt can add container choices.
+
+**Inside `contents[]`** `type_id`, `type_name`, `quantity`
+
+**Inside `taken[]`** `type_id`, `type_name`, `quantity`
+
+**Inside `containers[]`** `container_id`, `name`, `capacity`, `used`, `free`, `dedicated`
 
 **Possible game errors** `unknown_object`, `not_lootable`, `too_far`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `cargo_full`, `docked`, `no_ship`
 
 **Related names** [`answer_prompt`](prompts.md#command-answer_prompt) · [`approach`](nav.md#command-approach) · [`list_cargo`](cargo.md#command-list_cargo)
 
@@ -239,7 +291,9 @@ No arguments.
 
 `quantity` — Zero selects the whole stack.
 
-**Partial result** `moved`, `item_id`, `container_id`, `container`, `quantity`
+**Partial result** `moved`, `item_id`, `container_id`, `container`, `quantity`, `from_item_id`, `left`
+
+A split can report the original stack and remaining quantity alongside the moved item.
 
 **Possible game errors** `unknown_item`, `unknown_container`, `already_there`, `bad_quantity`, `does_not_fit`
 
@@ -267,6 +321,8 @@ No arguments.
 
 **Possible game errors** `unknown_item`, `refused`, `not_stored`
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_a_storage`
+
 **Related names** [`list_game_messages`](messages.md#command-list_game_messages)
 
 ## Command refuel_at_dock
@@ -287,6 +343,8 @@ No arguments.
 **Return path** `issued`, `pending`, `type_id`, `fuel`, `fuel_capacity`
 
 **Possible game errors** `not_docked`, `no_refueling`, `wrong_fuel`, `tank_full`, `not_refuelled`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `dock_revoked`, `not_settled`
 
 **Related names** [`berth`](nav.md#command-berth) · [`dock`](nav.md#command-dock)
 
@@ -323,6 +381,8 @@ No arguments.
 
 **Possible game errors** `not_enough`, `not_sold`
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`, `no_ship`, `not_your_relay`
+
 **Related names** [`get_relay`](cargo.md#command-get_relay)
 
 ## Command sell_to_trader
@@ -344,6 +404,8 @@ No arguments.
 **Return path** `issued`, `pending`, `type_id`, `sold`
 
 **Possible game errors** `not_wanted`, `not_enough`, `not_sold`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`, `no_ship`, `not_a_trader`, `too_far`
 
 **Related names** [`get_trader`](cargo.md#command-get_trader)
 
@@ -382,6 +444,10 @@ No arguments.
 
 **Return path** `issued`, `pending`, `stacks_before`, `stacks_after`, `still_split`
 
+**Inside `still_split[]`** `type_id`, `stacks`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_a_storage`
+
 **Related names** [`loot`](cargo.md#command-loot)
 
 ## Command take
@@ -399,6 +465,8 @@ No arguments.
 **Return path** `issued`, `pending`, `ball_id`, `type_name`
 
 **Possible game errors** `unknown_object`, `not_takeable`, `too_far`, `too_hot`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`, `no_ship`
 
 **Related names** [`list_cargo`](cargo.md#command-list_cargo) · [`list_prompts`](prompts.md#command-list_prompts) · [`loot`](cargo.md#command-loot) · [`start_mining`](mining.md#command-start_mining)
 
@@ -420,9 +488,15 @@ No arguments.
 
 `quantity` — Zero takes the entire stack. For kg stacks a positive amount can be fractional. Counted items require whole units.
 
-**Partial result** `issued`, `pending`, `ball_id`, `taken`
+**Partial result** `issued`, `pending`, `ball_id`, `taken`, `message`
+
+The reply compares cargo before and after transfer. A delayed result can add a message. Use the stack unit when interpreting fractional quantities.
+
+**Inside `taken[]`** `type_id`, `type_name`, `quantity`
 
 **Possible game errors** `unknown_item`, `bad_quantity`, `does_not_fit`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `cargo_full`, `not_lootable`, `too_far`, `unknown_object`
 
 **Related names** [`list_cargo`](cargo.md#command-list_cargo) · [`loot`](cargo.md#command-loot)
 
@@ -443,6 +517,8 @@ No arguments.
 **Return path** `issued`, `pending`
 
 **Possible game errors** `unknown_item`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `no_hold`
 
 **Related names** [`dock`](nav.md#command-dock)
 
@@ -470,5 +546,7 @@ No arguments.
 **Return path** `issued`, `pending`, `ball_id`, `type_id`, `quantity`, `in_cargo`
 
 **Possible game errors** `no_stack`, `unknown_item`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_a_storage`
 
 **Related names** [`list_storage`](cargo.md#command-list_storage)

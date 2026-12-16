@@ -20,7 +20,11 @@
 
 **Partial result** `outcome`, `name`, `start_mode`
 
+The confirmation wait can return a name and outcome alone on decline or expiry. The creation branch adds start_mode.
+
 **Possible game errors** `invalid_name`, `cannot_create`, `unknown_start`, `unknown_region`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `character_changed`, `disconnected`, `ghost_client`, `not_logged_in`, `refused`
 
 **Related names** [`list_ghost_starts`](ghosts.md#command-list_ghost_starts)
 
@@ -31,5 +35,11 @@
 No arguments.
 
 **Return path** `can_create`, `why_not`, `starts`, `regions`, `ghosts`, `max_ghosts`, `created_today`, `max_created_per_day`
+
+**Inside `starts[]`** `start_mode`, `name`, `description`
+
+**Inside `regions[]`** `group_id`, `name`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `disconnected`, `ghost_client`, `not_logged_in`, `refused`
 
 **Related names** [`create_ghost`](ghosts.md#command-create_ghost)

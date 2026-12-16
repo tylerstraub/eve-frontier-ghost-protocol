@@ -13,6 +13,8 @@
 
 **Partial result** `balance`, `eve_tokens`, `lux_per_eve_token`
 
+The command reads the wallet after exchange. These balances describe the wallet as a whole.
+
 **Possible game errors** `unknown_currency`, `bad_amount`, `busy`, `not_exchanged`
 
 **Related names** [`get_wallet`](wallet.md#command-get_wallet)
@@ -36,6 +38,12 @@ No arguments.
 `group_id` — Zero includes all groups.
 
 **Partial result** `group`, `income`, `expenses`, `income_segments`, `expense_segments`
+
+The overview groups income and expense segments separately. Each segment can identify another group.
+
+**Inside `income_segments[]`** `name`, `amount`, `share`, `group_id`
+
+**Inside `expense_segments[]`** `name`, `amount`, `share`, `group_id`
 
 ## Command give_money
 
@@ -80,6 +88,8 @@ No arguments.
 
 **Return path** `view`, `shares`
 
+**Inside `shares[]`** `owner_id`, `owner_name`, `tribe_id`, `tribe_name`, `shares`
+
 **Possible game errors** `unknown_view`
 
 ## Command list_wallet_transactions
@@ -96,3 +106,5 @@ No arguments.
 `months_ago` — Zero uses a rolling 30-day window. Positive values select previous calendar months.
 
 **Return path** `transactions`, `total`
+
+**Inside `transactions[]`** `date`, `type`, `amount`, `balance`, `description`, `note`

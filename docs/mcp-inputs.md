@@ -2,7 +2,7 @@
 
 [Tool layouts](mcp.md) · [Machine-readable input schemas](../data/3856649-mcp.json) · [Game command directory](../reference/README.md)
 
-**Observed unpaired · Stillness 3856649 · December 16, 2026.** The bundled Windows companion ran in an isolated prefix using the Wine runtime from Proton Experimental 11.0 (20261209). These are the inputs advertised by `tools/list`. No tool was invoked. Required fields and limits below describe the advertised schema. Actual runtime validation and game results remain open.
+**Observed unpaired · Stillness 3856649 · December 16, 2026.** The bundled Windows companion ran in an isolated prefix using the Wine runtime from Proton Experimental 11.0 (20261209). These are the inputs advertised by `tools/list`. Required fields and limits below describe the advertised schema. Separate [unpaired tool tests](#unpaired-tool-tests) checked local validation. No game was reachable.
 
 ## Three version numbers
 
@@ -56,6 +56,18 @@ These fictional examples show only the tool arguments. They omit the surrounding
 ```
 
 The last example illustrates nesting. A state read does not cause an arrival. See [wait timing](mcp.md#waits-have-boundaries) before interpreting a timeout. Neither form of `params` declares individual game arguments, so validate those separately against the selected command. Approval hints alone cannot enforce a [read-only policy](permissions.md).
+
+## Unpaired tool tests
+
+On December 16, 2026 we sent the [19 distinct synthetic cases](../data/3856649-unpaired.json) to the bundled 3856649 executable in ordinary and explicit `--meta` modes. Both used protocol date `2025-06-18`, an isolated Linux network namespace and a disposable Wine prefix with no game. Responses to concurrent requests came back out of order. Match each response by ID. Both modes returned the same classification for each case.
+
+| Per mode | Observation |
+| --- | --- |
+| 10 invalid inputs | `invalid_params` for cases including absent or mistyped names, an extra search property, empty events, array params, an incorrect nested name and timeout values of −1, 0 and 600.01. |
+| 8 requests reached discovery | `no_client` for cases including a ship read, waits of 0.25 and 600 seconds, a nested ship read and an empty name in `describe_command`. Reaching discovery does not establish downstream validity or actual wait duration. |
+| 1 selection query | `use_character` with empty arguments returned an empty character list, null current selection and false pinned flag. The dataset calls this `empty_selection`. |
+
+Inspect `result.isError` even on a successful JSON-RPC exchange. In the error cases the first text content block held a JSON object containing `message` and `data.code`. A `no_client` detail can contain a registry directory and character selection. Keep those private. The [offline checker](../examples/unpaired.py) compares only the synthetic inputs and outcome labels against the advertised schemas.
 
 ## Recheck on another build
 

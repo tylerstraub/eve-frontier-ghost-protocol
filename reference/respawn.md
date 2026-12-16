@@ -10,6 +10,10 @@ No arguments.
 
 **Return path** `phase`, `death`, `locations`
 
+**Inside `death`** `title`, `died_at`, `solar_system_name`, `cause`
+
+**Inside `locations[]`** `solar_system_id`, `solar_system_name`, `title`, `method`, `spawn_index`, `method_index`, `available`, `ship_type_id`
+
 **Related names** [`respawn_at`](respawn.md#command-respawn_at) · [`sever_connection`](respawn.md#command-sever_connection)
 
 ## Command respawn_at
@@ -58,6 +62,8 @@ No arguments.
 
 A loss screen appeared. Read get_respawn_state to distinguish this stage from selection of a new location.
 
+**Producer** The respawn watcher checks the death screen and location choices at 0.5 s intervals.
+
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
 | `title` | `str` | Required | — |
@@ -69,6 +75,8 @@ A loss screen appeared. Read get_respawn_state to distinguish this stage from se
 `observe` scope · `read` effect
 
 The location picker opened. The player has not necessarily selected a destination.
+
+**Producer** The respawn watcher checks the death screen and location choices at 0.5 s intervals.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|
