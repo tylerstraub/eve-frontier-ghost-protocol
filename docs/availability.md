@@ -22,6 +22,8 @@ For example, [list_nearby](../reference/nav.md#command-list_nearby) requires `SP
 
 The [condition index](../reference/conditions.md) maps all 51 declared checks back to their 207 commands. The condition names in capitals are reference labels. The situation keys are the expected response spelling. The same reason can have different causes, so match the row and its conditions together.
 
+For [deploy](../reference/ship.md#command-deploy), a matching ability can still be on `cooldown` or report `empty`. Check the reason actually returned. Several providers with different failures can yield `none_ready`.
+
 ### Worked example
 
 The following fictional excerpt illustrates one possible transition.

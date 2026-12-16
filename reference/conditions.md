@@ -48,7 +48,7 @@ A death screen is present.
 
 A fitted module with a usable deployment ability exists.
 
-**Situation** `module:deploy` · **Possible reasons** `no_module`, `empty`, `none_ready`
+**Situation** `module:deploy` · **Possible reasons** `no_module`, `empty`, `cooldown`, `none_ready`
 
 **Commands (1)** [`deploy`](ship.md#command-deploy)
 

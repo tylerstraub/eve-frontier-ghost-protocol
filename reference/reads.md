@@ -28,7 +28,7 @@ Build 3856649 · Static · [Worked examples and limits](../docs/lookups.md)
 | [`get_guidance`](objectives.md#command-get_guidance) | observe | — | — | — |
 | [`get_jump_drive_range`](nav.md#command-get_jump_drive_range) | observe | — | `SPACE` | Shared helper · `unknown_system` |
 | [`get_keeper_message`](keeper.md#command-get_keeper_message) | observe | — | — | — |
-| [`get_map_info`](nav.md#command-get_map_info) | observe | — | — | `unknown_system`, `no_info` |
+| [`get_map_info`](nav.md#command-get_map_info) | observe | — | — | `unknown_system`, `no_info`<br>Shared helper · `ambiguous_system` |
 | [`get_merge_preview`](nav.md#command-get_merge_preview) | observe | — | `SPACE` | Shared helper · `not_docked`, `not_docked_with`, `several_docked` |
 | [`get_render_off`](api.md#command-get_render_off) | observe | — | — | — |
 | [`get_respawn_state`](respawn.md#command-get_respawn_state) | observe | — | — | — |

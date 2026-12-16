@@ -243,7 +243,8 @@
     "answer_prompt": {
       "game_errors": [
         "no_prompt",
-        "unknown_option"
+        "unknown_option",
+        "not_allowed"
       ],
       "key_sets": [
         [
@@ -487,7 +488,11 @@
       "mentions": [
         "store_shell_in_nest"
       ],
-      "warning": "The Cycle 8 implementation routes to a refusal with NotOffered. Do not assume a successful result."
+      "warning": "The Cycle 8 implementation routes to a refusal with NotOffered. Do not assume a successful result.",
+      "helper_errors": [
+        "not_your_nest",
+        "refused"
+      ]
     },
     "berth": {
       "game_errors": [
@@ -885,7 +890,12 @@
         "not_buildable",
         "too_far",
         "unknown_type"
-      ]
+      ],
+      "nested": {
+        "details": [
+          "reserve_radius"
+        ]
+      }
     },
     "clear_lines": {
       "key_sets": [
@@ -1071,6 +1081,10 @@
           "memory_id",
           "title",
           "depth"
+        ],
+        "woven[].depth[]": [
+          "depth",
+          "skill"
         ]
       },
       "helper_errors": [
@@ -1285,7 +1299,10 @@
         "crown_cooldown_seconds"
       ],
       "warning": "The Cycle 8 help describes this action as unavailable. The shared helper fields below do not imply success.",
-      "result_path": "The progression check summarizes a fresh character sheet. Memory fields here are counts. Read the character sheet for individual records."
+      "result_path": "The progression check summarizes a fresh character sheet. Memory fields here are counts. Read the character sheet for individual records.",
+      "helper_errors": [
+        "not_in_game"
+      ]
     },
     "delete_memory": {
       "game_errors": [
@@ -1423,7 +1440,17 @@
         "no_ship",
         "not_a_builder",
         "nothing_made"
-      ]
+      ],
+      "nested": {
+        "pose": [
+          "item_connector",
+          "rotation"
+        ],
+        "section": [
+          "type_id",
+          "type_name"
+        ]
+      }
     },
     "deploy": {
       "game_errors": [
@@ -1444,7 +1471,15 @@
       "helper_errors": [
         "no_ability",
         "unknown_module"
-      ]
+      ],
+      "nested": {
+        "deployed": [
+          "ball_id",
+          "item_id",
+          "type_id",
+          "type_name"
+        ]
+      }
     },
     "deposit_fuel": {
       "game_errors": [
@@ -1960,7 +1995,18 @@
       ],
       "mentions": [
         "warp_to"
-      ]
+      ],
+      "nested": {
+        "sent": [
+          "ball_id",
+          "char_id",
+          "char_name",
+          "label",
+          "name",
+          "solar_system_id",
+          "time"
+        ]
+      }
     },
     "fly_to": {
       "game_errors": [
@@ -2098,6 +2144,11 @@
           "swap_and_board",
           "eject",
           "launch"
+        ],
+        "berth_unavailable": [
+          "message",
+          "reason",
+          "seconds_left"
         ]
       },
       "helper_errors": [
@@ -2513,6 +2564,11 @@
           "required",
           "deposited",
           "remaining"
+        ],
+        "inventories[].holds[]": [
+          "quantity",
+          "type_id",
+          "type_name"
         ]
       }
     },
@@ -2821,7 +2877,10 @@
           "name",
           "warpable"
         ]
-      }
+      },
+      "helper_errors": [
+        "ambiguous_system"
+      ]
     },
     "get_merge_preview": {
       "partial_keys": [
@@ -3664,7 +3723,13 @@
         "no_ship",
         "not_a_builder",
         "nothing_made"
-      ]
+      ],
+      "nested": {
+        "section": [
+          "type_id",
+          "type_name"
+        ]
+      }
     },
     "jump": {
       "game_errors": [
@@ -3920,6 +3985,11 @@
           "commands",
           "args",
           "reason"
+        ],
+        "modules[].abilities[].args": [
+          "module_id",
+          "on",
+          "online"
         ]
       },
       "mentions": [
@@ -4005,6 +4075,14 @@
           "volume",
           "is_fuel",
           "container_id"
+        ],
+        "containers[]": [
+          "capacity",
+          "container_id",
+          "dedicated",
+          "free",
+          "name",
+          "used"
         ]
       },
       "mentions": [
@@ -4206,6 +4284,10 @@
         "ports[].fits[]": [
           "item_connector",
           "rotation"
+        ],
+        "section": [
+          "type_id",
+          "type_name"
         ]
       }
     },
@@ -4656,7 +4738,8 @@
           "type_id",
           "distance",
           "out_of_range",
-          "type_name"
+          "type_name",
+          "position"
         ]
       }
     },
@@ -4787,7 +4870,9 @@
           "name",
           "owner_id",
           "owner_name",
-          "distance"
+          "distance",
+          "emptied",
+          "static"
         ]
       },
       "mentions": [
@@ -5333,7 +5418,8 @@
           "amount",
           "balance",
           "description",
-          "note"
+          "note",
+          "_when"
         ]
       }
     },
@@ -5673,9 +5759,11 @@
         "container",
         "quantity",
         "from_item_id",
-        "left"
+        "left",
+        "pending",
+        "message"
       ],
-      "result_path": "A split can report the original stack and remaining quantity alongside the moved item."
+      "result_path": "A split can report the original stack and remaining quantity alongside the moved item. If the move has not settled, the reply can add pending and message. Check cargo again before considering a retry."
     },
     "notify_player": {
       "key_sets": [
@@ -5719,7 +5807,33 @@
       "helper_errors": [
         "no_ship",
         "unknown_module"
-      ]
+      ],
+      "nested": {
+        "job": [
+          "consumed",
+          "job_id",
+          "makes",
+          "paused_by",
+          "recipe",
+          "recipe_id",
+          "runs",
+          "runs_done",
+          "runs_produced",
+          "seconds_left",
+          "started_by_you",
+          "state"
+        ],
+        "job.consumed[]": [
+          "quantity",
+          "type_id",
+          "type_name"
+        ],
+        "job.makes[]": [
+          "quantity",
+          "type_id",
+          "type_name"
+        ]
+      }
     },
     "plan_section": {
       "game_errors": [
@@ -5828,8 +5942,10 @@
       },
       "helper_errors": [
         "bad_transaction",
+        "blockchain_off",
         "chain_reply",
-        "too_many_changes"
+        "too_many_changes",
+        "wallet_refused"
       ],
       "error_prefixes": [
         "chain_"
@@ -5917,7 +6033,13 @@
         "digest",
         "succeeded"
       ],
-      "result_path": "The execution result is augmented with identifiers found among created objects. Verify success before using either identifier."
+      "result_path": "The execution result is augmented with identifiers found among created objects. Verify success before using either identifier.",
+      "helper_errors": [
+        "blockchain_off",
+        "chain_reply",
+        "too_many_changes",
+        "wallet_refused"
+      ]
     },
     "put_in_storage": {
       "game_errors": [
@@ -6187,7 +6309,11 @@
       }
     },
     "rename_shell": {
-      "warning": "The Cycle 8 implementation routes to a refusal with NotOffered. Do not assume a successful result."
+      "warning": "The Cycle 8 implementation routes to a refusal with NotOffered. Do not assume a successful result.",
+      "helper_errors": [
+        "not_your_nest",
+        "refused"
+      ]
     },
     "rename_ship": {
       "game_errors": [
@@ -6370,10 +6496,40 @@
       "helper_errors": [
         "no_ship",
         "unknown_module"
-      ]
+      ],
+      "nested": {
+        "job": [
+          "consumed",
+          "job_id",
+          "makes",
+          "paused_by",
+          "recipe",
+          "recipe_id",
+          "runs",
+          "runs_done",
+          "runs_produced",
+          "seconds_left",
+          "started_by_you",
+          "state"
+        ],
+        "job.consumed[]": [
+          "quantity",
+          "type_id",
+          "type_name"
+        ],
+        "job.makes[]": [
+          "quantity",
+          "type_id",
+          "type_name"
+        ]
+      }
     },
     "sedate_shell": {
-      "warning": "The Cycle 8 implementation routes to a refusal with NotOffered. Do not assume a successful result."
+      "warning": "The Cycle 8 implementation routes to a refusal with NotOffered. Do not assume a successful result.",
+      "helper_errors": [
+        "not_your_nest",
+        "refused"
+      ]
     },
     "select_industry_module": {
       "game_errors": [
@@ -6813,10 +6969,12 @@
       ],
       "result_path": "Transaction success and the later structure read have separate flags. Indexing can lag execution.",
       "helper_errors": [
+        "blockchain_off",
         "chain_reply",
         "no_chain_character",
         "not_on_chain",
-        "too_many_changes"
+        "too_many_changes",
+        "wallet_refused"
       ],
       "error_prefixes": [
         "chain_"
@@ -6887,7 +7045,29 @@
       ],
       "helper_errors": [
         "no_character"
-      ]
+      ],
+      "nested": {
+        "state": [
+          "ball_id",
+          "berth_host_id",
+          "berthed",
+          "in_space",
+          "max_speed",
+          "mode",
+          "mode_name",
+          "position",
+          "radius",
+          "ship_item_id",
+          "ship_name",
+          "solar_system_id",
+          "speed",
+          "speed_fraction",
+          "type_id",
+          "type_name",
+          "velocity",
+          "warp_phase"
+        ]
+      }
     },
     "set_transponder_mode": {
       "game_errors": [
@@ -7022,6 +7202,17 @@
         "properties[]": [
           "name",
           "value"
+        ],
+        "memories[]": [
+          "date",
+          "depth",
+          "description",
+          "memory_id",
+          "title"
+        ],
+        "memories[].depth[]": [
+          "depth",
+          "skill"
         ]
       },
       "helper_errors": [
@@ -7265,7 +7456,33 @@
       "helper_errors": [
         "no_ship",
         "unknown_module"
-      ]
+      ],
+      "nested": {
+        "job": [
+          "consumed",
+          "job_id",
+          "makes",
+          "paused_by",
+          "recipe",
+          "recipe_id",
+          "runs",
+          "runs_done",
+          "runs_produced",
+          "seconds_left",
+          "started_by_you",
+          "state"
+        ],
+        "job.consumed[]": [
+          "quantity",
+          "type_id",
+          "type_name"
+        ],
+        "job.makes[]": [
+          "quantity",
+          "type_id",
+          "type_name"
+        ]
+      }
     },
     "stop_mining": {
       "game_errors": [
@@ -7489,7 +7706,11 @@
         "activate_shell",
         "store_shell_in_nest"
       ],
-      "warning": "The Cycle 8 implementation routes to a refusal with NotOffered. Do not assume a successful result."
+      "warning": "The Cycle 8 implementation routes to a refusal with NotOffered. Do not assume a successful result.",
+      "helper_errors": [
+        "not_your_nest",
+        "refused"
+      ]
     },
     "uncrown_shell": {
       "partial_keys": [
@@ -7732,9 +7953,12 @@
         ]
       ],
       "helper_errors": [
+        "beyond_target",
+        "distance_not_offered",
         "docked",
         "no_ship",
-        "not_in_fleet"
+        "not_in_fleet",
+        "too_close"
       ]
     },
     "warp_to": {
@@ -7801,6 +8025,7 @@
         "approach"
       ],
       "helper_errors": [
+        "distance_not_offered",
         "docked",
         "no_ship",
         "not_in_fleet",

@@ -42,6 +42,7 @@
       "reasons": [
         "no_module",
         "empty",
+        "cooldown",
         "none_ready"
       ],
       "meaning": "A fitted module with a usable deployment ability exists."

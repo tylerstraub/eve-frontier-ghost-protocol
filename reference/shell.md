@@ -66,6 +66,8 @@ The progression check summarizes a fresh character sheet. Memory fields here are
 
 **Compatibility** The Cycle 8 implementation routes to a refusal with NotOffered. Do not assume a successful result.
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_your_nest`, `refused`
+
 **Related names** [`store_shell_in_nest`](shell.md#command-store_shell_in_nest)
 
 ## Command create_crown
@@ -83,6 +85,8 @@ The progression check summarizes a fresh character sheet. Memory fields here are
 The progression summary adds the newly detected cargo item ID, possibly null, and selected memories matched against the earlier bank.
 
 **Inside `woven[]`** `memory_id`, `title`, `depth`
+
+**Inside `woven[].depth[]`** `depth`, `skill`
 
 **[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_in_game`
 
@@ -131,6 +135,8 @@ No arguments.
 **Partial result** `issued`, `pending`, `settled`, `incarnation`, `crown`, `raiment`, `memories`, `character_memories`, `crown_cooldown_seconds`
 
 The progression check summarizes a fresh character sheet. Memory fields here are counts. Read the character sheet for individual records.
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_in_game`
 
 ## Command delete_memory
 
@@ -303,6 +309,8 @@ The nest read adds the module ID to a flat snapshot. The active shell and roster
 
 **Compatibility** The Cycle 8 implementation routes to a refusal with NotOffered. Do not assume a successful result.
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_your_nest`, `refused`
+
 ## Command sedate_shell
 
 `character` scope · `act` effect · 10 s budget
@@ -321,6 +329,8 @@ The nest read adds the module ID to a flat snapshot. The active shell and roster
 **Reads for `item_id`** [`list_nest`](shell.md#command-list_nest)
 
 **Compatibility** The Cycle 8 implementation routes to a refusal with NotOffered. Do not assume a successful result.
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_your_nest`, `refused`
 
 ## Command store_shell_in_nest
 
@@ -369,6 +379,8 @@ The action places the refreshed snapshot under nest. Check settled separately fr
 **Reads for `item_id`** [`list_nest`](shell.md#command-list_nest)
 
 **Compatibility** The Cycle 8 implementation routes to a refusal with NotOffered. Do not assume a successful result.
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_your_nest`, `refused`
 
 **Related names** [`activate_shell`](shell.md#command-activate_shell) · [`store_shell_in_nest`](shell.md#command-store_shell_in_nest)
 

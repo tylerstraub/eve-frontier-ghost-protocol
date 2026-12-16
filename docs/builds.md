@@ -32,7 +32,7 @@ The `client-3856649` tag preserves the initial edition. Later corrections on mai
 | Question | Evidence still needed |
 | --- | --- |
 | How does visibility vary across pilots? | One observer saw 295 commands and 44 events. Compare visibility, scopes and availability across sessions. Record feature flags and game state where known. |
-| Which result fields are present in practice? | [Result notes](results.md) trace 108 merged or conditional results and 314 nested paths across the reference. Of the 108 commands, 30 declare read under observe, 64 declare act and 14 declare value. Compare success, pending and refusal branches with observed keys. A missing key differs from a null value. |
+| Which result fields are present in practice? | [Result notes](results.md) trace 108 merged or conditional results and 338 nested paths across the reference. Of the 108 commands, 30 declare read under observe, 64 declare act and 14 declare value. Compare success, pending and refusal branches with observed keys. A missing key differs from a null value. |
 | Does a landing report belong to the current cast? | Compare event timing with status across a system change and reconnect. The payload has no cast ID. The [landing categories](changes-3856649.md#cast-results) describe outcomes without identifying the cast. |
 | Which MCP behaviors remain open? | One paired character returned eight tools, read results and a passive timeout. Event delivery, reconnects and multi-character routing need separate evidence. |
 | What changed outside the API? | Cockpit behavior is based on [patch notes](changes-3856649.md). Current [settings](start.md) and [fleet and Chista](companion.md) code paths have static coverage. Runtime behavior remains open. |

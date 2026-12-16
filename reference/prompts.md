@@ -17,7 +17,7 @@
 
 **Return path** `issued`, `pending`, `prompt_id`, `option`
 
-**Possible game errors** `no_prompt`, `unknown_option`
+**Possible game errors** `no_prompt`, `unknown_option`, `not_allowed`
 
 **Related names** [`jump`](nav.md#command-jump) · [`list_prompts`](prompts.md#command-list_prompts)
 

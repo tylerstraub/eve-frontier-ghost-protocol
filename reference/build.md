@@ -66,6 +66,8 @@ A newly visible construction site can add a materials list. Check the assigned b
 
 **Return path** `ok`, `type_id`, `reason`, `warning`, `details`
 
+**Inside `details`** `reserve_radius`
+
 **[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`, `no_ship`, `not_buildable`, `too_far`, `unknown_type`
 
 **Related names** [`build_structure`](build.md#command-build_structure) · [`list_build_options`](build.md#command-list_build_options)
@@ -181,6 +183,8 @@ The reply echoes the requested metadata. Check settled and read back details bef
 **Inside `inventories[]`** `inventory_id`, `name`, `holds`
 
 **Inside `items[]`** `type_id`, `type_name`, `required`, `deposited`, `remaining`
+
+**Inside `inventories[].holds[]`** `quantity`, `type_id`, `type_name`
 
 **[Shared helper reasons](../docs/results.md#refusal-evidence)** `no_deposit_window`
 

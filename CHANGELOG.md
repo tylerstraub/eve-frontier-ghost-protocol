@@ -1,5 +1,9 @@
 # Change history
 
+## 2026-12-16 · Stillness 3856649 result and refusal review
+
+Added 120 nested field entries across 19 commands, including job progress, cargo containers and throttle state. Documented pending container moves, prompt policy refusals, deployment cooldown and additional shared helper reasons. The [decoder guide](docs/results.md#how-to-read-the-field-counts) explains the counts and limits. This static supplement leaves the tagged edition, client declarations and live sample unchanged.
+
 ## 2026-12-16 · Live observer on Stillness 3856649
 
 Compared the [visible catalog and eight read results](docs/observer-3856649.md) with the static index. Recorded compact MCP discovery and a passive timeout. No action or event delivery was tested.

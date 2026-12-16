@@ -215,6 +215,8 @@ The action merges its progress flags with a fresh fleet structure. Check settled
 
 **Return path** `issued`, `pending`, `kind`, `sent`
 
+**Inside `sent`** `ball_id`, `char_id`, `char_name`, `label`, `name`, `solar_system_id`, `time`
+
 **Possible game errors** `unknown_broadcast`, `needs_target`, `needs_system`, `too_soon`, `not_sent`
 
 **Related names** [`warp_to`](nav.md#command-warp_to)
@@ -594,7 +596,7 @@ The action merges its progress flags with a fresh fleet structure. Check settled
 
 **Possible game errors** `warping`, `unknown_object`
 
-**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`, `no_ship`, `not_in_fleet`
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `beyond_target`, `distance_not_offered`, `docked`, `no_ship`, `not_in_fleet`, `too_close`
 
 ## Command warp_to_member
 
@@ -613,7 +615,7 @@ The action merges its progress flags with a fresh fleet structure. Check settled
 
 **Possible game errors** `not_a_member`, `warping`
 
-**[Shared helper reasons](../docs/results.md#refusal-evidence)** `docked`, `no_ship`, `not_in_fleet`, `too_close`
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `distance_not_offered`, `docked`, `no_ship`, `not_in_fleet`, `too_close`
 
 **Related names** [`approach`](nav.md#command-approach)
 

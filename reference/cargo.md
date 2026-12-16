@@ -187,6 +187,8 @@ No arguments.
 
 **Inside `items[]`** `item_id`, `type_id`, `type_name`, `quantity`, `unit`, `volume`, `is_fuel`, `container_id`
 
+**Inside `containers[]`** `capacity`, `container_id`, `dedicated`, `free`, `name`, `used`
+
 **[Shared helper reasons](../docs/results.md#refusal-evidence)** `no_ship`
 
 **Related names** [`loot`](cargo.md#command-loot)
@@ -291,9 +293,9 @@ Check the actual taken rows. A delayed transfer can add pending and message. A c
 
 `quantity` — Zero selects the whole stack.
 
-**Partial result** `moved`, `item_id`, `container_id`, `container`, `quantity`, `from_item_id`, `left`
+**Partial result** `moved`, `item_id`, `container_id`, `container`, `quantity`, `from_item_id`, `left`, `pending`, `message`
 
-A split can report the original stack and remaining quantity alongside the moved item.
+A split can report the original stack and remaining quantity alongside the moved item. If the move has not settled, the reply can add pending and message. Check cargo again before considering a retry.
 
 **Possible game errors** `unknown_item`, `unknown_container`, `already_there`, `bad_quantity`, `does_not_fit`
 

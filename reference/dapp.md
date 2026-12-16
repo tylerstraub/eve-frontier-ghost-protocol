@@ -26,7 +26,7 @@ The simulation separates balance changes, outgoing objects and affected keys. Ev
 
 **Inside `keys_touched[]`** `object_id`, `type`
 
-**[Shared helper reasons](../docs/results.md#refusal-evidence)** `bad_transaction`, `chain_reply`, `too_many_changes`
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `bad_transaction`, `blockchain_off`, `chain_reply`, `too_many_changes`, `wallet_refused`
 
 **Reason prefixes** `chain_`
 

@@ -115,6 +115,8 @@ The execution result is augmented with identifiers found among created objects. 
 
 **Possible game errors** `no_wallet`
 
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `blockchain_off`, `chain_reply`, `too_many_changes`, `wallet_refused`
+
 ## Command read_dapp_page
 
 `observe` scope · `read` effect · 40 s budget
@@ -161,7 +163,7 @@ Transaction success and the later structure read have separate flags. Indexing c
 
 **Possible game errors** `unknown_action`, `bad_type`, `unknown_structure`, `not_extensible`, `already_frozen`, `no_extension`, `confirm_freeze`
 
-**[Shared helper reasons](../docs/results.md#refusal-evidence)** `chain_reply`, `no_chain_character`, `not_on_chain`, `too_many_changes`
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `blockchain_off`, `chain_reply`, `no_chain_character`, `not_on_chain`, `too_many_changes`, `wallet_refused`
 
 **Reason prefixes** `chain_`
 

@@ -9,18 +9,36 @@
 | Return path | 184 commands | One directly returned dictionary shape per line. Different branches can return different fields. |
 | Partial result | 108 commands | Reviewed helper, merge and conditional paths. Each summary explains how the command builds its result. The listed keys can come from different branches. |
 | Compatibility | 5 refusal paths plus a caution for delete_crown | A command can be registered even though this build refuses it. |
-| Inside | 154 commands | 314 selected nested paths. `[]` denotes a collection element and `*` a variable property name. |
+| Inside | 163 commands | 338 selected nested paths. `[]` denotes a collection element and `*` a variable property name. |
 | Possible game errors | 176 commands | Selected literal reasons in a command or a reviewed branch. |
-| Shared helper reasons | 196 commands | Candidate reasons from shared routines. See [refusal evidence](#refusal-evidence). |
+| Shared helper reasons | 203 commands | Candidate reasons from shared routines. See [refusal evidence](#refusal-evidence). |
 | Related names | 202 commands | Other command names mentioned in shipped help, linked for exploration. No implied ordering or permission. |
 
-The first three rows account for all 297 commands, with the extra caution overlapping the partial results. The other labels can overlap. A total of 253 commands have a recorded reason or a candidate from a helper. Never assume that every returned key is required, non-null, or the same type across builds. A dispatcher or companion can add information around a result. Preserve unknown fields in memory when comparing versions. Do not post raw responses.
+The first three rows account for all 297 commands, with the extra caution overlapping the partial results. The other labels can overlap. A total of 258 commands have a recorded reason or a candidate from a helper. Never assume that every returned key is required, non-null, or the same type across builds. A dispatcher or companion can add information around a result. Preserve unknown fields in memory when comparing versions. Do not post raw responses.
 
 The dispatcher can add [untrusted path metadata](decoding.md) after constructing a result. See [availability](availability.md) for gate failures that happen before the command body runs.
 
+## How to read the field counts
+
+For 3856649 the notes list **1,411 top-level keys** and **1,582 nested fields**. Count a top-level key once per command across all return variants. Count a nested field once per command and parent path. For example, `job.makes[].quantity` and `job.consumed[].quantity` count separately. The 338 paths in the table count parent locations, such as `job.makes[]`.
+
+These are unions across possible branches. The static review followed literal dictionaries, list construction, merges, callbacks and selected state carried between method calls. It cannot establish which branches ran together or which fields survived transport. The [live observer sample](observer-3856649.md) covers eight reads.
+
+### Examples for decoders
+
+| Result | What to check |
+| --- | --- |
+| [Container move](../reference/cargo.md#command-move_to_container) | A reply can include `pending` and `message`. Refresh [cargo](../reference/cargo.md#command-list_cargo) before considering another move. A split can change the stack ID. |
+| [Pause](../reference/industry.md#command-pause_job), [resume](../reference/industry.md#command-resume_job) or [stop](../reference/industry.md#command-stop_job) | Check that `job` is an object before reading its state. Keep `consumed[]` and `makes[]` separate. Match by job ID before comparing progress. |
+| [Throttle](../reference/nav.md#command-set_throttle) | Compare `requested_fraction` with `state.speed_fraction` when present. A sampled state does not predict the next tick. |
+| [Wallet transactions](../reference/wallet.md#command-list_wallet_transactions) | The client constructs an internal sort key named `_when`. Its presence on the wire is unverified. Do not require it or assume a timestamp unit. |
+| [Flight input](../reference/nav.md#command-get_flight_input) | Guidance can include a blocker report and information from an earlier ending. Do not treat them as simultaneous observations. |
+
 ## Refusal evidence
 
-A reason listed under a command can depend on a particular input, state or earlier check. The separate **shared helper** lists come from following references to functions within the command module and common command helpers. They include literal reasons from alternate branches of those functions. For example, link and unlink use the same selection logic. A particular operation may never reach the opposite branch. Use these lists for diagnosis only. Neither list covers every server refusal, dynamically assembled reason or availability check.
+A reason listed under a command can depend on a particular input, state or earlier check. The separate **shared helper** lists come from following references to functions in the command module, shared helpers, imported routines and selected game context methods. They include literal reasons from alternate branches of those functions. For example, link and unlink use the same selection logic. A particular operation may never reach the opposite branch. Use these lists for diagnosis only. Neither list covers every server refusal, dynamically assembled reason or availability check.
+
+The reference lists each reason once per command. A reviewed branch can include a delegated check. For example, `get_cast_quote` can encounter `no_deploy_kit` or `not_the_kit` during kit validation. The `no_run` branch is shared by `preview_recipe` and `start_job`. For compatibility refusals, a helper can reject the current context before the fixed refusal is reached. None of these notes establishes a successful path.
 
 A **reason prefix** is incomplete. For example, [activate_module](../reference/combat.md#command-activate_module) can append a command name to `use_`. Preserve the complete reason. Error details and success fields belong to different envelopes. See [decoding](decoding.md) before selecting fields.
 

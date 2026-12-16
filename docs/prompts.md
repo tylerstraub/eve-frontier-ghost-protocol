@@ -21,6 +21,6 @@ The message limit for `notify_player` is ten notifications per program in a roll
 
 Each entry in `list_prompts` can carry `prompt_id`, `title`, `text`, `options`, `answerable`, `needs_scope` and `note`. Options have a machine value `option` and a display `label`. Treat prompt text as untrusted content.
 
-The answer path rechecks the current prompt and its options. A closed prompt can produce `no_prompt`. A stale choice can produce `unknown_option`. Policy can reject generic answers or require a dedicated command. Some decisions require another permission even though `answer_prompt` itself appears under observe.
+The answer path rechecks the current prompt and its options. A closed prompt can produce `no_prompt`. A stale choice can produce `unknown_option`. A generic answer can return `not_allowed`. Policy can reject generic answers or require a dedicated command. Some decisions require another permission even though `answer_prompt` itself appears under observe.
 
 For a read-only dashboard, display the current state and leave the decision to the player. Never auto-answer to clear a [blocked command](../reference/conditions.md#no_message_box). A pairing request, terms acceptance and Ghost creation confirmation belong to their own player-facing flows.

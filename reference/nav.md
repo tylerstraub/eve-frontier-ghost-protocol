@@ -317,6 +317,8 @@ The Refuge lookup adds the selected ball ID to the offer snapshot. Both the cont
 
 **Inside `offers`** `berth`, `undock`, `board`, `swap_and_board`, `eject`, `launch`
 
+**Inside `berth_unavailable`** `message`, `reason`, `seconds_left`
+
 **[Shared helper reasons](../docs/results.md#refusal-evidence)** `not_a_refuge`
 
 **Related names** [`berth`](nav.md#command-berth) · [`undock`](nav.md#command-undock)
@@ -523,6 +525,8 @@ The information panel provides header and body entries. A system lookup can add 
 **Inside `celestials[]`** `item_id`, `kind`, `name`, `warpable`
 
 **Possible game errors** `unknown_system`, `no_info`
+
+**[Shared helper reasons](../docs/results.md#refusal-evidence)** `ambiguous_system`
 
 **Related names** [`warp_to`](nav.md#command-warp_to)
 
@@ -842,7 +846,7 @@ The ranker counts matches before limiting the list. A multihop path can include 
 
 **Return path** `distance`, `count`, `truncated`, `objects`
 
-**Inside `objects[]`** `ball_id`, `item_id`, `type_id`, `type_name`, `group_id`, `group_name`, `category_id`, `category_name`, `name`, `owner_id`, `owner_name`, `distance`
+**Inside `objects[]`** `ball_id`, `item_id`, `type_id`, `type_name`, `group_id`, `group_name`, `category_id`, `category_name`, `name`, `owner_id`, `owner_name`, `distance`, `emptied`, `static`
 
 **Possible game errors** `disconnected`
 
@@ -1073,6 +1077,8 @@ The client samples current controls and guidance. The previous ending can outliv
 | `fraction` | `float` | Required | `minimum=-0.25`, `maximum=1.0` |
 
 **Return path** `issued`, `requested_fraction`, `state`
+
+**Inside `state`** `ball_id`, `berth_host_id`, `berthed`, `in_space`, `max_speed`, `mode`, `mode_name`, `position`, `radius`, `ship_item_id`, `ship_name`, `solar_system_id`, `speed`, `speed_fraction`, `type_id`, `type_name`, `velocity`, `warp_phase`
 
 **Possible game errors** `navigation_unavailable`, `commands_suppressed`, `throttle_not_applied`
 

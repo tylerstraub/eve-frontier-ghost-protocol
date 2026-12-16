@@ -347,6 +347,14 @@ def check_coverage():
         if f"| {label} | {count} commands |" not in guide:
             raise ValueError("Stale result coverage for " + label)
     paths = sum(len(note.get("nested", {})) for note in notes.values())
+    keys = 0
+    for note in notes.values():
+        fields = set(note.get("partial_keys", [])) | set(note.get("conditional_keys", []))
+        fields.update(key for variant in note.get("key_sets", []) for key in variant)
+        keys += len(fields)
+    children = sum(len(fields) for note in notes.values() for fields in note.get("nested", {}).values())
+    if f"**{keys:,} top-level keys**" not in guide or f"**{children:,} nested fields**" not in guide:
+        raise ValueError("Stale result field totals")
     reasons = sum(bool(note.get("game_errors") or note.get("helper_errors")) for note in notes.values())
     if f"{paths} selected nested paths" not in guide or f"total of {reasons} commands" not in guide:
         raise ValueError("Stale nested field or refusal counts")

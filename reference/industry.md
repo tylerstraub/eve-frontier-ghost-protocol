@@ -108,6 +108,10 @@ The mutation returns a plan snapshot. A new entry ID depends on the returned ID 
 
 **Return path** `delivered`, `module_id`, `section`, `port`, `pose`
 
+**Inside `pose`** `item_connector`, `rotation`
+
+**Inside `section`** `type_id`, `type_name`
+
 **Possible game errors** `offline`, `unknown_port`, `does_not_fit`
 
 **[Shared helper reasons](../docs/results.md#refusal-evidence)** `no_ship`, `not_a_builder`, `nothing_made`
@@ -168,6 +172,8 @@ The plan combines entries with their states, assignments and job links. Placemen
 
 **Return path** `jettisoned`, `module_id`, `section`, `creation_id`, `message`
 
+**Inside `section`** `type_id`, `type_name`
+
 **[Shared helper reasons](../docs/results.md#refusal-evidence)** `no_ship`, `not_a_builder`, `nothing_made`
 
 **Related names** [`list_nearby`](nav.md#command-list_nearby) · [`merge_section`](nav.md#command-merge_section)
@@ -189,6 +195,8 @@ The plan combines entries with their states, assignments and job links. Placemen
 **Inside `ports[]`** `port`, `kind`, `fits`
 
 **Inside `ports[].fits[]`** `item_connector`, `rotation`
+
+**Inside `section`** `type_id`, `type_name`
 
 **[Shared helper reasons](../docs/results.md#refusal-evidence)** `no_ship`, `not_a_builder`, `nothing_made`
 
@@ -261,6 +269,12 @@ No arguments.
 **Reads for `module_id`** [`list_industry`](industry.md#command-list_industry)
 
 **Return path** `issued`, `module_id`, `job`
+
+**Inside `job`** `consumed`, `job_id`, `makes`, `paused_by`, `recipe`, `recipe_id`, `runs`, `runs_done`, `runs_produced`, `seconds_left`, `started_by_you`, `state`
+
+**Inside `job.consumed[]`** `quantity`, `type_id`, `type_name`
+
+**Inside `job.makes[]`** `quantity`, `type_id`, `type_name`
 
 **Possible game errors** `no_job`
 
@@ -384,6 +398,12 @@ The mutation returns a plan snapshot. A new entry ID depends on the returned ID 
 
 **Return path** `issued`, `module_id`, `job`
 
+**Inside `job`** `consumed`, `job_id`, `makes`, `paused_by`, `recipe`, `recipe_id`, `runs`, `runs_done`, `runs_produced`, `seconds_left`, `started_by_you`, `state`
+
+**Inside `job.consumed[]`** `quantity`, `type_id`, `type_name`
+
+**Inside `job.makes[]`** `quantity`, `type_id`, `type_name`
+
 **Possible game errors** `not_paused`, `module_offline`
 
 **[Shared helper reasons](../docs/results.md#refusal-evidence)** `no_ship`, `unknown_module`
@@ -461,6 +481,12 @@ The start reply merges the job ID with the plan used for the job. A reduced run 
 **Reads for `module_id`** [`list_industry`](industry.md#command-list_industry)
 
 **Return path** `issued`, `module_id`, `job`
+
+**Inside `job`** `consumed`, `job_id`, `makes`, `paused_by`, `recipe`, `recipe_id`, `runs`, `runs_done`, `runs_produced`, `seconds_left`, `started_by_you`, `state`
+
+**Inside `job.consumed[]`** `quantity`, `type_id`, `type_name`
+
+**Inside `job.makes[]`** `quantity`, `type_id`, `type_name`
 
 **Possible game errors** `no_job`, `already_stopping`
 

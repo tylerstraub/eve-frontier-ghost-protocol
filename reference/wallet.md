@@ -107,4 +107,4 @@ The overview groups income and expense segments separately. Each segment can ide
 
 **Return path** `transactions`, `total`
 
-**Inside `transactions[]`** `date`, `type`, `amount`, `balance`, `description`, `note`
+**Inside `transactions[]`** `date`, `type`, `amount`, `balance`, `description`, `note`, `_when`

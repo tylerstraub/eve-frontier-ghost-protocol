@@ -22,7 +22,7 @@ No arguments.
 
 **Return path** `markers`
 
-**Inside `markers[]`** `ball_id`, `item_id`, `type_id`, `distance`, `out_of_range`, `type_name`
+**Inside `markers[]`** `ball_id`, `item_id`, `type_id`, `distance`, `out_of_range`, `type_name`, `position`
 
 **Related names** [`approach`](nav.md#command-approach) · [`fly_to`](nav.md#command-fly_to) · [`get_ship_state`](nav.md#command-get_ship_state) · [`list_nearby`](nav.md#command-list_nearby) · [`list_objectives`](objectives.md#command-list_objectives) · [`lock_target`](combat.md#command-lock_target)
 

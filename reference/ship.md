@@ -48,6 +48,8 @@ No arguments.
 
 **Return path** `issued`, `pending`, `module_id`, `deployed`
 
+**Inside `deployed`** `ball_id`, `item_id`, `type_id`, `type_name`
+
 **Possible game errors** `empty`
 
 **[Shared helper reasons](../docs/results.md#refusal-evidence)** `no_ability`, `unknown_module`
@@ -292,6 +294,8 @@ No arguments.
 **Inside `modules[]`** `module_id`, `type_id`, `name`, `online`, `active`, `cooldown`, `slot_mode`, `fire_mode`, `auto_fire`, `carried_by`, `abilities`
 
 **Inside `modules[].abilities[]`** `ability`, `usable`, `commands`, `args`, `reason`
+
+**Inside `modules[].abilities[].args`** `module_id`, `on`, `online`
 
 **Related names** [`activate_module`](combat.md#command-activate_module) · [`cast_abort`](nav.md#command-cast_abort) · [`cast_commit`](nav.md#command-cast_commit) · [`cast_plot`](nav.md#command-cast_plot) · [`deactivate_module`](combat.md#command-deactivate_module) · [`deploy`](ship.md#command-deploy) · [`directional_scan`](scan.md#command-directional_scan) · [`fire_weapon`](combat.md#command-fire_weapon) · [`get_cast_quote`](nav.md#command-get_cast_quote) · [`get_cast_status`](nav.md#command-get_cast_status) · [`list_cast_targets`](nav.md#command-list_cast_targets) · [`set_module_online`](ship.md#command-set_module_online) · [`start_mining`](mining.md#command-start_mining)
 
@@ -729,6 +733,10 @@ The base information page contains attributes. Item properties and memories depe
 **Inside `attributes[]`** `name`, `value`, `attribute_id`, `raw`
 
 **Inside `properties[]`** `name`, `value`
+
+**Inside `memories[]`** `date`, `depth`, `description`, `memory_id`, `title`
+
+**Inside `memories[].depth[]`** `depth`, `skill`
 
 **Possible game errors** `one_target`, `not_yours`, `not_in_space`, `unknown_object`, `unknown_type`
 
