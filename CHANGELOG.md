@@ -1,5 +1,9 @@
 # Change history
 
+## 2026-12-16 · Extended observer sweep on Stillness 3856649
+
+Recorded [37 successful reads and two docking refusals](docs/observer-3856649.md#extended-read-only-sweep), optional module placement fields, two identifier cross-checks and passive waits with capped and uncapped nearby samples. Event delivery remains open.
+
 ## 2026-12-16 · Stillness 3856649 result and refusal review
 
 Added 120 nested field entries across 19 commands, including job progress, cargo containers and throttle state. Documented pending container moves, prompt policy refusals, deployment cooldown and additional shared helper reasons. The [decoder guide](docs/results.md#how-to-read-the-field-counts) explains the counts and limits. This static supplement leaves the tagged edition, client declarations and live sample unchanged.

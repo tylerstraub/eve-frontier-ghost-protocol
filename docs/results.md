@@ -22,7 +22,7 @@ The dispatcher can add [untrusted path metadata](decoding.md) after constructing
 
 For 3856649 the notes list **1,411 top-level keys** and **1,582 nested fields**. Count a top-level key once per command across all return variants. Count a nested field once per command and parent path. For example, `job.makes[].quantity` and `job.consumed[].quantity` count separately. The 338 paths in the table count parent locations, such as `job.makes[]`.
 
-These are unions across possible branches. The static review followed literal dictionaries, list construction, merges, callbacks and selected state carried between method calls. It cannot establish which branches ran together or which fields survived transport. The [live observer sample](observer-3856649.md) covers eight reads.
+These are unions across possible branches. The static review followed literal dictionaries, list construction, merges, callbacks and selected state carried between method calls. It cannot establish which branches ran together or which fields survived transport. The [live observer sample](observer-3856649.md#extended-read-only-sweep) covers 37 successful reads and two refusals.
 
 ### Examples for decoders
 
