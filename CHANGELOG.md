@@ -1,5 +1,9 @@
 # Change history
 
+## 2026-12-16 · Cast report interpretation
+
+Traced [landing categories](docs/changes-3856649.md#cast-results) through the 3856649 report builder and cockpit banner. A Locus landing gets a distinct arrival title. Even a broken cast can report `destination`. Added the [effect breakdown](docs/builds.md#what-remains-open) for partial result notes.
+
 ## 2026-12-16 · Client build editions
 
 Added [build identification, coverage and archived editions](docs/builds.md). Compared the 3856649 companion in six unpaired sessions against the earlier [MCP inputs](docs/mcp-inputs.md). The five advertised input schemas and two documented hints matched across both builds.

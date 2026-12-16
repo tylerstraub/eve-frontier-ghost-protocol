@@ -30,8 +30,8 @@ On December 16, 2026 we compared both snapshots with the shipped Windows command
 | Question | Evidence still needed |
 | --- | --- |
 | Which declarations are exposed to a particular pilot? | Compare catalog visibility, current scopes and availability separately for the same session. Record feature flags and game state where known. |
-| Which result fields are present in practice? | [Result notes](results.md) include 108 partial summaries. Compare success, pending and refusal branches with observed keys. A missing key differs from a null value. |
-| Does a landing report belong to the current cast? | Compare event timing with status across a system change and reconnect. The payload has no cast ID. The meaning of `locus` remains unresolved. |
+| Which result fields are present in practice? | [Result notes](results.md) include 108 partial summaries. Of these, 30 declare read under observe, 64 declare act and 14 declare value. Compare success, pending and refusal branches with observed keys. A missing key differs from a null value. |
+| Does a landing report belong to the current cast? | Compare event timing with status across a system change and reconnect. The payload has no cast ID. The [landing categories](changes-3856649.md#cast-results) describe outcomes without identifying the cast. |
 | Do the advertised tools work after pairing? | Check authenticated discovery, command routing, timeouts and event delivery separately. A successful MCP ping only tests the companion. |
 | What changed outside the API? | Cockpit behavior is based on [patch notes](changes-3856649.md). The older settings, fleet and Chista reviews need current runtime confirmation. |
 
