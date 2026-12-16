@@ -8,12 +8,12 @@ For Linux, see the [native Steam guide](https://github.com/tylerstraub/eve-front
 
 ## 1. Check the game first
 
-Use the game launcher to update. Note the game build, operating system and whether you are at character selection, docked or in space. Launch the game normally. Use only the companion supplied with that installation.
+Use the game launcher to update. [Identify the game build](builds.md) and record it with the operating system and whether you are at character selection, docked or in space. Launch the game normally. Use only the companion supplied with that installation.
 
 Look for **Settings → GHOST PROTOCOL**. Review the current terms yourself. The bundled preview directs research, evaluation and commercial users to contact Fenris. Server configuration and account state may affect whether the feature appears.
 
 > [!WARNING]
-> In this build, enabling **Allow external programs** can also enable **Blockchain inside the client** and save the setting immediately. Check both settings before and after. Wallet permission is a separate decision.
+> On build 3847335, enabling **Allow external programs** could also enable **Blockchain inside the client** and save the setting immediately. Check both settings before and after. Wallet permission is a separate decision.
 
 ## 2. Confirm discovery
 

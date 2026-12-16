@@ -1,5 +1,9 @@
 # Change history
 
+## 2026-12-16 · Client build editions
+
+Added [build identification, coverage and archived editions](docs/builds.md). Compared the 3856649 companion in six unpaired sessions against the earlier [MCP inputs](docs/mcp-inputs.md). The five advertised input schemas and two documented hints matched across both builds.
+
 ## 2026-12-16 · Stillness 3856649
 
 Added [cast arrival reporting and migration notes](docs/changes-3856649.md), fractional kg transfers, module readback and revised refusal diagnostics. The [static index](data/3856649.json) covers 297 commands and 44 events. Preserved the [3847335 baseline](data/3847335.json) and its separate unpaired MCP observations.

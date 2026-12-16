@@ -8,15 +8,17 @@ The [result notes](results.md) explain direct and partial return fields, selecte
 
 See the [condition index](../reference/conditions.md) for the meaning of each check and the [argument guide](availability.md) for related reads and zero values. The [condition data](../data/3856649-conditions.json) records the expected situation names, illustrative refusal reasons, argument links and notes. Source annotations supplied the read names. Their presence does not guarantee that a value is interchangeable across commands.
 
+See [builds and coverage](builds.md) for artifact fingerprints, archived editions and open verification questions.
+
 ## Evidence levels
 
 | Label | What it means |
 | --- | --- |
 | Static | Found in a specific shipped build. The feature may be unavailable. |
-| Observed | A contributor reports a live result with build, platform and relevant game state. |
+| Observed | A contributor reports a runtime result with build, platform and relevant game state. |
 | Reproduced | A second independent check confirms the observation under documented conditions. |
 
-All first-edition entries are **static**. Examples use invented inputs. Suggested workflows still need testing. Check the matching game version, current terms and live catalog before relying on a page.
+All command and event declarations are **static**. Examples use invented inputs. Suggested workflows still need testing. Check the matching game version, current terms and live catalog before relying on a page.
 
 ## Reading a row
 

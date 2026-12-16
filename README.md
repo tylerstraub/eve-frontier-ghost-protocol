@@ -8,13 +8,13 @@
 > **Cycle 8 · Stillness 3856649 · December 16, 2026**
 > This snapshot describes Windows client declarations. Command results and event delivery have not been tested on this build. A declaration can be hidden, disabled or unavailable to your character.
 
-[What changed in 3856649](docs/changes-3856649.md) · [Previous snapshot](data/3847335.json)
+[Find your build and tagged docs](docs/builds.md) · [What changed in 3856649](docs/changes-3856649.md) · [Previous snapshot](data/3847335.json)
 
 ## What do you want to do?
 
 | Goal | Start with |
 | --- | --- |
-| Validate MCP inputs and waits | [Argument examples](docs/mcp-inputs.md) · [3847335 tool schemas](data/3847335-mcp.json) |
+| Validate MCP inputs and waits | [Argument examples](docs/mcp-inputs.md) · [3856649 tool schemas](data/3856649-mcp.json) |
 | Run the Windows companion on Linux | [Native Steam launcher](https://github.com/tylerstraub/eve-frontier-linux/blob/main/guides/ghost-protocol.md) · [Unpaired MCP results](docs/mcp.md#observed-before-pairing) |
 | Find an ID or see where a result is used | [Worked examples](docs/lookups.md) · [Read map](reference/reads.md) · [Reverse index](reference/consumers.md) |
 | Diagnose a refusal or find the right argument | [Availability](docs/availability.md) and [condition index](reference/conditions.md) |

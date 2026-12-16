@@ -32,3 +32,9 @@ Keep the matching supplemental notes file in sync. In commands, key_sets lists d
 The matching conditions file maps declared checks to situation names. Keep argument links limited to commands classified as reads, review zero values against the current annotations and rerun the decoder if its guide examples change.
 
 The generator uses Python 3.10+ and the standard library. No game, downloads or authentication are needed. Review the rendered diff before submitting it. Keep examples safe to read and easy to reproduce without risking a ship, spending funds or approving a transaction.
+
+## Preserving a client edition
+
+Read the [build identification guide](docs/builds.md). Add fingerprints and the reviewed baseline to `data/builds.json`. Set `current` only for a reviewed snapshot. Keep comparison-only builds distinct, even when their API modules match an earlier edition. Record companion observations independently. Update the build table, current links and examples, then verify from a clean checkout.
+
+For an approved edition, a maintainer creates an annotated `client-<build>` tag at the verified commit. Keep published tags fixed. Document corrections on main and use a new suffix such as `-r2` if another archived edition is warranted.

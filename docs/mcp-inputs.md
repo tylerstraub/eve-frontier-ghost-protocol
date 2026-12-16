@@ -1,18 +1,18 @@
 # What goes inside an MCP tool call?
 
-[Tool layouts](mcp.md) · [Machine-readable input schemas](../data/3847335-mcp.json) · [Game command directory](../reference/README.md)
+[Tool layouts](mcp.md) · [Machine-readable input schemas](../data/3856649-mcp.json) · [Game command directory](../reference/README.md)
 
-**Observed unpaired · Stillness 3847335 · December 15, 2026.** The bundled Windows companion ran in an isolated prefix on stock Proton Experimental 11.0 (20261209). These are the inputs advertised by `tools/list`. No tool was invoked. Required fields and limits below describe the advertised schema. Actual runtime validation and game results remain open.
+**Observed unpaired · Stillness 3856649 · December 16, 2026.** The bundled Windows companion ran in an isolated prefix using the Wine runtime from Proton Experimental 11.0 (20261209). These are the inputs advertised by `tools/list`. No tool was invoked. Required fields and limits below describe the advertised schema. Actual runtime validation and game results remain open.
 
 ## Three version numbers
 
-The Windows client build was `3847335`. The MCP server identified itself as `ghostprotocol` version `1.0.0`. The MCP protocol date is negotiated independently. In separate initializations, the server returned each requested date below and answered MCP `ping` with an empty result object.
+The Windows client build was `3856649`. The MCP server identified itself as `ghostprotocol` version `1.0.0`. The MCP protocol date is negotiated independently. In separate initializations, the server returned each requested date below and answered MCP `ping` with an empty result object.
 
 | Requested and returned | Companion mode |
 |---|---|
 | `2024-11-05` | Ordinary stdio |
 | `2025-03-26` | Ordinary stdio |
-| `2025-06-18` | Stdio with `--groups nav` |
+| `2025-06-18` | Ordinary stdio, `--meta` and `--groups nav` separately |
 | `2025-11-25` | Ordinary stdio |
 
 The server advertised a `tools` capability. A successful MCP ping establishes that the companion answered. It gives no evidence about a game tick or the [game connection](health.md). Returning a protocol date does not establish full conformance.
@@ -59,4 +59,4 @@ The last example illustrates nesting. A state read does not cause an arrival. Se
 
 ## Recheck on another build
 
-Use a fresh unpaired test environment. Record build, platform and companion mode. Send `initialize`, then `notifications/initialized`, `tools/list` and optionally `ping`. Compare by tool name. The [JSON file](../data/3847335-mcp.json) preserves structural inputs and the two hints, omitting descriptions and session content. Store no raw replies or user data. Record any authenticated test separately.
+Use a fresh unpaired test environment. Record build, platform and companion mode. Send `initialize`, then `notifications/initialized`, `tools/list` and optionally `ping`. Compare by tool name. The [JSON file](../data/3856649-mcp.json) preserves structural inputs and the two hints, omitting descriptions and session content. Store no raw replies or user data. Record any authenticated test separately.

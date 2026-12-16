@@ -1,0 +1,38 @@
+# Find the documentation for your client
+
+[Home](../README.md) · [Build numbers and SHA-256 fingerprints](../data/builds.json) · [Change history](../CHANGELOG.md)
+
+Open `start.ini` beside `code.ccp` in the Stillness installation you use. Read the numeric `build` value. All three Windows builds below report `version = 20.04`. The companion's MCP server version and negotiated protocol date also cannot identify the game build.
+
+From that directory in PowerShell, these read-only checks show the build and the two file hashes you can compare with the index.
+
+```powershell
+Select-String -Path .\start.ini -Pattern '^\s*build\s*='
+Get-FileHash -Algorithm SHA256 -Path .\code.ccp, .\bin64\ghostprotocol.exe
+```
+
+## Client editions
+
+| Stillness build | Documentation | Declared commands / events | Companion |
+| --- | --- | --- | --- |
+| 3856649 | [client-3856649](https://github.com/tylerstraub/eve-frontier-ghost-protocol/tree/client-3856649) · [Snapshot](../data/3856649.json) · [Changes](changes-3856649.md) | 297 / 44 | [Unpaired schemas](../data/3856649-mcp.json) |
+| 3849587 | Comparison only. The client API bytecode matched 3847335 after excluding headers. | No separate snapshot | Binary changed, untested here |
+| 3847335 | [client-3847335](https://github.com/tylerstraub/eve-frontier-ghost-protocol/tree/client-3847335) · [Snapshot](../data/3847335.json) | 297 / 43 | [Unpaired schemas](../data/3847335-mcp.json) |
+
+Each annotated Git tag preserves a reviewed edition of the entire repository, including its generated reference and examples. The earlier tag predates this index. Use `main` for subsequent corrections. If your build is missing or a hash differs, treat the nearest edition as a comparison point and check the live catalog before relying on it.
+
+## What we checked
+
+On December 16, 2026 we compared both snapshots with the shipped Windows command and event declarations. We checked names, groups, scopes, effects, field names, types and defaults, excluding injected caller context. The 3856649 snapshot has 610 input and event fields. The [companion checks](mcp.md#observed-before-pairing) cover unpaired discovery in an isolated environment.
+
+## What remains open
+
+| Question | Evidence still needed |
+| --- | --- |
+| Which declarations are exposed to a particular pilot? | Compare catalog visibility, current scopes and availability separately for the same session. Record feature flags and game state where known. |
+| Which result fields are present in practice? | [Result notes](results.md) include 108 partial summaries. Compare success, pending and refusal branches with observed keys. A missing key differs from a null value. |
+| Does a landing report belong to the current cast? | Compare event timing with status across a system change and reconnect. The payload has no cast ID. The meaning of `locus` remains unresolved. |
+| Do the advertised tools work after pairing? | Check authenticated discovery, command routing, timeouts and event delivery separately. A successful MCP ping only tests the companion. |
+| What changed outside the API? | Cockpit behavior is based on [patch notes](changes-3856649.md). The older settings, fleet and Chista reviews need current runtime confirmation. |
+
+Report a [sanitized finding](../CONTRIBUTING.md) with the exact build and evidence level. Never upload client files, pairing material or raw session output.

@@ -1,5 +1,7 @@
 """Build the Markdown reference or check the committed pages. No game access."""
 import argparse
+from collections import Counter
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -298,12 +300,57 @@ def pages():
     yield "README.md", "\n".join(index + links).rstrip() + "\n"
 
 
+def check_builds():
+    registry = json.loads(DATA.with_name("builds.json").read_text())
+    current = registry["current"]
+    records = {r["build"]: r for r in registry["builds"]}
+    if len(records) != len(registry["builds"]) or DATA.stem != str(current):
+        raise ValueError("Duplicate or stale client build")
+    editions = {b for b, r in records.items() if "tag" in r}
+    snapshots = {int(p.stem) for p in DATA.parent.glob("*.json") if p.stem.isdecimal()}
+    if editions != snapshots or current not in editions:
+        raise ValueError("Build index and snapshots differ")
+    guide = (ROOT / "docs/builds.md").read_text()
+    for build, record in records.items():
+        hashes = record["sha256"]
+        if (record["client_api_baseline"] not in editions
+                or set(hashes) != {"code.ccp", "bin64/ghostprotocol.exe"}
+                or not all(re.fullmatch("[0-9a-f]{64}", h) for h in hashes.values())):
+            raise ValueError(f"Invalid baseline or fingerprints for {build}")
+        if build not in editions:
+            continue
+        raw = DATA.with_name(f"{build}.json").read_bytes()
+        snapshot = json.loads(raw)
+        counts = Counter(row["kind"] for row in snapshot["entries"])
+        if (snapshot["build"] != build or snapshot["evidence"] != "static"
+                or hashlib.sha256(raw).hexdigest() != record["snapshot_sha256"]
+                or counts != {"command": record["commands"], "event": record["events"]}
+                or record["tag"] != f"client-{build}"
+                or f'/tree/{record["tag"]})' not in guide):
+            raise ValueError(f"Review edition {build}")
+    readme = (ROOT / "README.md").read_text()
+    for text in (f"Stillness {current}", f"(data/{current}.json)",
+                 f'{records[current]["commands"]} commands and {records[current]["events"]} events'):
+        if text not in readme:
+            raise ValueError("Stale README build or counts")
+    for path in DATA.parent.glob("*-mcp.json"):
+        mcp = json.loads(path.read_text())
+        if (path.stem != f'{mcp["build"]}-mcp' or mcp["build"] not in records
+                or mcp["evidence"] != "observed" or mcp["paired"] is not False):
+            raise ValueError(f"Review companion evidence for {path.name}")
+    schema = re.search(r"data/(\d+)-mcp.json", readme)
+    inputs = (ROOT / "docs/mcp-inputs.md").read_text()
+    if not schema or f"../{schema[0]}" not in inputs or f"Stillness {schema[1]}" not in inputs:
+        raise ValueError("MCP guide and README cite different builds")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     check = parser.parse_args().check
     expected = dict(pages())
     if check:
+        check_builds()
         if set(expected) != {p.name for p in OUT.glob("*.md")}:
             raise SystemExit("Missing or extra reference page")
         for name, text in expected.items():

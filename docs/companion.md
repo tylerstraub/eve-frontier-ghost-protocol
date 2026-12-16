@@ -4,6 +4,8 @@
 
 **Static evidence · Windows build 3847335.** The game package and companion help describe several distinct ways to interact with the same command system. No character creation, fleet launch, model execution or pairing was tested.
 
+A [3856649 recheck](builds.md) confirmed the three executable names still have identical bytes within that build. The binary changed between builds. The fleet and Chista descriptions below remain scoped to 3847335.
+
 ## Four names that are easy to confuse
 
 | Name | Evidence in this build |
