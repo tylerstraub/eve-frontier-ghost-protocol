@@ -1,5 +1,9 @@
 # Change history
 
+## 2026-12-17 · Static evidence and lookup refinements
+
+Added [return path summaries](docs/results.md#compare-return-paths) and annotated four delegated refusals on 3862672. Expanded the [chat event review](docs/events.md#producer-coverage-and-cast-history) across four builds. The declarations and live observations are unchanged.
+
 ## 2026-12-17 · Stillness 3862672
 
 Added the [Sigils comparison](docs/changes-3862672.md), pilot takeover warning and [eleven-command Chista table](docs/companion.md#chista-command-access). The declared catalog is stable. Previous observations and snapshots retain their build numbers.

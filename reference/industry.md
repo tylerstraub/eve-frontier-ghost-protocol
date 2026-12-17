@@ -356,6 +356,8 @@ The server plan is formatted per input and output. Draws, share, yield sources a
 
 **Possible game errors** `no_run`
 
+**[Delegated refusal](../docs/results.md#refusal-evidence)** `no_run` is returned by a helper and raised by its caller.
+
 **[Shared helper reasons](../docs/results.md#refusal-evidence)** `missing_input`, `no_ship`, `not_an_input`, `offline`, `too_many_runs`, `unknown_module`, `unknown_recipe`
 
 **Related names** [`show_info`](ship.md#command-show_info) · [`start_job`](industry.md#command-start_job)
@@ -462,6 +464,8 @@ The start reply merges the job ID with the plan used for the job. A reduced run 
 **Inside `outputs[]`** `index`, `type_id`, `type_name`, `quantity`, `unit`, `yield`, `yield_from`, `changes`, `skipped`
 
 **Possible game errors** `busy`, `not_started`, `no_run`
+
+**[Delegated refusal](../docs/results.md#refusal-evidence)** `no_run` is returned by a helper and raised by its caller.
 
 **[Shared helper reasons](../docs/results.md#refusal-evidence)** `missing_input`, `no_ship`, `not_an_input`, `offline`, `too_many_runs`, `unknown_module`, `unknown_recipe`
 

@@ -51,6 +51,11 @@ class Edition:
         result = {"build": self.build, "sources": sources,
                   "static": {"declaration": row, "notes": self.notes[kind + "s"][name]}}
         if kind == "command":
+            variants = [set(keys) for keys in result["static"]["notes"].get("key_sets", [])]
+            if len(variants) > 1:
+                common = set.intersection(*variants)
+                result["static"]["key_set_summary"] = {
+                    "common": sorted(common), "varying": sorted(set.union(*variants) - common)}
             sources.append(stem + "-conditions.json")
             result["static"]["conditions"] = {
                 key: self.context["conditions"][key] for key in row.get("requires", [])}

@@ -38,6 +38,31 @@ class LookupTests(unittest.TestCase):
                         declaration = follow["static"]["declaration"]
                         self.assertEqual((declaration["scope"], declaration["effect"]), ("observe", "read"))
 
+    def test_delegated_refusals(self):
+        current = Edition(3862672)
+        found = {name: note["delegated_game_errors"]
+                 for name, note in current.notes["commands"].items() if "delegated_game_errors" in note}
+        self.assertEqual(found, {
+            "get_cast_quote": {"no_deploy_kit": "validation_raises", "not_the_kit": "validation_raises"},
+            "preview_recipe": {"no_run": "caller_raises"},
+            "start_job": {"no_run": "caller_raises"}})
+        for name, reasons in found.items():
+            note = current.lookup("command", name)["static"]["notes"]
+            self.assertLessEqual(reasons.keys(), set(note["game_errors"]))
+            self.assertNotIn("delegated_game_errors", Edition(3856649).notes["commands"][name])
+
+    def test_return_variants(self):
+        current = Edition(3862672)
+        summaries = {}
+        for name in current.notes["commands"]:
+            item = current.lookup("command", name)["static"]
+            if "key_set_summary" in item:
+                summaries[name] = item["key_set_summary"]
+        self.assertEqual(len(summaries), 12)
+        self.assertEqual(summaries["cast_commit"], {
+            "common": ["charge_s", "committed"], "varying": ["off_deg", "pending", "static_id"]})
+        self.assertEqual(summaries["activate_module"]["varying"], ["active", "pending"])
+
     def test_scopes_and_names(self):
         edition = Edition(3856649)
         reads = edition.listing(kind="command", scope="observe", effect="read")["entries"]

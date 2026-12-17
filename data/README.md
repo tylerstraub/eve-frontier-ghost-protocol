@@ -32,6 +32,8 @@ python3 tools/lookup.py list --kind command --scope observe --effect read
 
 A lookup returns `build`, repository-relative `sources` and `static`. For a command, inspect `static.declaration.fields` for arguments and `static.notes` for possible results. For example, `get_direction` needs `ball_id`. Its `static.argument_reads.ball_id` suggests `list_nearby`. Check that read separately and verify the ID still identifies the intended object.
 
+When multiple `static.notes.key_sets` are listed, `static.key_set_summary.common` contains their intersection and `varying` contains the other listed keys. Preserve the original combinations and handle `conditional_keys` separately. The optional `static.notes.delegated_game_errors` maps a subset of `game_errors` to `validation_raises` or `caller_raises`. See [refusal evidence](../docs/results.md#refusal-evidence). Older editions can omit this annotation.
+
 For an event, `static.notes` is a trigger summary. A null `static.producer` means the review did not find a source. An absent property means that edition did not record producer evidence. The separate `proposed` object describes a possible follow-up. Interpret Markdown links embedded in notes relative to their source file.
 
 The list command intersects any supplied kind, group, scope and effect filters. An empty list is valid. For build 3856649, the observer filter above returns 103 declared reads. The [observed session](../docs/observer-3856649.md#catalog-and-permissions) exposed 102 of them and marked 95 available. A static filter cannot authorize a live call. An unknown name, wrong kind, unavailable edition or failed validation exits with status 2 and a diagnostic on standard error. No edition fallback occurs. Omitting `--build` selects `current`.

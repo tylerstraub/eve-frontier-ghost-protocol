@@ -2254,7 +2254,11 @@
         "bad_target",
         "no_target",
         "too_close"
-      ]
+      ],
+      "delegated_game_errors": {
+        "no_deploy_kit": "validation_raises",
+        "not_the_kit": "validation_raises"
+      }
     },
     "get_cast_status": {
       "key_sets": [
@@ -6008,7 +6012,10 @@
         "too_many_runs",
         "unknown_module",
         "unknown_recipe"
-      ]
+      ],
+      "delegated_game_errors": {
+        "no_run": "caller_raises"
+      }
     },
     "publish_location": {
       "game_errors": [
@@ -7394,7 +7401,10 @@
         "too_many_runs",
         "unknown_module",
         "unknown_recipe"
-      ]
+      ],
+      "delegated_game_errors": {
+        "no_run": "caller_raises"
+      }
     },
     "start_mining": {
       "game_errors": [
@@ -8109,7 +8119,7 @@
     "beam_hit_changed": "Contact with a solid surface began or ended. A false hitting flag alone does not identify the cause.",
     "came_to_rest": "Outside warp, speed dropped below 2 m/s after exceeding 20 m/s. This can also follow an impact.",
     "cast_arrived": "A reported landing includes an outcome and a separate location category. See [cast results](../docs/changes-3856649.md#cast-results) for units and unknowns.",
-    "chat_message": "The declaration describes player and system lines, including self messages. A zero sender_id denotes a system line. No emitting path was located in the static review. Verify delivery independently and keep text private.",
+    "chat_message": "The declaration describes player and system lines, including self messages. A zero sender_id denotes a system line. Only the declaration module contained the exact event identifier in the reviewed archive. The publisher and delivery remain unverified. Keep chat text private.",
     "collision": "Reports a fresh contact. A zero ball_id means the other object was unspecified.",
     "death_screen": "A loss screen appeared. Read get_respawn_state to distinguish this stage from selection of a new location.",
     "dock_changed": "The docked flag changed. A committed docking plan alone does not establish attachment.",

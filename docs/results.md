@@ -24,6 +24,10 @@ For 3862672 the notes list **1,411 top-level keys** and **1,582 nested fields**.
 
 These are unions across possible branches. The static review followed literal dictionaries, list construction, merges, callbacks and selected state carried between method calls. It cannot establish which branches ran together or which fields survived transport. The [3856649 live observer sample](observer-3856649.md#extended-read-only-sweep) covers 37 successful reads and two refusals.
 
+### Compare return paths
+
+Twelve commands in the 3862672 notes have multiple documented key sets. The offline lookup summarizes their intersection and differences in `static.key_set_summary`. For example, [cast_commit](../reference/nav.md#command-cast_commit) includes `committed` and `charge_s` in all three listed shapes. Only one includes `static_id`. Another combines `pending` with `off_deg`. Read the original `key_sets` to see which fields occur together. Check `conditional_keys` separately for other additions. Even a common field can be absent from a refusal.
+
 ### Examples for decoders
 
 | Result | What to check |
@@ -38,7 +42,9 @@ These are unions across possible branches. The static review followed literal di
 
 A reason listed under a command can depend on a particular input, state or earlier check. The separate **shared helper** lists come from following references to functions in the command module, shared helpers, imported routines and selected game context methods. They include literal reasons from alternate branches of those functions. For example, link and unlink use the same selection logic. A particular operation may never reach the opposite branch. Use these lists for diagnosis only. Neither list covers every server refusal, dynamically assembled reason or availability check.
 
-The reference lists each reason once per command. A reviewed branch can include a delegated check. For example, `get_cast_quote` can encounter `no_deploy_kit` or `not_the_kit` during kit validation. The `no_run` branch is shared by `preview_recipe` and `start_job`. For compatibility refusals, a helper can reject the current context before the fixed refusal is reached. None of these notes establishes a successful path.
+Of 334 documented command and reason pairs on 3862672, 330 have direct evidence. Four have reviewed delegated paths. Kit validation raises `no_deploy_kit` or `not_the_kit` for `get_cast_quote`. For `preview_recipe` and `start_job`, a helper returns the `no_run` error and its caller raises it. These four pairs are already included in `game_errors`. The annotations describe static paths. They do not establish which inputs trigger a live refusal.
+
+For compatibility refusals, a helper can reject the current context before the fixed refusal is reached. None of these notes establishes a successful path.
 
 A **reason prefix** is incomplete. For example, [activate_module](../reference/combat.md#command-activate_module) can append a command name to `use_`. Preserve the complete reason. Error details and success fields belong to different envelopes. See [decoding](decoding.md) before selecting fields.
 

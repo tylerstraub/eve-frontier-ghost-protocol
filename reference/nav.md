@@ -358,6 +358,10 @@ The quote maps limits to reaches. Power, fuel and card fields depend on the avai
 
 **Possible game errors** `no_casting_vector`, `no_deploy_kit`, `not_the_kit`
 
+**[Delegated refusal](../docs/results.md#refusal-evidence)** `no_deploy_kit` is raised during validation.
+
+**[Delegated refusal](../docs/results.md#refusal-evidence)** `not_the_kit` is raised during validation.
+
 **[Shared helper reasons](../docs/results.md#refusal-evidence)** `bad_direction`, `bad_target`, `no_target`, `too_close`
 
 **Related names** [`cast_abort`](nav.md#command-cast_abort) · [`list_cast_targets`](nav.md#command-list_cast_targets)

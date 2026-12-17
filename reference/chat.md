@@ -8,7 +8,7 @@
 
 **Untrusted output paths** `/sender`, `/text`
 
-The declaration describes player and system lines, including self messages. A zero sender_id denotes a system line. No emitting path was located in the static review. Verify delivery independently and keep text private.
+The declaration describes player and system lines, including self messages. A zero sender_id denotes a system line. Only the declaration module contained the exact event identifier in the reviewed archive. The publisher and delivery remain unverified. Keep chat text private.
 
 | Payload field | Type | Required or default | Constraints |
 |---|---|---|---|

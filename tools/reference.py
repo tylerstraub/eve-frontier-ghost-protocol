@@ -31,6 +31,10 @@ def result_notes(note, groups):
         lines.extend(["**Inside " + code(path) + "** " + ", ".join(map(code, keys)), ""])
     if note.get("game_errors"):
         lines.extend(["**Possible game errors** " + ", ".join(map(code, note["game_errors"])), ""])
+    for reason, mode in note.get("delegated_game_errors", {}).items():
+        explanation = {"validation_raises": "raised during validation",
+                       "caller_raises": "returned by a helper and raised by its caller"}[mode]
+        lines.extend([f"**[Delegated refusal](../docs/results.md#refusal-evidence)** {code(reason)} is {explanation}.", ""])
     if note.get("helper_errors"):
         lines.extend(["**[Shared helper reasons](../docs/results.md#refusal-evidence)** "
                       + ", ".join(map(code, note["helper_errors"])), ""])
@@ -283,6 +287,10 @@ def pages():
         fields = entry.get("key_sets", []) + list(nested.values())
         fields += [entry[k] for k in ("partial_keys", "conditional_keys", "game_errors",
                                       "helper_errors", "error_prefixes") if k in entry]
+        delegated = entry.get("delegated_game_errors", {})
+        if not delegated.keys() <= set(entry.get("game_errors", [])) or any(
+                mode not in {"validation_raises", "caller_raises"} for mode in delegated.values()):
+            raise ValueError("Invalid delegated refusal for " + name)
         if set(entry.get("game_errors", [])) & set(entry.get("helper_errors", [])):
             raise ValueError("Duplicate refusal evidence for " + name)
         if any(not prefix.endswith("_") for prefix in entry.get("error_prefixes", [])):
