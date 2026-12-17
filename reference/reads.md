@@ -1,6 +1,6 @@
 # Read lookup map
 
-Build 3856649 · Static · [Worked examples and limits](../docs/lookups.md)
+Build 3862672 · Static · [Worked examples and limits](../docs/lookups.md)
 
 105 reads. The levels count references in required argument notes. They do not predict successful calls. A dash means no recorded entry.
 

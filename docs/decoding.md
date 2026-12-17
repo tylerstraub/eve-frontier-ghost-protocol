@@ -2,7 +2,7 @@
 
 [Transport](transport.md) · [Results](results.md) · [Offline checks](../examples/decoding.py)
 
-**Static evidence · 3856649.** This describes the local game dispatcher. CLI output and MCP tool results may add wrappers or expose fewer features. No live capture was used.
+**Static evidence · 3862672.** This describes the local game dispatcher. CLI output and MCP tool results may add wrappers or expose fewer features. No live capture was used.
 
 ## Batches of reads
 
@@ -75,7 +75,7 @@ Run `python3 examples/decoding.py` from the repository root to exercise these ca
 
 A decoder that copies only keys from the [result notes](results.md) before resolving metadata can silently discard a marked value. Resolve paths against the original decoded result first. If you build a smaller display model, carry the corresponding trust information along with each selected value. Filtering or sorting an array can change its indexes.
 
-The updated 3856649 notes account for **164 of 190 command path templates** through the final field. The other 26 have two explanations in the shipped client. Four shell commands with fixed refusals declare 16 paths. Five commands using the nest helpers declare both flat and nested templates. Ten of their templates describe the alternate layout.
+The updated 3862672 notes account for **164 of 190 command path templates** through the final field. The other 26 have two explanations in the shipped client. Four shell commands with fixed refusals declare 16 paths. Five commands using the nest helpers declare both flat and nested templates. Ten of their templates describe the alternate layout.
 
 | Command | Templates for the alternate layout |
 |---|---|

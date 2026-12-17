@@ -2,9 +2,9 @@
 
 [Home](../README.md) · [MCP tools](mcp.md) · [Ghost commands](../reference/ghosts.md)
 
-**Static evidence · Windows build 3847335.** The game package and companion help describe several distinct ways to interact with the same command system. No character creation, fleet launch, model execution or pairing was tested.
+**Windows evidence by build.** See the [3862672 shipmind comparison](#chista-command-access). The fleet introduction covers 3847335. The game package and companion help describe several distinct ways to interact with the same command system. No character creation, fleet launch, model execution or pairing was tested.
 
-A [3856649 recheck](builds.md) confirmed the three executable names still have identical bytes within that build. The binary changed between builds. The earlier fleet help describes 3847335. The following 3856649 checks cover the client package and offline Windows companion only.
+A [3856649 recheck](builds.md) confirmed the three executable names still have identical bytes within that build. The binary changed between builds. The earlier fleet help describes 3847335. The 3856649 checks cover the client package and offline Windows companion only.
 
 ## Four names that are easy to confuse
 
@@ -36,18 +36,26 @@ Companion help describes a local Windows prototype with a supervisor and workers
 - `ghosts_wait` has a generation and cursor. A changed generation or reported gap calls for reconciliation. [Ordinary game events](events.md) have different recovery semantics.
 - Task memory, procedures and peer messages are named as capabilities. A stored message is data. Neither a message nor a capability setting grants player approval.
 
-### The shipmind's narrower bridge
+### Chista command access
 
-The 3856649 internal bridge still declares these twelve default command names. The list is a default argument to an internal call path. It cannot establish which commands Chista actually uses in a given session.
+**Stillness 3862672 · static.** Chista has eleven default names, down from twelve in 3856649. Its internal tutorial reader disappeared. Ghost still declares [list_objectives](../reference/objectives.md#command-list_objectives) for external observers. This distinction matters when an external tool and the shipmind answer differently about a task.
+
+The external catalog classifies nine as observe-scope reads. The two actions, `directional_scan` and `set_module_online`, have ship scope. The list is a default argument to an internal call path. It cannot establish which commands Chista actually uses in a given session.
 
 | Area | Names |
 | --- | --- |
 | Ship and modules | `get_ship_state`, `get_vitals`, `list_modules`, `list_abilities`, `set_module_online` |
 | Navigation and sensing | `list_landmarks`, `list_known_systems`, `list_overview`, `directional_scan` |
-| Industry and objectives | `list_industry`, `list_recipes`, `list_objectives` |
+| Industry | `list_industry`, `list_recipes` |
 
 Separate tool handlers reference ship and vitals reads, overview, known systems, industry modules and recipes. The scanner path references ability checks and directional scan. The module path references module listing and switching. These are code references only. A configured allowlist or a particular conversation may differ.
 
 The bridge checks the allowed names and validates arguments and conditions. It rejects detached commands and commands requiring caller context. The list includes actions. External pairing scopes must be evaluated independently.
 
-The package also includes a Chista model file, a local model runtime and internal perception logic that considers the camera. This does not establish an external camera-pose command. The companion separately describes `pilot_task`, `pilot_task_status` and `pilot_task_stop` for a built-in pilot using the program's pairing. We have not verified that this task interface and shipmind chat share a model process, conversation history or memory.
+### What a shipmind remark establishes
+
+On 3862672 a telescope hover and a deliberate tag can both start a scripted description. Passive hover checks combat and a repeat timer. A tag bypasses those two checks at entry. Other checks still apply. A cargo description can combine remembered contents with inferred transfers to the ship. Treat the remark as a lead. For a current reading, consult the appropriate permitted inventory command and check its target and availability.
+
+These paths supply no evidence of a Ghost event, a new external command or permission to inspect shipmind memory. A location answer can set a HUD tag without an external writer.
+
+The 3862672 package also includes a Chista model file, a local model runtime and internal perception logic that considers the camera. This does not establish an external camera-pose command. The [3856649 compact tool observation](observer-3856649.md#paired-mcp-discovery) separately describes `pilot_task`, `pilot_task_status` and `pilot_task_stop` for a built-in pilot using the program's pairing. We have not verified that this task interface and shipmind chat share a model process, conversation history or memory.

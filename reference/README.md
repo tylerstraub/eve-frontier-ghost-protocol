@@ -1,6 +1,6 @@
 # Command and event directory
 
-Build 3856649 · Static declarations · [How to read the tables](../docs/catalog.md)
+Build 3862672 · Static declarations · [How to read the tables](../docs/catalog.md)
 
 [Event checks](reconciliation.md) · [Read lookup map](reads.md) · [Reverse index](consumers.md) · [Condition index](conditions.md) · [Argument notes](../docs/availability.md)
 

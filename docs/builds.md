@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Build numbers and SHA-256 fingerprints](../data/builds.json) · [Change history](../CHANGELOG.md)
 
-Open `start.ini` beside `code.ccp` in the Stillness installation you use. Read the numeric `build` value. All three Windows builds below report `version = 20.04`. The companion's MCP server version and negotiated protocol date also cannot identify the game build.
+Open `start.ini` beside `code.ccp` in the Stillness installation you use. Read the numeric `build` value. All four Windows builds below report `version = 20.04`. The companion's MCP server version and negotiated protocol date also cannot identify the game build.
 
 From that directory in PowerShell, these read-only checks show the build and the two file hashes you can compare with the index.
 
@@ -15,6 +15,7 @@ Get-FileHash -Algorithm SHA256 -Path .\code.ccp, .\bin64\ghostprotocol.exe
 
 | Stillness build | Documentation | Declared commands / events | Companion |
 | --- | --- | --- | --- |
+| 3862672 | [Snapshot](../data/3862672.json) · [Changes](changes-3862672.md) | 297 / 44 | Binary changed, no new MCP observations |
 | 3856649 | [client-3856649](https://github.com/tylerstraub/eve-frontier-ghost-protocol/tree/client-3856649) · [Snapshot](../data/3856649.json) · [Changes](changes-3856649.md) | 297 / 44 | [Unpaired schemas](../data/3856649-mcp.json) |
 | 3849587 | Comparison only. The client API bytecode matched 3847335 after excluding headers. | No separate snapshot | Binary changed, untested here |
 | 3847335 | [client-3847335](https://github.com/tylerstraub/eve-frontier-ghost-protocol/tree/client-3847335) · [Snapshot](../data/3847335.json) | 297 / 43 | [Unpaired schemas](../data/3847335-mcp.json) |
@@ -23,7 +24,9 @@ Each annotated Git tag preserves a reviewed edition of the entire repository, in
 
 ## What we checked
 
-On December 16, 2026 we compared both snapshots with the shipped Windows command and event declarations. We checked names, groups, scopes, effects, field names, types and defaults, excluding injected caller context. The 3856649 snapshot has 610 input and event fields. The [companion checks](mcp-inputs.md#unpaired-tool-tests) cover discovery, local input validation and empty-selection behavior in an isolated environment.
+On December 17 we verified the 3862672 declarations against the new snapshot. All 610 fields match 3856649. The current edition is on main.
+
+On December 16, 2026 we compared the 3847335 and 3856649 snapshots with the shipped Windows command and event declarations. We checked names, groups, scopes, effects, field names, types and defaults, excluding injected caller context. The 3856649 snapshot has 610 input and event fields. The [companion checks](mcp-inputs.md#unpaired-tool-tests) cover discovery, local input validation and empty-selection behavior in an isolated environment.
 
 The `client-3856649` tag preserves the initial edition. Later corrections on main include the [cast report interpretation](changes-3856649.md#cast-results), [helper and nested result review](results.md), [producer coverage](events.md#producer-coverage-and-cast-history) and [live observer findings](observer-3856649.md).
 
@@ -35,6 +38,6 @@ The `client-3856649` tag preserves the initial edition. Later corrections on mai
 | Which result fields are present in practice? | [Result notes](results.md) trace 108 merged or conditional results and 338 nested paths across the reference. Of the 108 commands, 30 declare read under observe, 64 declare act and 14 declare value. Compare success, pending and refusal branches with observed keys. A missing key differs from a null value. |
 | Does a landing report belong to the current cast? | Compare event timing with status across a system change and reconnect. The payload has no cast ID. The [landing categories](changes-3856649.md#cast-results) describe outcomes without identifying the cast. |
 | Which MCP behaviors remain open? | One paired character returned eight tools, read results and a passive timeout. Event delivery, reconnects and multi-character routing need separate evidence. |
-| What changed outside the API? | Cockpit behavior is based on [patch notes](changes-3856649.md). Current [settings](start.md) and [fleet and Chista](companion.md) code paths have static coverage. Runtime behavior remains open. |
+| What changed outside the API? | Cockpit behavior is based on [patch notes](changes-3856649.md). Earlier [settings](start.md) and [fleet and Chista](companion.md) code paths have static coverage. Runtime behavior remains open. |
 
 Report a [sanitized finding](../CONTRIBUTING.md) with the exact build and evidence level. Never upload client files, pairing material or raw session output.

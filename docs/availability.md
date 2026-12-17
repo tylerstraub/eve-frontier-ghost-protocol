@@ -1,8 +1,8 @@
 # Why is a command unavailable?
 
-[Condition index](../reference/conditions.md) · [Permissions](permissions.md) · [Argument and condition data](../data/3856649-conditions.json)
+[Condition index](../reference/conditions.md) · [Permissions](permissions.md) · [Argument and condition data](../data/3862672-conditions.json)
 
-**Static evidence · 3856649.** A command can be present in the catalog, permitted by the player and still unavailable right now. Even an available command can fail for a particular target.
+**Static evidence · 3862672.** A command can be present in the catalog, permitted by the player and still unavailable right now. Even an available command can fail for a particular target.
 
 Start with [available_commands](../reference/api.md#command-available_commands) and leave `only_available` false. Find the row for the exact name. A missing row, a refusal and a bad argument mean different things.
 

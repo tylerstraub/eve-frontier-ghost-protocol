@@ -1,6 +1,6 @@
 # nav
 
-[Directory](README.md) · Build 3856649 · Static declarations · [How to read the tables](../docs/catalog.md)
+[Directory](README.md) · Build 3862672 · Static declarations · [How to read the tables](../docs/catalog.md)
 
 ## Command add_waypoint
 
@@ -1013,6 +1013,8 @@ No arguments.
 | `vertical_strafe` | `float` | `0.0` | `minimum=-1.0`, `maximum=1.0` |
 | `horizontal_strafe` | `float` | `0.0` | `minimum=-1.0`, `maximum=1.0` |
 | `brake` | `float` | `0.0` | `minimum=0.0`, `maximum=1.0` |
+
+**Compatibility** Pilot input can release held controls. Throttle, speed wheel or stick input can clear a held brake. Revocation and disabling external programs also trigger cleanup. Yield to the pilot and discard queued input.
 
 **Partial result** `pitch`, `yaw`, `roll`, `vertical_strafe`, `horizontal_strafe`, `brake`, `throttle`, `assisted_flight`, `suppressed`, `forward`, `up`, `velocity`, `guided`
 

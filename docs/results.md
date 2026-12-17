@@ -1,8 +1,8 @@
 # Reading results without guessing
 
-[Directory](../reference/README.md) · [Result notes in JSON](../data/3856649-notes.json) · [Synthetic example](../examples/observer.py)
+[Directory](../reference/README.md) · [Result notes in JSON](../data/3862672-notes.json) · [Synthetic example](../examples/observer.py)
 
-**Static evidence · 3856649.** The catalog declares argument types and event payloads. Its output metadata marks untrusted paths. We did not find a general typed command response schema there. The additional keys in this reference come from inspecting the shipped command implementations and their helpers. They are clues for designing and testing a decoder.
+**Static evidence · 3862672.** The catalog declares argument types and event payloads. Its output metadata marks untrusted paths. We did not find a general typed command response schema there. The additional keys in this reference come from inspecting the shipped command implementations and their helpers. They are clues for designing and testing a decoder.
 
 | Label | Coverage | Interpretation |
 | --- | ---: | --- |
@@ -20,9 +20,9 @@ The dispatcher can add [untrusted path metadata](decoding.md) after constructing
 
 ## How to read the field counts
 
-For 3856649 the notes list **1,411 top-level keys** and **1,582 nested fields**. Count a top-level key once per command across all return variants. Count a nested field once per command and parent path. For example, `job.makes[].quantity` and `job.consumed[].quantity` count separately. The 338 paths in the table count parent locations, such as `job.makes[]`.
+For 3862672 the notes list **1,411 top-level keys** and **1,582 nested fields**. Count a top-level key once per command across all return variants. Count a nested field once per command and parent path. For example, `job.makes[].quantity` and `job.consumed[].quantity` count separately. The 338 paths in the table count parent locations, such as `job.makes[]`.
 
-These are unions across possible branches. The static review followed literal dictionaries, list construction, merges, callbacks and selected state carried between method calls. It cannot establish which branches ran together or which fields survived transport. The [live observer sample](observer-3856649.md#extended-read-only-sweep) covers 37 successful reads and two refusals.
+These are unions across possible branches. The static review followed literal dictionaries, list construction, merges, callbacks and selected state carried between method calls. It cannot establish which branches ran together or which fields survived transport. The [3856649 live observer sample](observer-3856649.md#extended-read-only-sweep) covers 37 successful reads and two refusals.
 
 ### Examples for decoders
 

@@ -16,7 +16,7 @@ class Observer:
     def __init__(self, fixture):
         if fixture.get("synthetic") is not True:
             raise ValueError("Expected a synthetic fixture")
-        rows = json.loads((HERE.parent / "data/3856649.json").read_text())["entries"]
+        rows = json.loads((HERE.parent / "data/3862672.json").read_text())["entries"]
         self.index = {(r["kind"], r["name"]): r for r in rows}
         self.calls = fixture["calls"]
         for sample in self.calls:
@@ -56,7 +56,7 @@ def main():
     fixture = json.loads((HERE / "observer.json").read_text())
     observer = Observer(fixture)
     root = HERE.parent / "data"
-    notes = json.loads((root / "3856649-notes.json").read_text())["commands"]
+    notes = json.loads((root / "3862672-notes.json").read_text())["commands"]
     index = observer.index
     for sample in fixture["calls"]:
         name = sample["command"]

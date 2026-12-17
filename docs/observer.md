@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [First connection](start.md) · [Events](events.md)
 
-Suppose you want a panel showing your ship, its attitude and a nearby landmark. Start with the following five commands. These are proposed reads for build 3856649. The response keys below are static clues, not a complete response contract.
+Suppose you want a panel showing your ship, its attitude and a nearby landmark. Start with the following five commands. These are proposed reads for build 3862672. The response keys below are static clues, not a complete response contract.
 
 | Read | What to check | When to pause |
 | --- | --- | --- |

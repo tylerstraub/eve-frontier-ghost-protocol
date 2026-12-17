@@ -6,15 +6,15 @@ Start with `builds.json`. The `current` value identifies the latest reviewed edi
 
 ## File map
 
-Replace the numeric prefix with the selected edition. The links below use 3856649.
+Replace the numeric prefix with the selected edition. The static and proposed files below use 3862672. The companion observations are specific to 3856649.
 
 | Question | File | Selection |
 | --- | --- | --- |
-| What inputs or payload fields exist? | [Declarations](3856649.json) | Find one entry in `entries` by both `kind` and `name`. |
-| What can a command return? | [Static notes](3856649-notes.json) | `commands[name]` includes possible shapes, nested fields and refusal evidence. |
-| Which checks or ID sources matter? | [Conditions](3856649-conditions.json) | Resolve each `requires` label in `conditions`. Look up `argument_reads[name]` and `argument_notes[name]` when present. |
-| What triggers an event? | [Static notes](3856649-notes.json) | Read `events[name]` and, where recorded, `event_sources[name]`. |
-| What might a consumer read afterward? | [Proposals](3856649-reconciliation.json) | `events[name].read` can be null. These suggestions do not establish delivery. |
+| What inputs or payload fields exist? | [Declarations](3862672.json) | Find one entry in `entries` by both `kind` and `name`. |
+| What can a command return? | [Static notes](3862672-notes.json) | `commands[name]` includes possible shapes, nested fields and refusal evidence. |
+| Which checks or ID sources matter? | [Conditions](3862672-conditions.json) | Resolve each `requires` label in `conditions`. Look up `argument_reads[name]` and `argument_notes[name]` when present. |
+| What triggers an event? | [Static notes](3862672-notes.json) | Read `events[name]` and, where recorded, `event_sources[name]`. |
+| What might a consumer read afterward? | [Proposals](3862672-reconciliation.json) | `events[name].read` can be null. These suggestions do not establish delivery. |
 | How do MCP tools accept arguments? | [Observed schemas](3856649-mcp.json) | Inspect `tools` and the pairing state. |
 | What did isolated input tests return? | [Unpaired observations](3856649-unpaired.json) | Inspect `cases` with the recorded protocol and modes. This file is specific to 3856649. |
 

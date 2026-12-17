@@ -2,7 +2,9 @@
 
 Unofficial, build-specific documentation for developers and coding agents building tools for EVE Frontier.
 
-**Cycle 8 · Stillness 3856649** · 297 commands and 44 events · 25 groups · December 16, 2026
+**Cycle 8 · Stillness 3862672** · 297 commands and 44 events · 25 groups · December 17, 2026
+
+[Sigils 0.8.2.0](docs/changes-3862672.md) changes how pilots take back flight controls. [Chista](docs/companion.md#chista-command-access) now has eleven default commands. Live and MCP observations remain on their original builds.
 
 [Find your build](docs/builds.md) · [Browse the reference](reference/README.md) · [First connection](docs/start.md) · [Agent guide](AGENTS.md) · [JSON file map](data/README.md)
 
@@ -16,7 +18,7 @@ python3 tools/lookup.py event cast_arrived
 python3 tools/lookup.py list --kind command --scope observe --effect read
 ```
 
-The [lookup](data/README.md#query-one-record) defaults to the [current snapshot](data/3856649.json). Put `--build 3847335` before the command to query the [previous edition](data/3847335.json). Keep command and event names separate. Both kinds include `fleet_broadcast`.
+The [lookup](data/README.md#query-one-record) defaults to the [current snapshot](data/3862672.json). Put `--build 3856649` before the command to query the [previous edition](data/3856649.json). Keep command and event names separate. Both kinds include `fleet_broadcast`.
 
 ## What the evidence covers
 
@@ -24,7 +26,7 @@ The [lookup](data/README.md#query-one-record) defaults to the [current snapshot]
 | --- | --- |
 | [Static declarations](docs/catalog.md) | Input types, defaults, event payloads, scopes and effects by build. |
 | [Result notes](docs/results.md) | Possible return branches, nested fields and refusal reasons. |
-| [Live observer sweep](docs/observer-3856649.md#extended-read-only-sweep) | One session exposed 295 commands and 44 events. Of 39 reads attempted, 37 succeeded and two returned `not_docked`. |
+| [Live observer sweep](docs/observer-3856649.md#extended-read-only-sweep) | One 3856649 session exposed 295 commands and 44 events. Of 39 reads attempted, 37 succeeded and two returned `not_docked`. |
 | [Proposed event checks](reference/reconciliation.md) | Candidate reads for checking later state. Delivery and timing remain unverified. |
 
 > [!WARNING]
@@ -68,6 +70,6 @@ The [lookup](data/README.md#query-one-record) defaults to the [current snapshot]
 
 Read the [catalog conventions](docs/catalog.md) before comparing editions. For reproducible results, record the client build and Git commit. A tag preserves an initial edition, and main includes later corrections.
 
-[Changes in 3856649](docs/changes-3856649.md) · [Open questions](docs/builds.md#what-remains-open) · [Report a correction](CONTRIBUTING.md) · [Change history](CHANGELOG.md)
+[Changes in 3862672](docs/changes-3862672.md) · [Open questions](docs/builds.md#what-remains-open) · [Report a correction](CONTRIBUTING.md) · [Change history](CHANGELOG.md)
 
 This independent project has no affiliation with or endorsement from Fenris Creations. The game, its names and its assets belong to their respective owners. Check the current in-game terms and [official EVE Frontier news](https://evefrontier.com/en/news). This repository distributes no client files, account data or pairing credentials.

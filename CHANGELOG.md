@@ -1,5 +1,9 @@
 # Change history
 
+## 2026-12-17 · Stillness 3862672
+
+Added the [Sigils comparison](docs/changes-3862672.md), pilot takeover warning and [eleven-command Chista table](docs/companion.md#chista-command-access). The declared catalog is stable. Previous observations and snapshots retain their build numbers.
+
 ## 2026-12-16 · Offline lookups for developers and agents
 
 Added a [build-aware lookup](data/README.md#query-one-record), [agent guide](AGENTS.md) and regression tests across both reviewed editions. The command and event snapshots are unchanged.

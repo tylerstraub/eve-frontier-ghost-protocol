@@ -1,5 +1,6 @@
 """Offline regression tests for command and event retrieval."""
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -47,6 +48,28 @@ class LookupTests(unittest.TestCase):
         self.assertNotIn("proposed", edition.lookup("command", "fleet_broadcast"))
         self.assertIsNone(edition.lookup("event", "chat_message")["static"]["producer"])
         self.assertNotIn("producer", Edition(3847335).lookup("event", "chat_message")["static"])
+
+    def test_sigils_handoff(self):
+        previous, current = Edition(3856649), Edition(3862672)
+        self.assertEqual(previous.rows, current.rows)
+        self.assertNotIn("warning", previous.notes["commands"]["set_flight_input"])
+        self.assertIn("brake", current.lookup("command", "set_flight_input")["static"]["notes"]["warning"])
+        self.assertEqual(current.rows["command", "list_objectives"]["effect"], "read")
+        for kind in ("command", "event"):
+            self.assertEqual(current.lookup(kind, "fleet_broadcast")["static"]["declaration"]["kind"], kind)
+
+    def test_chista_table(self):
+        guide = (DATA.parent / "docs/companion.md").read_text()
+        table = guide.split("### Chista command access", 1)[1].split("###", 1)[0]
+        names = re.findall(r"`(\w+)`", "\n".join(row for row in table.splitlines() if row.startswith("|")))
+        self.assertEqual(len(names), 11)
+        self.assertEqual(len(set(names)), 11)
+        self.assertNotIn("list_objectives", names)
+        edition = Edition(3862672)
+        for name in names:
+            row = edition.rows["command", name]
+            expected = ("ship", "act") if name in {"directional_scan", "set_module_online"} else ("observe", "read")
+            self.assertEqual((row["scope"], row["effect"]), expected)
 
     def test_wrong_build_or_name(self):
         for args in (["--build", "0", "command", "get_direction"],

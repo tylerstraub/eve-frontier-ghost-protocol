@@ -1,5 +1,5 @@
 {
-  "current": 3856649,
+  "current": 3862672,
   "builds": [
     {
       "build": 3847335,
@@ -32,6 +32,17 @@
       "commands": 297,
       "events": 44,
       "snapshot_sha256": "97a3817feb09b3087341c3999f521b219c73fcbcd40856d77f504ad092d89179"
+    },
+    {
+      "build": 3862672,
+      "client_api_baseline": 3862672,
+      "sha256": {
+        "code.ccp": "906878a542acacd28aa0b8a1b17a872e9baf1c79b4df1a59f3be7fdc3c06684b",
+        "bin64/ghostprotocol.exe": "a07261a856a7519cae80907b16bc4a95d51fca8e21e3768d153137f6c8fc2b63"
+      },
+      "commands": 297,
+      "events": 44,
+      "snapshot_sha256": "ecb45bae894b11b30f5f81f7fe4e097d1fe426a0cae836e6eb0e53fc3baceffc"
     }
   ]
 }

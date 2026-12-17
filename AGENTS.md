@@ -8,8 +8,8 @@ This repository contains unofficial, build-specific reference material. Work off
 2. From the repository root, use Python 3.10+ with no dependencies. Substitute the requested build and exact name.
 
 ```sh
-python3 tools/lookup.py --build 3856649 command get_direction
-python3 tools/lookup.py --build 3856649 event cast_arrived
+python3 tools/lookup.py --build 3862672 command get_direction
+python3 tools/lookup.py --build 3862672 event cast_arrived
 python3 tools/lookup.py list --kind command --group nav --scope observe --effect read
 ```
 
