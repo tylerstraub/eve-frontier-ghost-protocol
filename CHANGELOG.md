@@ -1,5 +1,9 @@
 # Change history
 
+## 2026-12-17 · Independent client documentation
+
+Added the [direct JSON-RPC walkthrough](docs/direct-client.md) and five checked synthetic sessions covering all ten local methods, mixed batch outcomes, interleaved notifications and failures. No live independent client is claimed.
+
 ## 2026-12-17 · Offline companion observations
 
 [Four companion builds](docs/companion-rpc.md) were tested against a synthetic Windows pipe server. The observed combined waits could return an event written before the nested call replied. The game-side declarations are unchanged.

@@ -91,6 +91,95 @@ class WireTests(unittest.TestCase):
         self.assertEqual(model.state, "ready")
         self.assertEqual(reply, {"jsonrpc": "2.0", "id": first["id"], "result": {"protocol": 1}})
 
+    def test_synthetic_sessions(self):
+        examples = json.loads((ROOT / "data/3862672-rpc-examples.json").read_text())
+        self.assertEqual((examples["build"], examples["evidence"]), (RPC["build"], "synthetic"))
+        sessions = examples["sessions"]
+        self.assertEqual(set(sessions), {"observer", "reconnected", "batch", "version_error", "writer_shapes"})
+        guide = (ROOT / "docs/direct-client.md").read_text()
+        seen = set()
+        for name, frames in sessions.items():
+            self.assertIn(f"`{name}`", guide)
+            model = Model()
+            pending = {}
+            for frame in frames:
+                self.assertEqual(len(frame), 1)
+                direction, body = next(iter(frame.items()))
+                self.assertIn(direction, ("send", "receive"))
+                batch = isinstance(body, list)
+                messages = body if batch else [body]
+                if direction == "send":
+                    self.assertFalse(pending)
+                    self.assertLessEqual(len(json.dumps(body).encode()), LIMIT["request_bytes"])
+                    if batch:
+                        self.assertTrue(all(m["method"] == "call" for m in messages))
+                        self.assertTrue(all(model.batch_eligibility([m["params"]["command"] for m in messages])))
+                for msg in messages:
+                    self.assertEqual(msg["jsonrpc"], RPC["jsonrpc"])
+                    if direction == "send":
+                        method = msg["method"]
+                        seen.add(method)
+                        self.assertNotIn(msg["id"], pending)
+                        pending[msg["id"]] = method
+                        if name == "version_error":
+                            self.assertRaisesRegex(ValueError, "version", model.accept, msg)
+                            self.assertEqual(model.state, "closed")
+                        else:
+                            model.accept(msg)
+                        params = msg.get("params", {})
+                        if "auth" in params:
+                            self.assertEqual(set(params["auth"]), set(RPC["objects"]["auth"]))
+                            role = "writer" if name == "writer_shapes" else "observer"
+                            self.assertEqual(params["auth"], {"character": "Example", "token": f"<fictional-{role}>"})
+                        if method == "call":
+                            row = COMMANDS[params["command"]]
+                            self.assertEqual((row["scope"], row["effect"]), ("observe", "read"))
+                        if "control" in params:
+                            self.assertEqual(params["control"], {"controller_id": "example", "lease": "<fictional-lease>"})
+                    elif "method" in msg:
+                        self.assertEqual(model.state, "subscribed")
+                        self.assertEqual(msg["method"], RPC["notification_method"])
+                        self.assertNotIn("id", msg)
+                        self.assertEqual(pending, {"d": "call"})
+                    else:
+                        method = pending.pop(msg["id"])
+                        self.assertNotEqual("result" in msg, "error" in msg)
+                        if "error" in msg:
+                            error = msg["error"]
+                            self.assertIn(error["data"]["code"], RPC["errors"][str(error["code"])])
+                        elif method != "call":
+                            self.assertEqual(set(msg["result"]), set(RPC["methods"][method]["result"]))
+                if batch and direction == "receive":
+                    self.assertFalse(pending)
+                    self.assertEqual(sum("error" in m for m in messages), 1)
+            self.assertFalse(pending)
+        self.assertEqual(seen, RPC["methods"].keys())
+
+    def test_observer_walkthrough(self):
+        frames = json.loads((ROOT / "data/3862672-rpc-examples.json").read_text())["sessions"]["observer"]
+        requests = {f["send"]["id"]: f["send"] for f in frames if "send" in f}
+        results = {r["id"]: r["result"] for f in frames if "receive" in f
+                   for r in [f["receive"]] if "result" in r}
+        guide = (ROOT / "docs/direct-client.md").read_text()
+        self.assertEqual(json.loads(re.search(r"```json\n(.*?)\n```", guide, re.S)[1]), requests["d"])
+        self.assertEqual(requests["p"]["params"]["scopes"], ["observe"])
+        self.assertEqual(results["p"]["scopes"], ["observe"])
+        self.assertEqual(results["p"]["token"], requests["c"]["params"]["auth"]["token"])
+        entries = json.loads((ROOT / "data/3862672.json").read_text())["entries"]
+        snapshot = {(row["kind"], row["name"]): row for row in entries}
+        for kind in ("command", "event"):
+            for row in results["c"][kind + "s"]:
+                actual = snapshot[kind, row["name"]]
+                for field in ("scope", "effect", "group"):
+                    self.assertEqual(row[field], actual[field])
+                schema = row["input_schema" if kind == "command" else "payload_schema"]
+                self.assertEqual(schema["properties"].keys(), actual["fields"].keys())
+        self.assertEqual(results["a"]["commands"][0]["name"], requests["d"]["params"]["command"])
+        self.assertIs(results["a"]["commands"][0]["available"], True)
+        self.assertEqual(requests["s"]["params"]["events"], results["s"]["events"])
+        self.assertIs(results["d"]["docked"], False)
+        self.assertIs(results["fresh"]["docked"], True)
+
     def test_frames(self):
         body = '{"label":"☀"}'.encode()
         frame = struct.pack(">I", len(body)) + body

@@ -1,6 +1,6 @@
 # Inside the local JSON-RPC connection
 
-[Transport overview](transport.md) · [Machine-readable contract](../data/3862672-rpc.json) · [Offline example](../examples/rpc.py)
+[Direct client guide](direct-client.md) · [Transport overview](transport.md) · [Machine-readable contract](../data/3862672-rpc.json) · [Offline example](../examples/rpc.py)
 
 **Stillness 3862672 · Static implementation evidence.** This describes the game end of a local connection. The companion speaks [MCP](mcp.md) to a host and acts as a client of this separate interface. MCP initialization, tool names, tool errors and character selection belong to the outer interface. No live pipe or companion exchange was used to derive this contract.
 
@@ -15,7 +15,7 @@ The registry advertises schema 1, instance ID, process ID, endpoint, start and h
 | Windows named pipe, `pipe_name` | Duplex message mode. Receive one message and write one encoded frame per bounded write. | Request up to 65,536 bytes. No general Windows reply ceiling inferred from the event limit. |
 | Linux or macOS Unix socket, `socket_path` | Four-byte unsigned big-endian payload byte count followed by exactly that many bytes. Zero length is rejected. | Request up to 65,536 bytes, outgoing payload up to 1,048,576 bytes. |
 
-These are implementation branches. The Windows game running under a compatibility layer can still select Windows pipes. Presence of Unix code does not establish a supported native release. The transport selects local access controls independently of in-game permission. Use the approved companion and player consent for integrations.
+These are implementation branches. The Windows game running under a compatibility layer can still select Windows pipes. Presence of Unix code does not establish a supported native release. The transport selects local access controls independently of in-game permission. Check player consent and local access rules for both companion and [direct clients](direct-client.md).
 
 The frame body is UTF-8 JSON. There is no stdio line delimiter in this framing. Outgoing serialization uses compact separators and rejects non-finite numbers. Integers with magnitude above 9,007,199,254,740,991 become decimal strings recursively, except for the top-level reply ID. Preserve strings exactly. See [decoding](decoding.md).
 

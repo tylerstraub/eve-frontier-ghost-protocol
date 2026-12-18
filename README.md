@@ -4,9 +4,13 @@ Unofficial, build-specific documentation for developers and coding agents buildi
 
 **Cycle 8 · Stillness 3862672** · 297 commands and 44 events · 25 groups · December 17, 2026
 
-[Sigils 0.8.2.0](docs/changes-3862672.md) changes how pilots take back flight controls. [Chista](docs/companion.md#chista-command-access) now has eleven default commands. Live and MCP observations remain on their original builds.
+[Sigils 0.8.2.0](docs/changes-3862672.md) changes how pilots take back flight controls. [Chista](docs/companion.md#chista-command-access) now has eleven default commands. See the [offline companion findings](docs/companion-rpc.md) and [live observer evidence](docs/observer-3856649.md) for their respective builds.
 
 [Find your build](docs/builds.md) · [Browse the reference](reference/README.md) · [First connection](docs/start.md) · [Agent guide](AGENTS.md) · [JSON file map](data/README.md)
+
+## Build without MCP
+
+Start with the [direct JSON-RPC client guide](docs/direct-client.md). Follow [five synthetic exchanges](data/3862672-rpc-examples.json) from discovery through consent, reads, subscriptions and recovery. The [wire contract](docs/rpc.md) and [JSON Schema](data/3862672-rpc.schema.json) describe the game interface. Independent live interoperability remains unverified.
 
 ## Look up a command or event
 

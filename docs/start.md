@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [Permissions](permissions.md) · [Troubleshooting](transport.md)
 
+For a client that connects directly to the game, use the [direct JSON-RPC guide](direct-client.md). The instructions below use the bundled companion.
+
 The Windows build includes `bin64/ghostprotocol.exe`. Its help text describes a command-line interface and an MCP server. The following is a proposed first check based on shipped help and client declarations. We have yet to test the sequence in a live session.
 
 For Linux, see the [native Steam guide](https://github.com/tylerstraub/eve-frontier-linux/blob/main/guides/ghost-protocol.md) and [unpaired MCP observations](mcp.md#observed-before-pairing).

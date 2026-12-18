@@ -16,7 +16,7 @@ MCP host ── stdio ───┘
 
 The advertised MCP argument pattern is `mcp --program <NAME>`. Use the approved program name and the matching installation. Confirm it with `mcp --help` before adding an MCP server. Inspect every tool your MCP host would automatically approve. A remote relay or public listener is unnecessary for this design. No fixed HTTP endpoint was identified.
 
-The Windows registry of running instances uses JSON files under `%LOCALAPPDATA%\frontier-client-api\registry`. This is a directory, distinct from the Windows Registry. The pipe name follows `\\.\pipe\frontier_client_api_<pid>_<suffix>`. Let the companion discover it. Instance records can contain personal data. Never publish them.
+The Windows registry of running instances uses JSON files under `%LOCALAPPDATA%\frontier-client-api\registry`. This is a directory, distinct from the Windows Registry. The pipe name follows `\\.\pipe\frontier_client_api_<pid>_<suffix>`. Use the advertised endpoint. See [direct discovery](direct-client.md#bind-to-one-local-instance) for clients that skip MCP. Instance records can contain personal data. Never publish them.
 
 ## The local RPC vocabulary
 

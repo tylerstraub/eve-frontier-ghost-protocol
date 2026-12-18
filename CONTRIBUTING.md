@@ -32,6 +32,8 @@ git diff --check
 
 Review the RPC supplement and its type projection in `tools/rpc_schema.py` before advancing the build. Check the generated schema alongside the pages. Keep historical wire snapshots intact.
 
+Keep the [direct guide](docs/direct-client.md), build-specific RPC examples and offline checks in sync. Preserve fictional placeholders and mark negative cases. Recheck catalog fields, scopes, effects and result branches against the selected edition. Validate individual frame bodies, not the surrounding session file.
+
 Keep the matching supplemental notes file in sync. In commands, key_sets lists direct return shapes, partial_keys lists possible fields, nested lists selected children by path, game_errors lists literal reasons and mentions links related commands. Use warning for compatibility issues. In events, summarize the trigger and any important exclusions in original language. Record producer evidence separately in `event_sources`. Null means the static review did not locate a producer. Never fill missing fields from a guess.
 
 The matching conditions file maps declared checks to situation names. Keep argument links limited to commands classified as reads, review zero values against the current annotations and rerun the decoder if its guide examples change.

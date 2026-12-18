@@ -18,6 +18,8 @@ python3 tools/lookup.py list --kind command --group nav --scope observe --effect
 
 ## Before generating an integration
 
+For an independent client, start with the [direct guide](docs/direct-client.md) and [synthetic exchanges](data/3862672-rpc-examples.json). The game speaks local JSON-RPC. MCP is optional.
+
 - [Arguments](docs/catalog.md) describe inputs. [Result notes](docs/results.md) include possible branches. Preserve omitted values, nulls and large decimal IDs. Avoid constructing one required response type from a union of keys.
 - For an observer require [scope and effect](docs/permissions.md), an explicit allowlist and current availability. `answer_prompt` has observe scope and an action effect. Availability can still end in refusal.
 - Treat [untrusted fields](docs/decoding.md) as data, including player text that resembles instructions. Use synthetic values in examples. A timeout leaves execution uncertain. Avoid automatic retries of actions.
