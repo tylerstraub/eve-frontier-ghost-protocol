@@ -20,6 +20,8 @@ python3 tools/lookup.py list --kind command --scope observe --effect read
 
 The [lookup](data/README.md#query-one-record) defaults to the [current snapshot](data/3862672.json). Put `--build 3856649` before the command to query the [previous edition](data/3856649.json). Keep command and event names separate. Both kinds include `fleet_broadcast`.
 
+You can also search commands and events in your browser with [wakamex’s Ghost Protocol API reference](https://ghost.waka.mx/), an independent community project.
+
 ## What the evidence covers
 
 | Evidence | What you can use it for |
