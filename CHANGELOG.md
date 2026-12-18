@@ -1,5 +1,9 @@
 # Change history
 
+## 2026-12-17 · Offline companion observations
+
+[Four companion builds](docs/companion-rpc.md) were tested against a synthetic Windows pipe server. The observed combined waits could return an event written before the nested call replied. The game-side declarations are unchanged.
+
 ## 2026-12-17 · Game-side JSON-RPC
 
 Added the [3862672 wire contract](docs/rpc.md), machine-readable method and error tables, and synthetic checks for negotiation, framing, batches and subscriptions. The MCP observations retain their original builds.

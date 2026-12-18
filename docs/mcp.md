@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [Local transport](transport.md) · [Permissions](permissions.md) · [Ghosts and Chista](companion.md)
 
+[Offline companion tests](companion-rpc.md) trace four Windows builds against a synthetic client, including direct and compact tools, command pipe reuse and event timing.
+
 ## Observed after pairing
 
 The [live 3856649 check](observer-3856649.md#paired-mcp-discovery) found eight compact tools, including three pilot task tools. The five common schemas matched. A passive wait reported a timeout through the tool error channel.
@@ -48,7 +50,7 @@ A compact server can route many different commands through the same tool. Automa
 
 ## Waits have boundaries
 
-The shipped tool description allows an optional call inside `wait_for_event`. It describes only events **after that call finishes** as eligible. An event during the call can therefore be missed. A failed call ends the wait. A timeout cannot establish that the action failed. If no character or call is specified, a wait can span multiple characters. Check the event source.
+The shipped tool description allows an optional call inside `wait_for_event`. It describes only events **after that call finishes** as eligible. In [controlled tests](companion-rpc.md#combined-waits-and-ordering) the companion also returned notifications written before the call reply. Do not rely on a strict boundary or guaranteed delivery. A failed call ends the wait. A timeout cannot establish that the action failed. If no character or call is specified, a wait can span multiple characters. Check the event source.
 
 Use an independent subscription and fresh state when a transient event matters. Do not assume that a fleet supervisor cursor provides replay for a regular subscription.
 

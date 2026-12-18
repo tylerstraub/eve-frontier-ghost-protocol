@@ -44,6 +44,7 @@ You can also search commands and events in your browser with [wakamex’s Ghost 
 | Choose compact or full MCP tools | [MCP layouts and character selection](docs/mcp.md) |
 | Connect an MCP client or interpret RPC errors | [Local transport and troubleshooting](docs/transport.md) |
 | Understand the game-side JSON-RPC connection | [Wire contract](docs/rpc.md) · [3862672 data](data/3862672-rpc.json) · [Synthetic checks](examples/rpc.py) |
+| See which RPCs the Windows companion sends | [Four-build synthetic client experiment](docs/companion-rpc.md) |
 | Validate MCP inputs and waits | [Argument examples](docs/mcp-inputs.md) · [3856649 tool schemas](data/3856649-mcp.json) |
 | Run the Windows companion on Linux | [Native Steam launcher](https://github.com/tylerstraub/eve-frontier-linux/blob/main/guides/ghost-protocol.md) · [Unpaired MCP results](docs/mcp.md#observed-before-pairing) |
 | Understand Ghosts, Army of One, Swarm and Chista | [Companion architecture](docs/companion.md) |

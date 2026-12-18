@@ -129,6 +129,8 @@ The schema cannot enforce connection state, raw byte limits, unique IDs, command
 
 ## Comparing the MCP surface
 
+The [separate companion experiment](companion-rpc.md) exercised these interfaces against an offline mock. It observed concrete request sequences without a real grant. The table below describes the earlier live evidence.
+
 These are semantic correspondences between the [3856649 observations](observer-3856649.md#paired-mcp-discovery) and the 3862672 dispatcher. They do not assert a particular trace or number of round trips.
 
 | Outer operation | Closest local operation | Remaining question |
@@ -144,4 +146,4 @@ A command result and an MCP tool result can have different wrappers. An MCP erro
 
 ### Companion evidence
 
-In all four pinned Windows executables, static inspection found adjacent names for the writer methods, the JSON-RPC envelope and the command and arguments pair. The handshake version key illustrates a limit of plain string searches. There were zero contiguous ASCII matches for `ctl_version` but three matching sequences per executable that construct the key with overlapping writes. These findings support shared vocabulary. They leave actual serialization order, reachability and behavior in a particular MCP session open.
+In all four pinned Windows executables, static inspection found adjacent names for the writer methods, the JSON-RPC envelope and the command and arguments pair. The handshake version key illustrates a limit of plain string searches. There were zero contiguous ASCII matches for `ctl_version` but three matching sequences per executable that construct the key with overlapping writes. The [synthetic pipe experiment](companion-rpc.md) separately confirmed the version parameter in requests from all four companions. These static findings support shared vocabulary. They leave actual serialization order, reachability and behavior in a particular MCP session open.
