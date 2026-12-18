@@ -141,3 +141,7 @@ These are semantic correspondences between the [3856649 observations](observer-3
 | pilot_task, pilot_task_status, pilot_task_stop | No matching top-level game RPC in this inventory | Task execution and orchestration |
 
 A command result and an MCP tool result can have different wrappers. An MCP error can occur before any game request reaches the dispatcher.
+
+### Companion evidence
+
+In all four pinned Windows executables, static inspection found adjacent names for the writer methods, the JSON-RPC envelope and the command and arguments pair. The handshake version key illustrates a limit of plain string searches. There were zero contiguous ASCII matches for `ctl_version` but three matching sequences per executable that construct the key with overlapping writes. These findings support shared vocabulary. They leave actual serialization order, reachability and behavior in a particular MCP session open.
