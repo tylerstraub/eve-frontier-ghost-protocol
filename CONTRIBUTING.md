@@ -26,8 +26,11 @@ python3 examples/observer.py
 python3 examples/decoding.py
 python3 examples/freshness.py
 python3 examples/unpaired.py
+python3 examples/rpc.py
 git diff --check
 ```
+
+Review the RPC supplement and its type projection in `tools/rpc_schema.py` before advancing the build. Check the generated schema alongside the pages. Keep historical wire snapshots intact.
 
 Keep the matching supplemental notes file in sync. In commands, key_sets lists direct return shapes, partial_keys lists possible fields, nested lists selected children by path, game_errors lists literal reasons and mentions links related commands. Use warning for compatibility issues. In events, summarize the trigger and any important exclusions in original language. Record producer evidence separately in `event_sources`. Null means the static review did not locate a producer. Never fill missing fields from a guess.
 

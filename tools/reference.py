@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import rpc_schema
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/3862672.json"
@@ -419,6 +420,12 @@ def main():
     parser.add_argument("--check", action="store_true")
     check = parser.parse_args().check
     expected = dict(pages())
+    wire_path = DATA.with_name(DATA.stem + "-rpc.schema.json")
+    wire = rpc_schema.render(int(DATA.stem))
+    if check and wire_path.read_text() != wire:
+        raise SystemExit("Stale RPC schema")
+    if not check:
+        wire_path.write_text(wire)
     if check:
         check_builds()
         check_coverage()

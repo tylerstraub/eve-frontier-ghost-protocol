@@ -39,3 +39,9 @@ For an event, `static.notes` is a trigger summary. A null `static.producer` mean
 The list command intersects any supplied kind, group, scope and effect filters. An empty list is valid. For build 3856649, the observer filter above returns 103 declared reads. The [observed session](../docs/observer-3856649.md#catalog-and-permissions) exposed 102 of them and marked 95 available. A static filter cannot authorize a live call. An unknown name, wrong kind, unavailable edition or failed validation exits with status 2 and a diagnostic on standard error. No edition fallback occurs. Omitting `--build` selects `current`.
 
 The lookup cannot tell which commands a player can see or run. For observed field counts and exceptions, see the [3856649 observer sweep](../docs/observer-3856649.md#extended-read-only-sweep).
+
+## Local RPC
+
+[3862672-rpc.json](3862672-rpc.json) describes the [game-side contract](../docs/rpc.md). Select methods by exact name. Required and optional refer to params. Result arrays describe successful keys, with null for command-specific shapes. Objects list nested fields. States map successful inputs to the next state, excluding failures and disconnects. Numeric error codes are string keys. This supplement is specific to 3862672.
+
+[3862672-rpc.schema.json](3862672-rpc.schema.json) describes canonical frame bodies and method results. Regenerate it with `python3 tools/reference.py` after reviewing the RPC table, command snapshot and type projection in `tools/rpc_schema.py`. See [schema limits](../docs/rpc.md#validate-a-decoded-message).

@@ -1,5 +1,9 @@
 # Change history
 
+## 2026-12-17 · Game-side JSON-RPC
+
+Added the [3862672 wire contract](docs/rpc.md), machine-readable method and error tables, and synthetic checks for negotiation, framing, batches and subscriptions. The MCP observations retain their original builds.
+
 ## 2026-12-17 · Static evidence and lookup refinements
 
 Added [return path summaries](docs/results.md#compare-return-paths) and annotated four delegated refusals on 3862672. Expanded the [chat event review](docs/events.md#producer-coverage-and-cast-history) across four builds. The declarations and live observations are unchanged.

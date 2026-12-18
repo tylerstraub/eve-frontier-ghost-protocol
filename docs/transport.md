@@ -20,6 +20,8 @@ The Windows registry of running instances uses JSON files under `%LOCALAPPDATA%\
 
 ## The local RPC vocabulary
 
+See the [wire contract](rpc.md) for framing, negotiation, method parameters, error categories and queue behavior.
+
 | Method | Role in this build |
 | --- | --- |
 | `handshake` | JSON-RPC 2.0 with `ctl_version`, protocol major 1. |
