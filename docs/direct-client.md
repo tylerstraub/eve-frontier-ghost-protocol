@@ -4,7 +4,7 @@
 
 **Stillness 3869583. MCP is optional.** The game implements its own local JSON-RPC 2.0 interface. An independent client can use that interface without hosting MCP or invoking the companion for each request. It must handle local discovery, negotiation, player consent, credentials, request correlation and recovery itself.
 
-The game-side contract is based on static analysis. [Four Windows companions](companion-rpc.md) were observed against synthetic clients. The [earlier live observer](observer-3856649.md) used the companion. An independent client has yet to complete a live, authenticated session in this research.
+The game-side contract is based on static analysis. [Windows companions from five builds](companion-rpc.md) were observed against synthetic clients. The [earlier live observer](observer-3856649.md) used the companion. An independent client has yet to complete a live, authenticated session in this research.
 
 ## Start with one observer
 

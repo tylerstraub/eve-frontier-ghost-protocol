@@ -13,7 +13,8 @@
 | 3847335 | 1.0.0+475 |
 | 3849587 | 1.0.0+519 |
 | 3856649 | 1.0.0+539 |
-| 3869583 | 1.0.0+570 |
+| 3862672 | 1.0.0+570 |
+| 3869583 | 1.0.0+613 |
 
 The observations below concern these fixtures. The real game checks a grant on protected methods. Here the unpaired companion sent an auth object containing only the character name. The mock accepted it to let us examine routing. An unpaired request like this falls outside the [canonical authorized request schema](../data/3869583-rpc.schema.json). The real dispatcher can return `not_paired`. No synthetic success establishes permission.
 
