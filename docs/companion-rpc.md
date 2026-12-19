@@ -13,9 +13,9 @@
 | 3847335 | 1.0.0+475 |
 | 3849587 | 1.0.0+519 |
 | 3856649 | 1.0.0+539 |
-| 3862672 | 1.0.0+570 |
+| 3869583 | 1.0.0+570 |
 
-The observations below concern these fixtures. The real game checks a grant on protected methods. Here the unpaired companion sent an auth object containing only the character name. The mock accepted it to let us examine routing. An unpaired request like this falls outside the [canonical authorized request schema](../data/3862672-rpc.schema.json). The real dispatcher can return `not_paired`. No synthetic success establishes permission.
+The observations below concern these fixtures. The real game checks a grant on protected methods. Here the unpaired companion sent an auth object containing only the character name. The mock accepted it to let us examine routing. An unpaired request like this falls outside the [canonical authorized request schema](../data/3869583-rpc.schema.json). The real dispatcher can return `not_paired`. No synthetic success establishes permission.
 
 ## One message per pipe write
 
@@ -85,7 +85,7 @@ This conflicts with a strict reading of the [tool description](mcp.md#waits-have
 
 ## Which error information survived MCP
 
-In compact reuse mode the mock returned one synthetic failure for each of the [20 number and category combinations](../data/3862672-rpc.json). Every case produced an MCP tool error. The numeric code, category, fictional message and a marker in the nested reason were all detectable in the serialized tool result. This check does not promise stable field paths or prove the game can return every error for that particular command. The next call after each failure started with a fresh handshake.
+In compact reuse mode the mock returned one synthetic failure for each of the [20 number and category combinations](../data/3869583-rpc.json). Every case produced an MCP tool error. The numeric code, category, fictional message and a marker in the nested reason were all detectable in the serialized tool result. This check does not promise stable field paths or prove the game can return every error for that particular command. The next call after each failure started with a fresh handshake.
 
 A successful fixture object containing a large decimal string, explicit null and false round-tripped through MCP text content with those types intact. Parse such content as data and keep the [untrusted-field guidance](decoding.md) in effect.
 

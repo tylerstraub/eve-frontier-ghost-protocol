@@ -1,0 +1,67 @@
+{
+  "build": 3869583,
+  "evidence": "synthetic",
+  "sessions": {
+    "observer": [
+      {"send": {"jsonrpc":"2.0","id":"h","method":"handshake","params":{"ctl_version":"1.0.0"}}},
+      {"receive": {"jsonrpc":"2.0","id":"h","result":{"protocol":1}}},
+      {"send": {"jsonrpc":"2.0","id":"p","method":"pair","params":{"program":"Example Observer","character":"Example","scopes":["observe"]}}},
+      {"receive": {"jsonrpc":"2.0","id":"p","result":{"program":"Example Observer","character":"Example","scopes":["observe"],"created":"2026-01-01T00:00:00Z","token":"<fictional-observer>"}}},
+      {"send": {"jsonrpc":"2.0","id":"c","method":"catalog","params":{"auth":{"character":"Example","token":"<fictional-observer>"}}}},
+      {"receive": {"jsonrpc":"2.0","id":"c","result":{
+        "commands":[
+          {"name":"available_commands","group":"api","description":"Example availability query","scope":"observe","effect":"read","max_duration_s":10,"input_schema":{"type":"object","properties":{"only_available":{"type":"boolean","default":false}},"additionalProperties":false},"output":{"untrusted":[]}},
+          {"name":"get_dock_status","group":"nav","description":"Example dock query","scope":"observe","effect":"read","max_duration_s":10,"input_schema":{"type":"object","properties":{},"additionalProperties":false},"output":{"untrusted":[]}}
+        ],
+        "events":[
+          {"name":"dock_changed","group":"nav","description":"Example dock update","scope":"observe","effect":"read","payload_schema":{"type":"object","properties":{"docked":{"type":"boolean"},"point_id":{"type":"integer"}},"required":["docked","point_id"],"additionalProperties":false},"output":{"untrusted":[]}}
+        ]
+      }}},
+      {"send": {"jsonrpc":"2.0","id":"a","method":"call","params":{"auth":{"character":"Example","token":"<fictional-observer>"},"command":"available_commands","arguments":{"only_available":false}}}},
+      {"receive": {"jsonrpc":"2.0","id":"a","result":{"commands":[{"name":"get_dock_status","scope":"observe","group":"nav","available":true}]}}},
+      {"send": {"jsonrpc":"2.0","id":"s","method":"subscribe","params":{"auth":{"character":"Example","token":"<fictional-observer>"},"events":["dock_changed"]}}},
+      {"receive": {"jsonrpc":"2.0","id":"s","result":{"events":["dock_changed"]}}},
+      {"send": {"jsonrpc":"2.0","id":"d","method":"call","params":{"auth":{"character":"Example","token":"<fictional-observer>"},"command":"get_dock_status","arguments":{}}}},
+      {"receive": {"jsonrpc":"2.0","method":"event","params":{"event":"dock_changed","time":1000.5,"payload":{"docked":true,"point_id":"9007199254740993"}}}},
+      {"receive": {"jsonrpc":"2.0","id":"d","result":{"docked":false,"target_id":null}}},
+      {"send": {"jsonrpc":"2.0","id":"fresh","method":"call","params":{"auth":{"character":"Example","token":"<fictional-observer>"},"command":"get_dock_status","arguments":{}}}},
+      {"receive": {"jsonrpc":"2.0","id":"fresh","result":{"docked":true}}}
+    ],
+    "reconnected": [
+      {"send": {"jsonrpc":"2.0","id":"h","method":"handshake","params":{"ctl_version":"1.0.0"}}},
+      {"receive": {"jsonrpc":"2.0","id":"h","result":{"protocol":1}}},
+      {"send": {"jsonrpc":"2.0","id":"live","method":"ping"}},
+      {"receive": {"jsonrpc":"2.0","id":"live","result":{"pong":true,"queued":0,"game_tick_age":null}}},
+      {"send": {"jsonrpc":"2.0","id":"c","method":"catalog","params":{"auth":{"character":"Example","token":"<fictional-observer>"}}}},
+      {"receive": {"jsonrpc":"2.0","id":"c","error":{"code":-32001,"message":"Example grant unavailable","data":{"code":"not_paired"}}}}
+    ],
+    "batch": [
+      {"send": {"jsonrpc":"2.0","id":"h","method":"handshake","params":{"ctl_version":"1.0.0"}}},
+      {"receive": {"jsonrpc":"2.0","id":"h","result":{"protocol":1}}},
+      {"send": [
+        {"jsonrpc":"2.0","id":"one","method":"call","params":{"auth":{"character":"Example","token":"<fictional-observer>"},"command":"get_dock_status","arguments":{}}},
+        {"jsonrpc":"2.0","id":"two","method":"call","params":{"auth":{"character":"Example","token":"<fictional-observer>"},"command":"get_dock_status","arguments":{}}}
+      ]},
+      {"receive": [
+        {"jsonrpc":"2.0","id":"one","result":{"docked":false}},
+        {"jsonrpc":"2.0","id":"two","error":{"code":-32000,"message":"Example refusal","data":{"code":"game_error","detail":{"reason":"no_ship"}}}}
+      ]}
+    ],
+    "version_error": [
+      {"send": {"jsonrpc":"2.0","id":"h","method":"handshake","params":{"ctl_version":"2.0.0"}}},
+      {"receive": {"jsonrpc":"2.0","id":"h","error":{"code":-32003,"message":"Example version mismatch","data":{"code":"protocol_mismatch","detail":{"ctl_version":"2.0.0","client_protocol":1,"update":"game_client"}}}}}
+    ],
+    "writer_shapes": [
+      {"send": {"jsonrpc":"2.0","id":"h","method":"handshake","params":{"ctl_version":"1.0.0"}}},
+      {"receive": {"jsonrpc":"2.0","id":"h","result":{"protocol":1}}},
+      {"send": {"jsonrpc":"2.0","id":"w","method":"control_status","params":{"auth":{"character":"Example","token":"<fictional-writer>"}}}},
+      {"receive": {"jsonrpc":"2.0","id":"w","result":{"required":true,"writer":null,"draining":false}}},
+      {"send": {"jsonrpc":"2.0","id":"claim","method":"control_claim","params":{"auth":{"character":"Example","token":"<fictional-writer>"},"controller_id":"example","ttl_seconds":60}}},
+      {"receive": {"jsonrpc":"2.0","id":"claim","result":{"required":true,"writer":{"program":"Example Writer","controller_id":"example","character_id":101,"seconds_left":59.9},"draining":false,"lease":"<fictional-lease>"}}},
+      {"send": {"jsonrpc":"2.0","id":"renew","method":"control_renew","params":{"auth":{"character":"Example","token":"<fictional-writer>"},"control":{"controller_id":"example","lease":"<fictional-lease>"},"ttl_seconds":60}}},
+      {"receive": {"jsonrpc":"2.0","id":"renew","result":{"required":true,"writer":{"program":"Example Writer","controller_id":"example","character_id":101,"seconds_left":59.9},"draining":false}}},
+      {"send": {"jsonrpc":"2.0","id":"release","method":"control_release","params":{"auth":{"character":"Example","token":"<fictional-writer>"},"control":{"controller_id":"example","lease":"<fictional-lease>"}}}},
+      {"receive": {"jsonrpc":"2.0","id":"release","result":{"required":true,"writer":null,"draining":false}}}
+    ]
+  }
+}

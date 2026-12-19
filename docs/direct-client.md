@@ -1,14 +1,14 @@
 # Build directly on Ghost JSON-RPC
 
-[Home](../README.md) · [Wire contract](rpc.md) · [Message examples](../data/3862672-rpc-examples.json) · [Schema](../data/3862672-rpc.schema.json) · [Command and event index](../reference/README.md)
+[Home](../README.md) · [Wire contract](rpc.md) · [Message examples](../data/3869583-rpc-examples.json) · [Schema](../data/3869583-rpc.schema.json) · [Command and event index](../reference/README.md)
 
-**Stillness 3862672. MCP is optional.** The game implements its own local JSON-RPC 2.0 interface. An independent client can use that interface without hosting MCP or invoking the companion for each request. It must handle local discovery, negotiation, player consent, credentials, request correlation and recovery itself.
+**Stillness 3869583. MCP is optional.** The game implements its own local JSON-RPC 2.0 interface. An independent client can use that interface without hosting MCP or invoking the companion for each request. It must handle local discovery, negotiation, player consent, credentials, request correlation and recovery itself.
 
 The game-side contract is based on static analysis. [Four Windows companions](companion-rpc.md) were observed against synthetic clients. The [earlier live observer](observer-3856649.md) used the companion. An independent client has yet to complete a live, authenticated session in this research.
 
 ## Start with one observer
 
-Open the [synthetic exchanges](../data/3862672-rpc-examples.json) alongside this page. Each session starts on a distinct connection. Each `send` or `receive` value is **one frame body**. The labels and surrounding file are for the reader. Every name, identifier, token, lease and time in the examples is fictional. Placeholder secrets are deliberately unusable. Catalog and command results are abbreviated projections for decoding practice.
+Open the [synthetic exchanges](../data/3869583-rpc-examples.json) alongside this page. Each session starts on a distinct connection. Each `send` or `receive` value is **one frame body**. The labels and surrounding file are for the reader. Every name, identifier, token, lease and time in the examples is fictional. Placeholder secrets are deliberately unusable. Catalog and command results are abbreviated projections for decoding practice.
 
 | Session | What to check |
 | --- | --- |
@@ -79,6 +79,6 @@ For [batches](decoding.md#batches-of-reads), accept partial failure and correlat
 
 ## Check a decoder offline
 
-Run `python3 examples/rpc.py` from the checkout root. The checks use synthetic data only. For another language, load the [Draft 2020-12 schema](../data/3862672-rpc.schema.json) and validate each individual frame body. The incompatible request in `version_error` should fail the canonical schema. Validate its reply normally. After matching a success by ID, validate the result against the corresponding method definition, such as `$defs.catalog_result`. Command results remain command-specific.
+Run `python3 examples/rpc.py` from the checkout root. The checks use synthetic data only. For another language, load the [Draft 2020-12 schema](../data/3869583-rpc.schema.json) and validate each individual frame body. The incompatible request in `version_error` should fail the canonical schema. Validate its reply normally. After matching a success by ID, validate the result against the corresponding method definition, such as `$defs.catalog_result`. Command results remain command-specific.
 
 A passing decoder demonstrates compatibility with these examples. Before relying on a live implementation, independently verify platform access, initial consent and revocation, character selection, reconnects, timing and actual event delivery on the selected build. See [evidence limits](rpc.md#limits-of-the-evidence).

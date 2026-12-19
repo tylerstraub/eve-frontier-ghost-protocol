@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Local transport](transport.md) · [Permissions](permissions.md) · [Ghosts and Chista](companion.md)
 
-[Offline companion tests](companion-rpc.md) trace four Windows builds against a synthetic client, including direct and compact tools, command pipe reuse and event timing.
+[Offline companion tests](companion-rpc.md) trace five Windows builds against a synthetic client, including direct and compact tools, command pipe reuse and event timing.
 
 ## Observed after pairing
 

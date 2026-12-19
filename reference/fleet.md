@@ -1,6 +1,6 @@
 # fleet
 
-[Directory](README.md) · Build 3862672 · Static declarations · [How to read the tables](../docs/catalog.md)
+[Directory](README.md) · Build 3869583 · Static declarations · [How to read the tables](../docs/catalog.md)
 
 ## Command advertise_fleet
 

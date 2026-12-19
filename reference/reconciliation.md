@@ -1,6 +1,6 @@
 # After an event
 
-Build 3862672 · Proposed checks from static declarations · [Handling stale replies](../docs/freshness.md)
+Build 3869583 · Proposed checks from static declarations · [Handling stale replies](../docs/freshness.md)
 
 These are leads for checking current state or recent history. A later read cannot prove delivery, ordering or the original cause. Fields may be absent. Check availability first.
 

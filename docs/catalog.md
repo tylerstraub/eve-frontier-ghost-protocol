@@ -1,12 +1,12 @@
 # How to read the catalog
 
-[Home](../README.md) · [All entries](../reference/README.md) · [JSON snapshot](../data/3862672.json)
+[Home](../README.md) · [All entries](../reference/README.md) · [JSON snapshot](../data/3869583.json)
 
-The public reference is an independent interpretation of Windows client build 3862672. We inspected shipped command and event declarations, field annotations, defaults, permission metadata, validation rules and changes since [the previous snapshot](changes-3862672.md). No live session supplied this snapshot. The pages omit the game's original descriptions and implementation code.
+The public reference is an independent interpretation of Windows client build 3869583. We inspected shipped command and event declarations, field annotations, defaults, permission metadata, validation rules and changes since [the previous snapshot](builds.md#what-we-checked). No live session supplied this snapshot. The pages omit the game's original descriptions and implementation code.
 
-The [result notes](results.md) explain direct and partial return fields, selected nested keys and possible errors. [Supplemental JSON](../data/3862672-notes.json) is keyed by command or event name. The original declaration snapshot remains unchanged.
+The [result notes](results.md) explain direct and partial return fields, selected nested keys and possible errors. [Supplemental JSON](../data/3869583-notes.json) is keyed by command or event name. The original declaration snapshot remains unchanged.
 
-See the [condition index](../reference/conditions.md) for the meaning of each check and the [argument guide](availability.md) for related reads and zero values. The [condition data](../data/3862672-conditions.json) records the expected situation names, illustrative refusal reasons, argument links and notes. Source annotations supplied the read names. Their presence does not guarantee that a value is interchangeable across commands.
+See the [condition index](../reference/conditions.md) for the meaning of each check and the [argument guide](availability.md) for related reads and zero values. The [condition data](../data/3869583-conditions.json) records the expected situation names, illustrative refusal reasons, argument links and notes. Source annotations supplied the read names. Their presence does not guarantee that a value is interchangeable across commands.
 
 See [builds and coverage](builds.md) for artifact fingerprints, archived editions and open verification questions.
 
@@ -51,7 +51,7 @@ This offline example prints the declared navigation reads for an observer. Run i
 import json
 from pathlib import Path
 
-snapshot = json.loads(Path("data/3862672.json").read_text())
+snapshot = json.loads(Path("data/3869583.json").read_text())
 for entry in snapshot["entries"]:
     if (entry["kind"], entry["group"], entry["scope"], entry["effect"]) == (
         "command", "nav", "observe", "read"

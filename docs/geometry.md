@@ -2,7 +2,7 @@
 
 [Coordinates](space.md) · [Collision objects](../reference/nav.md#command-list_collision_objects) · [Shape fields](../reference/nav.md#command-get_collision_shapes)
 
-**Static evidence · 3862672.** Use [look_around](../reference/nav.md#command-look_around) for a small number of clearance questions. A zero-width query is a line. A wide query can report contact earlier or later than expected. A nearby object's surface distance can be zero while the walls of the surrounding structure are still metres away.
+**Static evidence · 3869583.** Use [look_around](../reference/nav.md#command-look_around) for a small number of clearance questions. A zero-width query is a line. A wide query can report contact earlier or later than expected. A nearby object's surface distance can be zero while the walls of the surrounding structure are still metres away.
 
 ## Frames and units
 

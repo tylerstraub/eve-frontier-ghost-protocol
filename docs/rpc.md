@@ -1,8 +1,8 @@
 # Inside the local JSON-RPC connection
 
-[Direct client guide](direct-client.md) · [Transport overview](transport.md) · [Machine-readable contract](../data/3862672-rpc.json) · [Offline example](../examples/rpc.py)
+[Direct client guide](direct-client.md) · [Transport overview](transport.md) · [Machine-readable contract](../data/3869583-rpc.json) · [Offline example](../examples/rpc.py)
 
-**Stillness 3862672 · Static implementation evidence.** This describes the game end of a local connection. The companion speaks [MCP](mcp.md) to a host and acts as a client of this separate interface. MCP initialization, tool names, tool errors and character selection belong to the outer interface. No live pipe or companion exchange was used to derive this contract.
+**Stillness 3869583 · Static implementation evidence.** This describes the game end of a local connection. The companion speaks [MCP](mcp.md) to a host and acts as a client of this separate interface. MCP initialization, tool names, tool errors and character selection belong to the outer interface. No live pipe or companion exchange was used to derive this contract.
 
 The ten methods below account for the version gate, the ping fast path and the dispatcher routes in this build. A command name belongs inside `call`. A publisher sends a separate `event` notification. A change in the command count need not change the method set.
 
@@ -56,7 +56,7 @@ The handshake requires an ID and exactly one parameter. The version string is at
 
 ## Parameters and results
 
-The [JSON file](../data/3862672-rpc.json) gives required and optional parameter names, result keys, nested objects, numeric limits, error families and transitions. Keys are unordered. A null result descriptor for `call` means command-specific output. Object lists describe fields read or produced by the indicated path. They do not impose a closed schema on future replies.
+The [JSON file](../data/3869583-rpc.json) gives required and optional parameter names, result keys, nested objects, numeric limits, error families and transitions. Keys are unordered. A null result descriptor for `call` means command-specific output. Object lists describe fields read or produced by the indicated path. They do not impose a closed schema on future replies.
 
 ### Pairing and identity
 
@@ -103,7 +103,7 @@ After subscription the pending queue carries both event frames and completed req
 
 ## Error interpretation
 
-Ordinary errors use `error.code` (integer), `error.message` (display text) and `error.data.code` (category), with optional `data.detail`. The emergency bridge fallback can be less informative. Check the [full category map](../data/3862672-rpc.json) before classifying a failure.
+Ordinary errors use `error.code` (integer), `error.message` (display text) and `error.data.code` (category), with optional `data.detail`. The emergency bridge fallback can be less informative. Check the [full category map](../data/3869583-rpc.json) before classifying a failure.
 
 | Code | Interpretation and possible detail |
 | --- | --- |
@@ -119,11 +119,11 @@ Ordinary errors use `error.code` (integer), `error.message` (display text) and `
 
 ## Limits of the evidence
 
-Across 3847335, 3849587, 3856649 and 3862672 the reviewed method names, numeric limits and error categories match. The consent and service paths changed, including flight input cleanup. The companion binary also changed. Stable game-side routes cannot establish how a specific companion pools connections, caches catalogs, maps errors or implements waits. The [3856649 MCP observations](mcp.md) remain separate. No claim here establishes live timing, feature availability, server acceptance, exhaustive command results or delivery of [chat_message](events.md). The [synthetic checks](../examples/rpc.py) exercise selected rules without opening a transport.
+Across 3847335, 3849587, 3856649, 3862672 and 3869583 the reviewed method names, numeric limits and error categories match. The consent and service paths changed in 3862672, including flight input cleanup. All 29 tracked RPC modules match between 3862672 and 3869583. The companion binary also changed. Stable game-side routes cannot establish how a specific companion pools connections, caches catalogs, maps errors or implements waits. The [3856649 MCP observations](mcp.md) remain separate. No claim here establishes live timing, feature availability, server acceptance, exhaustive command results or delivery of [chat_message](events.md). The [synthetic checks](../examples/rpc.py) exercise selected rules without opening a transport.
 
 ## Validate a decoded message
 
-Use the [Draft 2020-12 schema](../data/3862672-rpc.schema.json) for canonical frames. Select `$defs.request`, `batch`, `reply` or `notification` when direction is known. After correlating a success by ID, validate its result against the method's definition, for example `$defs.ping_result`. The generic success envelope cannot infer which method ran. The call result remains open. The batch list projects eligible reads from the static catalog.
+Use the [Draft 2020-12 schema](../data/3869583-rpc.schema.json) for canonical frames. Select `$defs.request`, `batch`, `reply` or `notification` when direction is known. After correlating a success by ID, validate its result against the method's definition, for example `$defs.ping_result`. The generic success envelope cannot infer which method ran. The call result remains open. The batch list projects eligible reads from the static catalog.
 
 The schema cannot enforce connection state, raw byte limits, unique IDs, command arguments, permission, validity of opaque credentials or actual event visibility. JSON Schema can treat 1.0 as an integer where the runtime distinguishes the decoded type. A malformed request or an emergency fallback may be outside these canonical shapes. Keep unexpected messages for local classification only and avoid logging private fields.
 
@@ -131,7 +131,7 @@ The schema cannot enforce connection state, raw byte limits, unique IDs, command
 
 The [separate companion experiment](companion-rpc.md) exercised these interfaces against an offline mock. It observed concrete request sequences without a real grant. The table below describes the earlier live evidence.
 
-These are semantic correspondences between the [3856649 observations](observer-3856649.md#paired-mcp-discovery) and the 3862672 dispatcher. They do not assert a particular trace or number of round trips.
+These are semantic correspondences between the [3856649 observations](observer-3856649.md#paired-mcp-discovery) and the 3869583 dispatcher. They do not assert a particular trace or number of round trips.
 
 | Outer operation | Closest local operation | Remaining question |
 | --- | --- | --- |
@@ -146,4 +146,4 @@ A command result and an MCP tool result can have different wrappers. An MCP erro
 
 ### Companion evidence
 
-In all four pinned Windows executables, static inspection found adjacent names for the writer methods, the JSON-RPC envelope and the command and arguments pair. The handshake version key illustrates a limit of plain string searches. There were zero contiguous ASCII matches for `ctl_version` but three matching sequences per executable that construct the key with overlapping writes. The [synthetic pipe experiment](companion-rpc.md) separately confirmed the version parameter in requests from all four companions. These static findings support shared vocabulary. They leave actual serialization order, reachability and behavior in a particular MCP session open.
+In all five pinned Windows executables, static inspection found adjacent names for the writer methods, the JSON-RPC envelope and the command and arguments pair. The handshake version key illustrates a limit of plain string searches. There were zero contiguous ASCII matches for `ctl_version` but three matching sequences per executable that construct the key with overlapping writes. The [synthetic pipe experiment](companion-rpc.md) separately confirmed the version parameter in requests from all five companions. These static findings support shared vocabulary. They leave actual serialization order, reachability and behavior in a particular MCP session open.

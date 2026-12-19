@@ -1,8 +1,8 @@
 # Reading results without guessing
 
-[Directory](../reference/README.md) · [Result notes in JSON](../data/3862672-notes.json) · [Synthetic example](../examples/observer.py)
+[Directory](../reference/README.md) · [Result notes in JSON](../data/3869583-notes.json) · [Synthetic example](../examples/observer.py)
 
-**Static evidence · 3862672.** The catalog declares argument types and event payloads. Its output metadata marks untrusted paths. We did not find a general typed command response schema there. The additional keys in this reference come from inspecting the shipped command implementations and their helpers. They are clues for designing and testing a decoder.
+**Static evidence · 3869583.** The catalog declares argument types and event payloads. Its output metadata marks untrusted paths. We did not find a general typed command response schema there. The additional keys in this reference come from inspecting the shipped command implementations and their helpers. They are clues for designing and testing a decoder.
 
 | Label | Coverage | Interpretation |
 | --- | ---: | --- |
@@ -20,13 +20,13 @@ The dispatcher can add [untrusted path metadata](decoding.md) after constructing
 
 ## How to read the field counts
 
-For 3862672 the notes list **1,411 top-level keys** and **1,582 nested fields**. Count a top-level key once per command across all return variants. Count a nested field once per command and parent path. For example, `job.makes[].quantity` and `job.consumed[].quantity` count separately. The 338 paths in the table count parent locations, such as `job.makes[]`.
+For 3869583 the notes list **1,411 top-level keys** and **1,582 nested fields**. Count a top-level key once per command across all return variants. Count a nested field once per command and parent path. For example, `job.makes[].quantity` and `job.consumed[].quantity` count separately. The 338 paths in the table count parent locations, such as `job.makes[]`.
 
 These are unions across possible branches. The static review followed literal dictionaries, list construction, merges, callbacks and selected state carried between method calls. It cannot establish which branches ran together or which fields survived transport. The [3856649 live observer sample](observer-3856649.md#extended-read-only-sweep) covers 37 successful reads and two refusals.
 
 ### Compare return paths
 
-Twelve commands in the 3862672 notes have multiple documented key sets. The offline lookup summarizes their intersection and differences in `static.key_set_summary`. For example, [cast_commit](../reference/nav.md#command-cast_commit) includes `committed` and `charge_s` in all three listed shapes. Only one includes `static_id`. Another combines `pending` with `off_deg`. Read the original `key_sets` to see which fields occur together. Check `conditional_keys` separately for other additions. Even a common field can be absent from a refusal.
+Twelve commands in the 3869583 notes have multiple documented key sets. The offline lookup summarizes their intersection and differences in `static.key_set_summary`. For example, [cast_commit](../reference/nav.md#command-cast_commit) includes `committed` and `charge_s` in all three listed shapes. Only one includes `static_id`. Another combines `pending` with `off_deg`. Read the original `key_sets` to see which fields occur together. Check `conditional_keys` separately for other additions. Even a common field can be absent from a refusal.
 
 ### Examples for decoders
 
@@ -42,7 +42,7 @@ Twelve commands in the 3862672 notes have multiple documented key sets. The offl
 
 A reason listed under a command can depend on a particular input, state or earlier check. The separate **shared helper** lists come from following references to functions in the command module, shared helpers, imported routines and selected game context methods. They include literal reasons from alternate branches of those functions. For example, link and unlink use the same selection logic. A particular operation may never reach the opposite branch. Use these lists for diagnosis only. Neither list covers every server refusal, dynamically assembled reason or availability check.
 
-Of 334 documented command and reason pairs on 3862672, 330 have direct evidence. Four have reviewed delegated paths. Kit validation raises `no_deploy_kit` or `not_the_kit` for `get_cast_quote`. For `preview_recipe` and `start_job`, a helper returns the `no_run` error and its caller raises it. These four pairs are already included in `game_errors`. The annotations describe static paths. They do not establish which inputs trigger a live refusal.
+Of 334 documented command and reason pairs on 3869583, 330 have direct evidence. Four have reviewed delegated paths. Kit validation raises `no_deploy_kit` or `not_the_kit` for `get_cast_quote`. For `preview_recipe` and `start_job`, a helper returns the `no_run` error and its caller raises it. These four pairs are already included in `game_errors`. The annotations describe static paths. They do not establish which inputs trigger a live refusal.
 
 For compatibility refusals, a helper can reject the current context before the fixed refusal is reached. None of these notes establishes a successful path.
 

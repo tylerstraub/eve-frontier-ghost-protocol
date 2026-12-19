@@ -6,10 +6,10 @@ import struct
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-RPC = json.loads((ROOT / "data/3862672-rpc.json").read_text())
+RPC = json.loads((ROOT / "data/3869583-rpc.json").read_text())
 LIMIT = RPC["limits"]
 COMMANDS = {row["name"]: row for row in json.loads(
-    (ROOT / "data/3862672.json").read_text())["entries"] if row["kind"] == "command"}
+    (ROOT / "data/3869583.json").read_text())["entries"] if row["kind"] == "command"}
 NUMBER = r"(?:0|[1-9][0-9]{0,8})"
 VERSION = re.compile(rf"{NUMBER}\.{NUMBER}\.{NUMBER}(?:\+[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*)?")
 
@@ -92,7 +92,7 @@ class WireTests(unittest.TestCase):
         self.assertEqual(reply, {"jsonrpc": "2.0", "id": first["id"], "result": {"protocol": 1}})
 
     def test_synthetic_sessions(self):
-        examples = json.loads((ROOT / "data/3862672-rpc-examples.json").read_text())
+        examples = json.loads((ROOT / "data/3869583-rpc-examples.json").read_text())
         self.assertEqual((examples["build"], examples["evidence"]), (RPC["build"], "synthetic"))
         sessions = examples["sessions"]
         self.assertEqual(set(sessions), {"observer", "reconnected", "batch", "version_error", "writer_shapes"})
@@ -156,7 +156,7 @@ class WireTests(unittest.TestCase):
         self.assertEqual(seen, RPC["methods"].keys())
 
     def test_observer_walkthrough(self):
-        frames = json.loads((ROOT / "data/3862672-rpc-examples.json").read_text())["sessions"]["observer"]
+        frames = json.loads((ROOT / "data/3869583-rpc-examples.json").read_text())["sessions"]["observer"]
         requests = {f["send"]["id"]: f["send"] for f in frames if "send" in f}
         results = {r["id"]: r["result"] for f in frames if "receive" in f
                    for r in [f["receive"]] if "result" in r}
@@ -165,7 +165,7 @@ class WireTests(unittest.TestCase):
         self.assertEqual(requests["p"]["params"]["scopes"], ["observe"])
         self.assertEqual(results["p"]["scopes"], ["observe"])
         self.assertEqual(results["p"]["token"], requests["c"]["params"]["auth"]["token"])
-        entries = json.loads((ROOT / "data/3862672.json").read_text())["entries"]
+        entries = json.loads((ROOT / "data/3869583.json").read_text())["entries"]
         snapshot = {(row["kind"], row["name"]): row for row in entries}
         for kind in ("command", "event"):
             for row in results["c"][kind + "s"]:

@@ -6,15 +6,15 @@ Start with `builds.json`. The `current` value identifies the latest reviewed edi
 
 ## File map
 
-Replace the numeric prefix with the selected edition. The static and proposed files below use 3862672. The companion observations are specific to 3856649.
+Replace the numeric prefix with the selected edition. The static and proposed files below use 3869583. The companion observations are specific to 3856649.
 
 | Question | File | Selection |
 | --- | --- | --- |
-| What inputs or payload fields exist? | [Declarations](3862672.json) | Find one entry in `entries` by both `kind` and `name`. |
-| What can a command return? | [Static notes](3862672-notes.json) | `commands[name]` includes possible shapes, nested fields and refusal evidence. |
-| Which checks or ID sources matter? | [Conditions](3862672-conditions.json) | Resolve each `requires` label in `conditions`. Look up `argument_reads[name]` and `argument_notes[name]` when present. |
-| What triggers an event? | [Static notes](3862672-notes.json) | Read `events[name]` and, where recorded, `event_sources[name]`. |
-| What might a consumer read afterward? | [Proposals](3862672-reconciliation.json) | `events[name].read` can be null. These suggestions do not establish delivery. |
+| What inputs or payload fields exist? | [Declarations](3869583.json) | Find one entry in `entries` by both `kind` and `name`. |
+| What can a command return? | [Static notes](3869583-notes.json) | `commands[name]` includes possible shapes, nested fields and refusal evidence. |
+| Which checks or ID sources matter? | [Conditions](3869583-conditions.json) | Resolve each `requires` label in `conditions`. Look up `argument_reads[name]` and `argument_notes[name]` when present. |
+| What triggers an event? | [Static notes](3869583-notes.json) | Read `events[name]` and, where recorded, `event_sources[name]`. |
+| What might a consumer read afterward? | [Proposals](3869583-reconciliation.json) | `events[name].read` can be null. These suggestions do not establish delivery. |
 | How do MCP tools accept arguments? | [Observed schemas](3856649-mcp.json) | Inspect `tools` and the pairing state. |
 | What did isolated input tests return? | [Unpaired observations](3856649-unpaired.json) | Inspect `cases` with the recorded protocol and modes. This file is specific to 3856649. |
 
@@ -42,8 +42,8 @@ The lookup cannot tell which commands a player can see or run. For observed fiel
 
 ## Local RPC
 
-[3862672-rpc.json](3862672-rpc.json) describes the [game-side contract](../docs/rpc.md). Select methods by exact name. Required and optional refer to params. Result arrays describe successful keys, with null for command-specific shapes. Objects list nested fields. States map successful inputs to the next state, excluding failures and disconnects. Numeric error codes are string keys. This supplement is specific to 3862672.
+[3869583-rpc.json](3869583-rpc.json) describes the [game-side contract](../docs/rpc.md). Select methods by exact name. Required and optional refer to params. Result arrays describe successful keys, with null for command-specific shapes. Objects list nested fields. States map successful inputs to the next state, excluding failures and disconnects. Numeric error codes are string keys. This supplement is specific to 3869583.
 
-[3862672-rpc.schema.json](3862672-rpc.schema.json) describes canonical frame bodies and method results. Regenerate it with `python3 tools/reference.py` after reviewing the RPC table, command snapshot and type projection in `tools/rpc_schema.py`. See [schema limits](../docs/rpc.md#validate-a-decoded-message).
+[3869583-rpc.schema.json](3869583-rpc.schema.json) describes canonical frame bodies and method results. Regenerate it with `python3 tools/reference.py` after reviewing the RPC table, command snapshot and type projection in `tools/rpc_schema.py`. See [schema limits](../docs/rpc.md#validate-a-decoded-message).
 
-[3862672-rpc-examples.json](3862672-rpc-examples.json) contains five [synthetic sessions](../docs/direct-client.md). In each step use the value of send or receive as the frame body. An array is one batch frame. The version_error request is intentionally incompatible. The placeholders cannot authenticate. The abbreviated command results illustrate selected fields only.
+[3869583-rpc-examples.json](3869583-rpc-examples.json) contains five [synthetic sessions](../docs/direct-client.md). In each step use the value of send or receive as the frame body. An array is one batch frame. The version_error request is intentionally incompatible. The placeholders cannot authenticate. The abbreviated command results illustrate selected fields only.

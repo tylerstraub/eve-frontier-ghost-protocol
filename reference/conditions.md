@@ -2,7 +2,7 @@
 
 [Directory](README.md) · [How availability works](../docs/availability.md)
 
-Static evidence for build 3862672. Each heading links back to all commands declaring the check. The situation key is the spelling expected in `available_commands`. Reasons are examples, not an exhaustive list.
+Static evidence for build 3869583. Each heading links back to all commands declaring the check. The situation key is the spelling expected in `available_commands`. Reasons are examples, not an exhaustive list.
 
 ## AUTOHELM
 

@@ -74,6 +74,12 @@ class LookupTests(unittest.TestCase):
         self.assertIsNone(edition.lookup("event", "chat_message")["static"]["producer"])
         self.assertNotIn("producer", Edition(3847335).lookup("event", "chat_message")["static"])
 
+    def test_3869583_handoff(self):
+        previous, current = Edition(3862672), Edition(3869583)
+        self.assertEqual(previous.rows, current.rows)
+        self.assertEqual(previous.notes["commands"], current.notes["commands"])
+        self.assertEqual(previous.notes["events"], current.notes["events"])
+
     def test_sigils_handoff(self):
         previous, current = Edition(3856649), Edition(3862672)
         self.assertEqual(previous.rows, current.rows)

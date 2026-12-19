@@ -2,7 +2,7 @@
 
 [Read lookup map](../reference/reads.md) · [Reverse index](../reference/consumers.md) · [Permissions](permissions.md)
 
-**Static analysis of Stillness 3862672.** These are candidate lookups for manual review. No live call or returned ID was used.
+**Static analysis of Stillness 3869583.** These are candidate lookups for manual review. No live call or returned ID was used.
 
 If you know the read you want, find it in the **lookup map**. If you already have a result, the **reverse index** shows which commands mention that read in their argument documentation. Check the effect column before following a link. Of 52 commands that mention [list_nearby](../reference/consumers.md#list_nearby), 15 declare read, 29 act and 8 value.
 
@@ -36,6 +36,6 @@ The other **32 reads** require inputs. To reproduce the grouping, start with rea
 - **1** needs the next level, as shown in the recipe example.
 - **2** have no complete path in the annotations. These are `find_character.name` and `build_move_call.target`. The map leaves these inputs unresolved.
 
-The [source annotations](../data/3862672-conditions.json) connect 241 distinct command arguments to 53 reads through 251 mentions. Some arguments mention multiple reads. The reverse index includes optional arguments and counts each consuming command once per source. The depth calculation ignores optional arguments.
+The [source annotations](../data/3869583-conditions.json) connect 241 distinct command arguments to 53 reads through 251 mentions. Some arguments mention multiple reads. The reverse index includes optional arguments and counts each consuming command once per source. The depth calculation ignores optional arguments.
 
 Depth measures the documentation links only. A reference can explain units or context. It cannot prove that a result has the right field, a valid target exists or a command is enabled. For example, [list_hardpoints](../reference/ship.md#command-list_hardpoints) has an argument link to cargo and a constant refusal in this build. Always check [current availability](availability.md) and review the exact result before using an ID.

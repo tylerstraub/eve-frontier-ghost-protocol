@@ -1,0 +1,63 @@
+{
+  "build": 3869583,
+  "evidence": "static",
+  "jsonrpc": "2.0",
+  "protocol": 1,
+  "methods": {
+    "handshake": {"required": ["ctl_version"], "optional": [], "result": ["protocol"]},
+    "ping": {"required": [], "optional": [], "result": ["pong", "queued", "game_tick_age"]},
+    "pair": {"required": ["program", "character"], "optional": ["scopes"], "result": ["token", "program", "character", "scopes", "created"]},
+    "catalog": {"required": ["auth"], "optional": [], "result": ["commands", "events"]},
+    "call": {"required": ["auth", "command"], "optional": ["arguments", "control"], "result": null},
+    "subscribe": {"required": ["auth"], "optional": ["events", "groups"], "result": ["events"]},
+    "control_status": {"required": ["auth"], "optional": [], "result": ["required", "writer", "draining"]},
+    "control_claim": {"required": ["auth", "controller_id"], "optional": ["ttl_seconds"], "result": ["required", "writer", "draining", "lease"]},
+    "control_renew": {"required": ["auth", "control"], "optional": ["ttl_seconds"], "result": ["required", "writer", "draining"]},
+    "control_release": {"required": ["auth", "control"], "optional": [], "result": ["required", "writer", "draining"]}
+  },
+  "objects": {
+    "auth": ["token", "character"],
+    "control": ["controller_id", "lease"],
+    "writer": ["program", "controller_id", "character_id", "seconds_left"],
+    "command_entry": ["name", "description", "group", "scope", "effect", "max_duration_s", "output", "input_schema"],
+    "event_entry": ["name", "group", "scope", "effect", "description", "payload_schema", "output"],
+    "success": ["jsonrpc", "id", "result"],
+    "failure": ["jsonrpc", "id", "error"],
+    "error": ["code", "message", "data"],
+    "notification": ["jsonrpc", "method", "params"],
+    "event": ["event", "time", "payload"]
+  },
+  "notification_method": "event",
+  "default_scopes": ["observe", "player"],
+  "scopes": ["observe", "nav", "cargo", "chat", "player", "ship", "combat", "fleet", "industry", "build", "character", "wallet", "social", "ui"],
+  "errors": {
+    "-32700": ["invalid_request"],
+    "-32600": ["invalid_request"],
+    "-32601": ["unknown_command"],
+    "-32602": ["invalid_params"],
+    "-32603": ["internal"],
+    "-32000": ["not_in_space", "game_error", "no_character", "ask_pending"],
+    "-32001": ["character_mismatch", "not_paired", "scope_denied", "pairing_refused", "control_busy", "control_draining", "control_lost", "control_required", "control_scope_denied"],
+    "-32002": ["rate_limited"],
+    "-32003": ["protocol_mismatch"]
+  },
+  "pair_refusals": ["not_allowed", "cooling_down", "another_request_waiting", "character_changed", "stopped", "caller_left"],
+  "limits": {
+    "version_characters": 64, "program_characters": 100,
+    "pair_expiry_s": 60, "pair_cooldown_s": 180, "allow_delay_s": 1,
+    "request_bytes": 65536, "connections": 16, "idle_s": 30,
+    "poll_s": 0.25, "push_wakeup_s": 0.05, "write_ms": 5000,
+    "unix_request_bytes": 65536, "unix_reply_bytes": 1048576,
+    "rate_per_s": 20, "burst": 40, "batch": 16,
+    "event_bytes": 1048576, "pending_messages": 256, "pending_bytes": 4194304,
+    "ttl_default_s": 60, "ttl_min_s": 5, "ttl_max_s": 120,
+    "safe_integer": 9007199254740991,
+    "heartbeat_s": 2, "stale_s": 30,
+    "bridge_poll_s": 0.01, "bridge_frame_s": 0.008
+  },
+  "states": {
+    "new": {"ping": "new", "handshake": "ready"},
+    "ready": {"ping": "ready", "pair": "ready", "catalog": "ready", "call": "ready", "subscribe": "subscribed", "control_status": "ready", "control_claim": "ready", "control_renew": "ready", "control_release": "ready"},
+    "subscribed": {"ping": "subscribed", "pair": "subscribed", "catalog": "subscribed", "call": "subscribed", "control_status": "subscribed", "control_claim": "subscribed", "control_renew": "subscribed", "control_release": "subscribed"}
+  }
+}

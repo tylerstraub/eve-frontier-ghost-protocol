@@ -2,7 +2,7 @@
 
 [Event checks](../reference/reconciliation.md) · [Offline example](../examples/freshness.py) · [Connection diagnostics](health.md)
 
-**Proposed observer policy for 3862672.** The checks below use static field names and fictional timing. The client has no verified snapshot and event ordering guarantee.
+**Proposed observer policy for 3869583.** The checks below use static field names and fictional timing. The client has no verified snapshot and event ordering guarantee.
 
 ## Start with the question
 

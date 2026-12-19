@@ -38,7 +38,7 @@ For batches of up to 16 read calls and the structure of individual failures, see
 
 ## Detached replies and event ordering
 
-In 3862672 only [ask_player](../reference/player.md#command-ask_player) and [create_ghost](../reference/ghosts.md#command-create_ghost) carry the detached flag. The dispatcher can hand an outstanding decision to a separate wait. The bridge completes the original request when the wait returns. Both are excluded from read batches. The pipe handler can mark an outstanding request abandoned after detecting a hangup. The wait checks abandonment and expiry. Neither a lost reply nor a local timeout guarantees that an already answered decision was undone.
+In 3869583 only [ask_player](../reference/player.md#command-ask_player) and [create_ghost](../reference/ghosts.md#command-create_ghost) carry the detached flag. The dispatcher can hand an outstanding decision to a separate wait. The bridge completes the original request when the wait returns. Both are excluded from read batches. The pipe handler can mark an outstanding request abandoned after detecting a hangup. The wait checks abandonment and expiry. Neither a lost reply nor a local timeout guarantees that an already answered decision was undone.
 
 On a subscribed pipe, the handler drains pending notifications before checking an outstanding reply in its normal loop. Notifications can therefore arrive while a request is pending. This does not guarantee a relative order for an individual state change and its reply. Keep matching replies by ID and process notifications independently. [MCP waits](mcp.md#waits-have-boundaries) have a separate contract.
 

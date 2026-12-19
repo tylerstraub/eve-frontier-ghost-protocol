@@ -1,0 +1,6769 @@
+{
+  "build": 3869583,
+  "evidence": "static",
+  "entries": [
+    {
+      "kind": "command",
+      "name": "enter_game",
+      "group": "account",
+      "scope": "character",
+      "effect": "act",
+      "requires": [
+        "NOT_IN_GAME"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "character_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_characters",
+      "group": "account",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/characters/*/name"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "available_commands",
+      "group": "api",
+      "scope": "observe",
+      "effect": "read",
+      "max_duration_s": 10,
+      "fields": {
+        "only_available": {
+          "type": "bool",
+          "default": false
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "clear_lines",
+      "group": "api",
+      "scope": "ui",
+      "effect": "act",
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "draw_line",
+      "group": "api",
+      "scope": "ui",
+      "effect": "act",
+      "max_duration_s": 10,
+      "fields": {
+        "x1": {
+          "type": "float"
+        },
+        "y1": {
+          "type": "float"
+        },
+        "z1": {
+          "type": "float"
+        },
+        "x2": {
+          "type": "float"
+        },
+        "y2": {
+          "type": "float"
+        },
+        "z2": {
+          "type": "float"
+        },
+        "color": {
+          "type": "str",
+          "max_length": 9,
+          "default": "#ffcc00"
+        },
+        "width": {
+          "type": "float",
+          "minimum": 0.5,
+          "maximum": 12.0,
+          "default": 2.0
+        },
+        "seconds": {
+          "type": "float",
+          "minimum": 0.05,
+          "maximum": 30.0,
+          "default": 2.0
+        },
+        "key": {
+          "type": "str",
+          "max_length": 64,
+          "default": ""
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_render_off",
+      "group": "api",
+      "scope": "observe",
+      "effect": "read",
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "get_view",
+      "group": "api",
+      "scope": "observe",
+      "effect": "read",
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "list_keys",
+      "group": "api",
+      "scope": "observe",
+      "effect": "read",
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "open_view",
+      "group": "api",
+      "scope": "ui",
+      "effect": "act",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "view": {
+          "type": "str",
+          "choices": [
+            "inflight",
+            "system_view",
+            "starmap_new",
+            "character_sheet"
+          ]
+        },
+        "tab": {
+          "type": "str",
+          "choices": [
+            "",
+            "character",
+            "shell",
+            "combat_log",
+            "wallet"
+          ],
+          "default": ""
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "press_key",
+      "group": "api",
+      "scope": "ui",
+      "effect": "act",
+      "max_duration_s": 10,
+      "fields": {
+        "name": {
+          "type": "str"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "set_render_off",
+      "group": "api",
+      "scope": "ui",
+      "effect": "act",
+      "max_duration_s": 10,
+      "fields": {
+        "on": {
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "build_structure",
+      "group": "build",
+      "scope": "build",
+      "effect": "value",
+      "max_duration_s": 20.0,
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "NOT_WARPING"
+      ],
+      "fields": {
+        "type_id": {
+          "type": "int"
+        },
+        "x": {
+          "type": "float",
+          "default": 0.0
+        },
+        "y": {
+          "type": "float",
+          "default": 0.0
+        },
+        "z": {
+          "type": "float",
+          "default": 1000.0
+        },
+        "yaw": {
+          "type": "float",
+          "default": 0.0
+        },
+        "pitch": {
+          "type": "float",
+          "default": 0.0
+        },
+        "roll": {
+          "type": "float",
+          "default": 0.0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "cancel_construction",
+      "group": "build",
+      "scope": "build",
+      "effect": "value",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "check_placement",
+      "group": "build",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "NOT_WARPING"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "type_id": {
+          "type": "int"
+        },
+        "x": {
+          "type": "float",
+          "default": 0.0
+        },
+        "y": {
+          "type": "float",
+          "default": 0.0
+        },
+        "z": {
+          "type": "float",
+          "default": 1000.0
+        },
+        "yaw": {
+          "type": "float",
+          "default": 0.0
+        },
+        "pitch": {
+          "type": "float",
+          "default": 0.0
+        },
+        "roll": {
+          "type": "float",
+          "default": 0.0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "deposit_fuel",
+      "group": "build",
+      "scope": "wallet",
+      "effect": "value",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "item_id": {
+          "type": "int"
+        },
+        "fuel_item_id": {
+          "type": "int"
+        },
+        "quantity": {
+          "type": "int",
+          "minimum": 1
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "deposit_items",
+      "group": "build",
+      "scope": "build",
+      "effect": "value",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        },
+        "type_id": {
+          "type": "int"
+        },
+        "quantity": {
+          "type": "int",
+          "minimum": 1
+        },
+        "inventory_id": {
+          "type": "int",
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "dismantle_structure",
+      "group": "build",
+      "scope": "build",
+      "effect": "value",
+      "max_duration_s": 20.0,
+      "requires": [
+        "SPACE"
+      ],
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "edit_structure_details",
+      "group": "build",
+      "scope": "wallet",
+      "effect": "act",
+      "max_duration_s": 30.0,
+      "fields": {
+        "item_id": {
+          "type": "int"
+        },
+        "name": {
+          "type": "str",
+          "max_length": 100
+        },
+        "description": {
+          "type": "str",
+          "max_length": 1000
+        },
+        "dapp_url": {
+          "type": "str",
+          "max_length": 500
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_deposit",
+      "group": "build",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_gate",
+      "group": "build",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/link_candidates/*/name"
+      ],
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_node_fuel",
+      "group": "build",
+      "scope": "observe",
+      "effect": "read",
+      "max_duration_s": 10,
+      "fields": {
+        "item_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_structure_details",
+      "group": "build",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/name",
+        "/description",
+        "/dapp_url"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "item_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_turret",
+      "group": "build",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "link_gate",
+      "group": "build",
+      "scope": "wallet",
+      "effect": "act",
+      "max_duration_s": 30.0,
+      "requires": [
+        "SPACE"
+      ],
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        },
+        "gate_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_build_options",
+      "group": "build",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "list_my_structures",
+      "group": "build",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/structures/*/name"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "load_turret",
+      "group": "build",
+      "scope": "build",
+      "effect": "act",
+      "max_duration_s": 15.0,
+      "requires": [
+        "SPACE",
+        "UNDOCKED"
+      ],
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        },
+        "item_id": {
+          "type": "int"
+        },
+        "slot": {
+          "type": "str",
+          "choices": [
+            "module",
+            "ammo"
+          ]
+        },
+        "quantity": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "publish_location",
+      "group": "build",
+      "scope": "build",
+      "effect": "act",
+      "max_duration_s": 20.0,
+      "requires": [
+        "SPACE"
+      ],
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "rename_structure",
+      "group": "build",
+      "scope": "build",
+      "effect": "act",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        },
+        "name": {
+          "type": "str",
+          "max_length": 100
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "set_gate_destination",
+      "group": "build",
+      "scope": "build",
+      "effect": "act",
+      "max_duration_s": 30.0,
+      "requires": [
+        "SPACE"
+      ],
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        },
+        "solar_system_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "set_structure_online",
+      "group": "build",
+      "scope": "wallet",
+      "effect": "act",
+      "max_duration_s": 25.0,
+      "requires": [
+        "SPACE"
+      ],
+      "fields": {
+        "item_id": {
+          "type": "int"
+        },
+        "online": {
+          "type": "bool",
+          "default": true
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "set_structure_transponder",
+      "group": "build",
+      "scope": "build",
+      "effect": "act",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "item_id": {
+          "type": "int"
+        },
+        "channel": {
+          "type": "str",
+          "choices": [
+            "off",
+            "tribe",
+            "code"
+          ]
+        },
+        "code": {
+          "type": "str",
+          "max_length": 32,
+          "default": ""
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "unlink_gate",
+      "group": "build",
+      "scope": "wallet",
+      "effect": "act",
+      "max_duration_s": 30.0,
+      "requires": [
+        "SPACE"
+      ],
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "activate_trade_protocol",
+      "group": "cargo",
+      "scope": "cargo",
+      "effect": "value",
+      "max_duration_s": 30.0,
+      "requires": [
+        "SPACE",
+        "UNDOCKED"
+      ],
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "buy_from_trader",
+      "group": "cargo",
+      "scope": "wallet",
+      "effect": "value",
+      "max_duration_s": 20.0,
+      "requires": [
+        "SPACE",
+        "UNDOCKED"
+      ],
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        },
+        "item_id": {
+          "type": "int"
+        },
+        "quantity": {
+          "type": "int",
+          "minimum": 1
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "buy_lenses",
+      "group": "cargo",
+      "scope": "wallet",
+      "effect": "value",
+      "max_duration_s": 60.0,
+      "requires": [
+        "SPACE",
+        "UNDOCKED"
+      ],
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        },
+        "quantity": {
+          "type": "int",
+          "minimum": 1,
+          "maximum": 100
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_dock_services",
+      "group": "cargo",
+      "scope": "observe",
+      "effect": "read",
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "get_relay",
+      "group": "cargo",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE",
+        "UNDOCKED"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_trader",
+      "group": "cargo",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE",
+        "UNDOCKED"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "jettison",
+      "group": "cargo",
+      "scope": "cargo",
+      "effect": "value",
+      "max_duration_s": 30.0,
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "NO_MESSAGE_BOX",
+        "NOT_WARPING"
+      ],
+      "fields": {
+        "item_id": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        },
+        "item_ids": {
+          "type": "list[int]",
+          "max_items": 200,
+          "unique": true,
+          "default": null
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "launch_item",
+      "group": "cargo",
+      "scope": "build",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "NOT_WARPING"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "item_id": {
+          "type": "int"
+        },
+        "target_id": {
+          "type": "int",
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_cargo",
+      "group": "cargo",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "list_container",
+      "group": "cargo",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "NOT_WARPING"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_dock_hold",
+      "group": "cargo",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "DOCK_HOLD"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "list_storage",
+      "group": "cargo",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE",
+        "UNDOCKED"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "loot",
+      "group": "cargo",
+      "scope": "cargo",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "NO_MESSAGE_BOX",
+        "NOT_WARPING"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "move_to_container",
+      "group": "cargo",
+      "scope": "cargo",
+      "effect": "act",
+      "requires": [
+        "SHIP",
+        "NO_MESSAGE_BOX"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "item_id": {
+          "type": "int"
+        },
+        "container_id": {
+          "type": "int"
+        },
+        "quantity": {
+          "type": "float",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "put_in_storage",
+      "group": "cargo",
+      "scope": "cargo",
+      "effect": "act",
+      "max_duration_s": 25.0,
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "NO_MESSAGE_BOX",
+        "NOT_WARPING"
+      ],
+      "wallet_when": true,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        },
+        "item_id": {
+          "type": "int"
+        },
+        "quantity": {
+          "type": "float",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "refuel_at_dock",
+      "group": "cargo",
+      "scope": "ship",
+      "effect": "act",
+      "max_duration_s": 40.0,
+      "fields": {
+        "type_id": {
+          "type": "int",
+          "default": 0
+        },
+        "amount": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "repackage_item",
+      "group": "cargo",
+      "scope": "cargo",
+      "effect": "value",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "item_id": {
+          "type": "int"
+        },
+        "confirm": {
+          "type": "bool",
+          "default": false
+        },
+        "destroy_upgrades": {
+          "type": "bool",
+          "default": false
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "sell_feral_data",
+      "group": "cargo",
+      "scope": "cargo",
+      "effect": "value",
+      "max_duration_s": 25.0,
+      "requires": [
+        "SPACE",
+        "UNDOCKED"
+      ],
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        },
+        "quantity": {
+          "type": "int",
+          "minimum": 1
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "sell_to_trader",
+      "group": "cargo",
+      "scope": "cargo",
+      "effect": "value",
+      "max_duration_s": 20.0,
+      "requires": [
+        "SPACE",
+        "UNDOCKED"
+      ],
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        },
+        "type_id": {
+          "type": "int"
+        },
+        "quantity": {
+          "type": "int",
+          "minimum": 1
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "split_stack",
+      "group": "cargo",
+      "scope": "cargo",
+      "effect": "act",
+      "requires": [
+        "SHIP",
+        "NO_MESSAGE_BOX"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "item_id": {
+          "type": "int"
+        },
+        "quantity": {
+          "type": "float",
+          "minimum": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "stack_all",
+      "group": "cargo",
+      "scope": "cargo",
+      "effect": "act",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "take",
+      "group": "cargo",
+      "scope": "cargo",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "NOT_WARPING"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "take_from_container",
+      "group": "cargo",
+      "scope": "cargo",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "NO_MESSAGE_BOX",
+        "NOT_WARPING"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        },
+        "item_id": {
+          "type": "int"
+        },
+        "quantity": {
+          "type": "float",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "take_from_dock",
+      "group": "cargo",
+      "scope": "cargo",
+      "effect": "act",
+      "requires": [
+        "DOCK_HOLD"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "item_id": {
+          "type": "int",
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "take_from_storage",
+      "group": "cargo",
+      "scope": "cargo",
+      "effect": "act",
+      "max_duration_s": 25.0,
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "NO_MESSAGE_BOX",
+        "NOT_WARPING"
+      ],
+      "wallet_when": true,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        },
+        "item_id": {
+          "type": "int",
+          "default": 0
+        },
+        "type_id": {
+          "type": "int",
+          "default": 0
+        },
+        "quantity": {
+          "type": "float",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "build_move_call",
+      "group": "chain",
+      "scope": "observe",
+      "effect": "read",
+      "max_duration_s": 30.0,
+      "fields": {
+        "target": {
+          "type": "str",
+          "max_length": 300
+        },
+        "arguments": {
+          "type": "list[str]",
+          "max_items": 32,
+          "max_length": 500,
+          "default": null
+        },
+        "type_arguments": {
+          "type": "list[str]",
+          "max_items": 8,
+          "max_length": 300,
+          "default": null
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "find_services",
+      "group": "chain",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 30.0,
+      "untrusted": [
+        "/services/*/name",
+        "/services/*/dapp_url",
+        "/services/*/extension"
+      ],
+      "fields": {
+        "distance": {
+          "type": "float",
+          "minimum": 1.0,
+          "maximum": 250000.0,
+          "default": 250000.0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_chain_account",
+      "group": "chain",
+      "scope": "observe",
+      "effect": "read",
+      "max_duration_s": 30.0,
+      "untrusted": [
+        "/coins/*/coin_type"
+      ],
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "get_structure_chain",
+      "group": "chain",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 30.0,
+      "untrusted": [
+        "/name",
+        "/description",
+        "/dapp_url",
+        "/extension",
+        "/owner/name"
+      ],
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "publish_move_package",
+      "group": "chain",
+      "scope": "wallet",
+      "effect": "value",
+      "requires": [
+        "BLOCKCHAIN_IN_CLIENT"
+      ],
+      "max_duration_s": 90.0,
+      "fields": {
+        "modules": {
+          "type": "list[str]",
+          "min_items": 1,
+          "max_items": 64,
+          "max_length": 400000
+        },
+        "dependencies": {
+          "type": "list[str]",
+          "max_items": 64,
+          "max_length": 70
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "read_dapp_page",
+      "group": "chain",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 40.0,
+      "untrusted": [
+        "/url",
+        "/title",
+        "/text"
+      ],
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "set_structure_extension",
+      "group": "chain",
+      "scope": "wallet",
+      "effect": "value",
+      "requires": [
+        "BLOCKCHAIN_IN_CLIENT"
+      ],
+      "max_duration_s": 60.0,
+      "untrusted": [
+        "/extension"
+      ],
+      "fields": {
+        "item_id": {
+          "type": "int"
+        },
+        "action": {
+          "type": "str",
+          "choices": [
+            "authorize",
+            "revoke",
+            "freeze"
+          ],
+          "default": "authorize"
+        },
+        "extension_type": {
+          "type": "str",
+          "max_length": 300,
+          "default": ""
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "activate_module",
+      "group": "combat",
+      "scope": "ship",
+      "effect": "act",
+      "requires": [
+        "SHIP",
+        "module_command(activate_module)"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "aim_weapon",
+      "group": "combat",
+      "scope": "combat",
+      "effect": "act",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "x": {
+          "type": "float"
+        },
+        "y": {
+          "type": "float"
+        },
+        "z": {
+          "type": "float"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "cancel_lock",
+      "group": "combat",
+      "scope": "combat",
+      "effect": "act",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "deactivate_module",
+      "group": "combat",
+      "scope": "ship",
+      "effect": "act",
+      "requires": [
+        "SHIP",
+        "module_command(deactivate_module)"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "fire_weapon",
+      "group": "combat",
+      "scope": "combat",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "NOT_WARPING",
+        "module_command(fire_weapon)"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "x": {
+          "type": "float"
+        },
+        "y": {
+          "type": "float"
+        },
+        "z": {
+          "type": "float"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_beam_end",
+      "group": "combat",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_kill_reports",
+      "group": "combat",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/reports/*/victim_name",
+        "/reports/*/attackers/*/name"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "kind": {
+          "type": "str",
+          "default": "kills"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_targets",
+      "group": "combat",
+      "scope": "observe",
+      "effect": "read",
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "lock_target",
+      "group": "combat",
+      "scope": "combat",
+      "effect": "act",
+      "max_duration_s": 12.0,
+      "requires": [
+        "SPACE",
+        "NOT_WARPING"
+      ],
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "ready_module",
+      "group": "combat",
+      "scope": "ship",
+      "effect": "act",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "ready": {
+          "type": "bool",
+          "default": true
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "select_target",
+      "group": "combat",
+      "scope": "combat",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "TARGET_LOCKED"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "stop_weapon",
+      "group": "combat",
+      "scope": "combat",
+      "effect": "act",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "unlock_target",
+      "group": "combat",
+      "scope": "combat",
+      "effect": "act",
+      "requires": [
+        "TARGET_LOCKED"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "add_contact",
+      "group": "contacts",
+      "scope": "social",
+      "effect": "act",
+      "max_duration_s": 20.0,
+      "untrusted": [
+        "/personal/*/name",
+        "/tribe/*/name",
+        "/blocked/*/name"
+      ],
+      "fields": {
+        "character_id": {
+          "type": "int"
+        },
+        "watchlist": {
+          "type": "bool",
+          "default": false
+        },
+        "notify": {
+          "type": "bool",
+          "default": false
+        },
+        "message": {
+          "type": "str",
+          "max_length": 120,
+          "default": ""
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "block_contact",
+      "group": "contacts",
+      "scope": "social",
+      "effect": "act",
+      "max_duration_s": 20.0,
+      "untrusted": [
+        "/personal/*/name",
+        "/tribe/*/name",
+        "/blocked/*/name"
+      ],
+      "fields": {
+        "character_id": {
+          "type": "int"
+        },
+        "blocked": {
+          "type": "bool",
+          "default": true
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "edit_contact",
+      "group": "contacts",
+      "scope": "social",
+      "effect": "act",
+      "max_duration_s": 20.0,
+      "untrusted": [
+        "/personal/*/name",
+        "/tribe/*/name",
+        "/blocked/*/name"
+      ],
+      "fields": {
+        "character_id": {
+          "type": "int"
+        },
+        "watchlist": {
+          "type": "bool",
+          "default": false
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "find_character",
+      "group": "contacts",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/characters/*/name"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "name": {
+          "type": "str",
+          "max_length": 37
+        },
+        "exact": {
+          "type": "bool",
+          "default": false
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_contacts",
+      "group": "contacts",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/personal/*/name",
+        "/tribe/*/name",
+        "/blocked/*/name",
+        "/labels/*/name",
+        "/personal/*/labels"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "manage_contact_labels",
+      "group": "contacts",
+      "scope": "social",
+      "effect": "act",
+      "max_duration_s": 20.0,
+      "untrusted": [
+        "/personal/*/name",
+        "/tribe/*/name",
+        "/blocked/*/name",
+        "/labels/*/name",
+        "/personal/*/labels"
+      ],
+      "fields": {
+        "action": {
+          "type": "str",
+          "choices": [
+            "create",
+            "rename",
+            "delete",
+            "assign",
+            "remove"
+          ]
+        },
+        "label_id": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        },
+        "name": {
+          "type": "str",
+          "max_length": 100,
+          "default": ""
+        },
+        "character_ids": {
+          "type": "list[int]",
+          "max_items": 50,
+          "unique": true,
+          "default": null
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "remove_contact",
+      "group": "contacts",
+      "scope": "social",
+      "effect": "act",
+      "max_duration_s": 20.0,
+      "untrusted": [
+        "/personal/*/name",
+        "/tribe/*/name",
+        "/blocked/*/name"
+      ],
+      "fields": {
+        "character_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "set_tribe_contact",
+      "group": "contacts",
+      "scope": "social",
+      "effect": "act",
+      "max_duration_s": 20.0,
+      "untrusted": [
+        "/personal/*/name",
+        "/tribe/*/name",
+        "/blocked/*/name"
+      ],
+      "fields": {
+        "character_id": {
+          "type": "int"
+        },
+        "add": {
+          "type": "bool",
+          "default": true
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "preview_dapp_transaction",
+      "group": "dapp",
+      "scope": "wallet",
+      "effect": "act",
+      "requires": [
+        "BLOCKCHAIN_IN_CLIENT"
+      ],
+      "max_duration_s": 40.0,
+      "untrusted": [
+        "/error",
+        "/objects/*/type",
+        "/events/*",
+        "/balance_changes/*/coin_type",
+        "/your_outflows",
+        "/your_objects_leaving/*/type",
+        "/keys_touched/*/type"
+      ],
+      "fields": {
+        "transaction": {
+          "type": "str",
+          "max_length": 200000
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "sign_dapp_message",
+      "group": "dapp",
+      "scope": "wallet",
+      "effect": "act",
+      "requires": [
+        "BLOCKCHAIN_IN_CLIENT"
+      ],
+      "max_duration_s": 20.0,
+      "fields": {
+        "message": {
+          "type": "str",
+          "max_length": 10000
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "sign_dapp_transaction",
+      "group": "dapp",
+      "scope": "wallet",
+      "effect": "value",
+      "requires": [
+        "BLOCKCHAIN_IN_CLIENT"
+      ],
+      "max_duration_s": 60.0,
+      "untrusted": [
+        "/effects"
+      ],
+      "fields": {
+        "transaction": {
+          "type": "str",
+          "max_length": 200000
+        },
+        "execute": {
+          "type": "bool",
+          "default": true
+        },
+        "limits": {
+          "type": "str",
+          "max_length": 2000,
+          "default": ""
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "advertise_fleet",
+      "group": "fleet",
+      "scope": "fleet",
+      "effect": "act",
+      "requires": [
+        "IN_FLEET"
+      ],
+      "untrusted": [
+        "/advert/name",
+        "/advert/description"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "name": {
+          "type": "str",
+          "max_length": 32
+        },
+        "description": {
+          "type": "str",
+          "max_length": 250,
+          "default": ""
+        },
+        "tribe": {
+          "type": "bool",
+          "default": true
+        },
+        "public": {
+          "type": "bool",
+          "default": false
+        },
+        "needs_approval": {
+          "type": "bool",
+          "default": false
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "answer_fleet_join_request",
+      "group": "fleet",
+      "scope": "fleet",
+      "effect": "act",
+      "requires": [
+        "IN_FLEET",
+        "FLEET_BOSS"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "character_id": {
+          "type": "int"
+        },
+        "accept": {
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "apply_to_fleet",
+      "group": "fleet",
+      "scope": "fleet",
+      "effect": "act",
+      "max_duration_s": 10,
+      "fields": {
+        "fleet_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "clear_watchlist",
+      "group": "fleet",
+      "scope": "fleet",
+      "effect": "act",
+      "requires": [
+        "IN_FLEET"
+      ],
+      "untrusted": [
+        "/wings/*/name",
+        "/wings/*/squads/*/name"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "create_fleet",
+      "group": "fleet",
+      "scope": "fleet",
+      "effect": "act",
+      "requires": [
+        "NOT_IN_FLEET"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "create_squad",
+      "group": "fleet",
+      "scope": "fleet",
+      "effect": "act",
+      "requires": [
+        "IN_FLEET"
+      ],
+      "untrusted": [
+        "/wings/*/name",
+        "/wings/*/squads/*/name"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "wing_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "create_wing",
+      "group": "fleet",
+      "scope": "fleet",
+      "effect": "act",
+      "requires": [
+        "IN_FLEET"
+      ],
+      "untrusted": [
+        "/wings/*/name",
+        "/wings/*/squads/*/name"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "delete_squad",
+      "group": "fleet",
+      "scope": "fleet",
+      "effect": "act",
+      "requires": [
+        "IN_FLEET"
+      ],
+      "untrusted": [
+        "/wings/*/name",
+        "/wings/*/squads/*/name"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "squad_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "delete_wing",
+      "group": "fleet",
+      "scope": "fleet",
+      "effect": "act",
+      "requires": [
+        "IN_FLEET"
+      ],
+      "untrusted": [
+        "/wings/*/name",
+        "/wings/*/squads/*/name"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "wing_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "fleet_broadcast",
+      "group": "fleet",
+      "scope": "fleet",
+      "effect": "act",
+      "requires": [
+        "IN_FLEET"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "kind": {
+          "type": "str"
+        },
+        "ball_id": {
+          "type": "int",
+          "default": 0
+        },
+        "solar_system_id": {
+          "type": "int",
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_fleet",
+      "group": "fleet",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/members/*/name"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "get_fleet_structure",
+      "group": "fleet",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "IN_FLEET"
+      ],
+      "untrusted": [
+        "/wings/*/name",
+        "/wings/*/squads/*/name"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "invite_to_fleet",
+      "group": "fleet",
+      "scope": "fleet",
+      "effect": "act",
+      "requires": [
+        "IN_FLEET"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "character_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "kick_fleet_member",
+      "group": "fleet",
+      "scope": "fleet",
+      "effect": "act",
+      "requires": [
+        "IN_FLEET"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "character_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "leave_fleet",
+      "group": "fleet",
+      "scope": "fleet",
+      "effect": "act",
+      "requires": [
+        "IN_FLEET"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "list_fleet_adverts",
+      "group": "fleet",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/adverts/*/name",
+        "/adverts/*/description"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "list_fleet_broadcasts",
+      "group": "fleet",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/broadcasts/*/char_name",
+        "/broadcasts/*/label"
+      ],
+      "requires": [
+        "IN_FLEET"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "list_fleet_join_requests",
+      "group": "fleet",
+      "scope": "fleet",
+      "effect": "read",
+      "untrusted": [
+        "/requests/*/name"
+      ],
+      "requires": [
+        "IN_FLEET",
+        "FLEET_BOSS"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "list_fleet_moves",
+      "group": "fleet",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "IN_FLEET"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "character_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "make_fleet_leader",
+      "group": "fleet",
+      "scope": "fleet",
+      "effect": "act",
+      "requires": [
+        "IN_FLEET",
+        "FLEET_BOSS"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "character_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "move_fleet_member",
+      "group": "fleet",
+      "scope": "fleet",
+      "effect": "act",
+      "requires": [
+        "IN_FLEET"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "character_id": {
+          "type": "int"
+        },
+        "role": {
+          "type": "str",
+          "max_length": 20
+        },
+        "wing_id": {
+          "type": "int",
+          "default": 0
+        },
+        "squad_id": {
+          "type": "int",
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "regroup_fleet",
+      "group": "fleet",
+      "scope": "fleet",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "IN_FLEET"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "remove_fleet_advert",
+      "group": "fleet",
+      "scope": "fleet",
+      "effect": "act",
+      "requires": [
+        "IN_FLEET"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "rename_squad",
+      "group": "fleet",
+      "scope": "fleet",
+      "effect": "act",
+      "requires": [
+        "IN_FLEET"
+      ],
+      "untrusted": [
+        "/wings/*/name",
+        "/wings/*/squads/*/name"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "squad_id": {
+          "type": "int"
+        },
+        "name": {
+          "type": "str",
+          "max_length": 100
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "rename_wing",
+      "group": "fleet",
+      "scope": "fleet",
+      "effect": "act",
+      "requires": [
+        "IN_FLEET"
+      ],
+      "untrusted": [
+        "/wings/*/name",
+        "/wings/*/squads/*/name"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "wing_id": {
+          "type": "int"
+        },
+        "name": {
+          "type": "str",
+          "max_length": 100
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "respond_fleet_invite",
+      "group": "fleet",
+      "scope": "fleet",
+      "effect": "act",
+      "requires": [
+        "INVITE_OPEN"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "accept": {
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "set_auto_join_squad",
+      "group": "fleet",
+      "scope": "fleet",
+      "effect": "act",
+      "requires": [
+        "IN_FLEET"
+      ],
+      "untrusted": [
+        "/wings/*/name",
+        "/wings/*/squads/*/name"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "squad_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "set_takes_fleet_warp",
+      "group": "fleet",
+      "scope": "fleet",
+      "effect": "act",
+      "requires": [
+        "IN_FLEET"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "takes": {
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "tag_target",
+      "group": "fleet",
+      "scope": "fleet",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "IN_FLEET"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        },
+        "tag": {
+          "type": "str",
+          "max_length": 1,
+          "default": ""
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "warp_fleet_to",
+      "group": "fleet",
+      "scope": "fleet",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "IN_FLEET",
+        "FLEET_COMMANDER",
+        "SHIP_POWERED",
+        "WARP_ALLOWED",
+        "WARP_ENGINE",
+        "HAS_FUEL",
+        "NOT_OVERLOADED",
+        "NOT_WARPING"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        },
+        "distance": {
+          "type": "float",
+          "minimum": 0.0,
+          "maximum": 100000.0,
+          "default": 0.0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "warp_to_member",
+      "group": "fleet",
+      "scope": "fleet",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "IN_FLEET",
+        "SHIP_POWERED",
+        "NOT_SCRAMBLED",
+        "WARP_ALLOWED",
+        "WARP_ENGINE",
+        "HAS_FUEL",
+        "NOT_OVERLOADED",
+        "NOT_WARPING"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "character_id": {
+          "type": "int"
+        },
+        "distance": {
+          "type": "float",
+          "minimum": 0.0,
+          "maximum": 100000.0,
+          "default": 0.0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "watch_squad",
+      "group": "fleet",
+      "scope": "fleet",
+      "effect": "act",
+      "requires": [
+        "IN_FLEET"
+      ],
+      "untrusted": [
+        "/wings/*/name",
+        "/wings/*/squads/*/name"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "squad_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "create_ghost",
+      "group": "ghosts",
+      "scope": "character",
+      "effect": "act",
+      "max_duration_s": 120.0,
+      "detached": true,
+      "fields": {
+        "name": {
+          "type": "str",
+          "max_length": 37
+        },
+        "start_mode": {
+          "type": "str",
+          "choices": [
+            "creche",
+            "solo"
+          ]
+        },
+        "group_id": {
+          "type": "int",
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_ghost_starts",
+      "group": "ghosts",
+      "scope": "observe",
+      "effect": "read",
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "assign_builder",
+      "group": "industry",
+      "scope": "industry",
+      "effect": "act",
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "assigned": {
+          "type": "bool",
+          "default": true
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "collect_output",
+      "group": "industry",
+      "scope": "industry",
+      "effect": "act",
+      "requires": [
+        "SHIP",
+        "module_command(collect_output)"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "destination_id": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "construct_planned_section",
+      "group": "industry",
+      "scope": "industry",
+      "effect": "act",
+      "max_duration_s": 10,
+      "fields": {
+        "entry_id": {
+          "type": "int"
+        },
+        "module_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "deliver_section",
+      "group": "industry",
+      "scope": "ship",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "NOT_WARPING"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "port": {
+          "type": "list[int]",
+          "min_items": 2,
+          "max_items": 2
+        },
+        "item_connector": {
+          "type": "int",
+          "default": -1
+        },
+        "rotation": {
+          "type": "int",
+          "default": -1
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_build_plan",
+      "group": "industry",
+      "scope": "observe",
+      "effect": "read",
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "jettison_industry_items",
+      "group": "industry",
+      "scope": "industry",
+      "effect": "value",
+      "requires": [
+        "SPACE",
+        "module_command(jettison_industry_items)",
+        "NOT_WARPING"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "jettison_section",
+      "group": "industry",
+      "scope": "ship",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "NOT_WARPING"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_deliver_ports",
+      "group": "industry",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_industry",
+      "group": "industry",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "list_recipes",
+      "group": "industry",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SHIP",
+        "INDUSTRY"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "recipe_id": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        },
+        "only_runnable": {
+          "type": "bool",
+          "default": false
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "pause_job",
+      "group": "industry",
+      "scope": "industry",
+      "effect": "act",
+      "requires": [
+        "SHIP",
+        "module_command(pause_job)"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "plan_section",
+      "group": "industry",
+      "scope": "industry",
+      "effect": "act",
+      "max_duration_s": 10,
+      "fields": {
+        "type_id": {
+          "type": "int"
+        },
+        "connector_id": {
+          "type": "int"
+        },
+        "item_connector": {
+          "type": "int"
+        },
+        "section_id": {
+          "type": "int",
+          "default": 0
+        },
+        "entry_id": {
+          "type": "int",
+          "default": 0
+        },
+        "rotation": {
+          "type": "int",
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "preview_recipe",
+      "group": "industry",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SHIP",
+        "module_command(preview_recipe)"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "recipe_id": {
+          "type": "int"
+        },
+        "runs": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        },
+        "item_ids": {
+          "type": "list[int]",
+          "max_items": 512,
+          "unique": true,
+          "default": null
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "remove_planned_section",
+      "group": "industry",
+      "scope": "industry",
+      "effect": "act",
+      "max_duration_s": 10,
+      "fields": {
+        "entry_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "resume_job",
+      "group": "industry",
+      "scope": "industry",
+      "effect": "act",
+      "requires": [
+        "SHIP",
+        "module_command(resume_job)"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "select_industry_module",
+      "group": "industry",
+      "scope": "industry",
+      "effect": "act",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "start_job",
+      "group": "industry",
+      "scope": "industry",
+      "effect": "value",
+      "requires": [
+        "SHIP",
+        "module_command(start_job)"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "recipe_id": {
+          "type": "int"
+        },
+        "runs": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        },
+        "item_ids": {
+          "type": "list[int]",
+          "max_items": 512,
+          "unique": true,
+          "default": null
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "stop_job",
+      "group": "industry",
+      "scope": "industry",
+      "effect": "act",
+      "requires": [
+        "SHIP",
+        "module_command(stop_job)"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "now": {
+          "type": "bool",
+          "default": false
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "dismiss_keeper_message",
+      "group": "keeper",
+      "scope": "observe",
+      "effect": "act",
+      "requires": [
+        "KEEPER_MESSAGE"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "get_keeper_message",
+      "group": "keeper",
+      "scope": "observe",
+      "effect": "read",
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "list_game_messages",
+      "group": "messages",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/messages/*/text"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "limit": {
+          "type": "int",
+          "minimum": 1,
+          "default": 20
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_notifications",
+      "group": "messages",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/notifications/*/subject",
+        "/notifications/*/body"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "aim_mining",
+      "group": "mining",
+      "scope": "industry",
+      "effect": "act",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "x": {
+          "type": "float"
+        },
+        "y": {
+          "type": "float"
+        },
+        "z": {
+          "type": "float"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_beam_state",
+      "group": "mining",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "failures_since": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_rock_analysis",
+      "group": "mining",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "start_mining",
+      "group": "mining",
+      "scope": "industry",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "module_command(start_mining)",
+        "NOT_WARPING"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "ball_id": {
+          "type": "int"
+        },
+        "x": {
+          "type": "float",
+          "default": 0.0
+        },
+        "y": {
+          "type": "float",
+          "default": 0.0
+        },
+        "z": {
+          "type": "float",
+          "default": 0.0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "stop_mining",
+      "group": "mining",
+      "scope": "industry",
+      "effect": "act",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "add_waypoint",
+      "group": "nav",
+      "scope": "nav",
+      "effect": "act",
+      "max_duration_s": 10,
+      "fields": {
+        "system": {
+          "type": "str",
+          "or_id": true
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "approach",
+      "group": "nav",
+      "scope": "nav",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "SYSTEM_LOADED",
+        "SHIP_POWERED",
+        "CAN_MOVE",
+        "AUTOHELM",
+        "NOT_WARPING"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        },
+        "distance": {
+          "type": "float",
+          "minimum": 0.0,
+          "default": 0.0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "berth",
+      "group": "nav",
+      "scope": "nav",
+      "effect": "act",
+      "max_duration_s": 20.0,
+      "requires": [
+        "SPACE"
+      ],
+      "untrusted": [
+        "/berthed_ship/name"
+      ],
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "board_berthed_ship",
+      "group": "nav",
+      "scope": "nav",
+      "effect": "act",
+      "max_duration_s": 20.0,
+      "requires": [
+        "SPACE"
+      ],
+      "untrusted": [
+        "/berthed_ship/name"
+      ],
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "board_ship",
+      "group": "nav",
+      "scope": "ship",
+      "effect": "act",
+      "max_duration_s": 25.0,
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "NOT_WARPING"
+      ],
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "cancel_docking",
+      "group": "nav",
+      "scope": "nav",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "MAGNET_NOT_CAPTURED"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "cast_abort",
+      "group": "nav",
+      "scope": "ship",
+      "effect": "act",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "cast_commit",
+      "group": "nav",
+      "scope": "nav",
+      "effect": "act",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "cast_plot",
+      "group": "nav",
+      "scope": "nav",
+      "effect": "act",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "target_id": {
+          "type": "int",
+          "default": 0
+        },
+        "align": {
+          "type": "bool",
+          "default": true
+        },
+        "distance": {
+          "type": "float",
+          "minimum": 0.0,
+          "default": 0.0
+        },
+        "x": {
+          "type": "float",
+          "default": 0.0
+        },
+        "y": {
+          "type": "float",
+          "default": 0.0
+        },
+        "z": {
+          "type": "float",
+          "default": 0.0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "clear_route",
+      "group": "nav",
+      "scope": "nav",
+      "effect": "act",
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "dock",
+      "group": "nav",
+      "scope": "nav",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "SYSTEM_LOADED",
+        "NOT_WARPING"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        },
+        "ship_port": {
+          "type": "list[int]",
+          "min_items": 2,
+          "max_items": 2,
+          "default": null
+        },
+        "target_port": {
+          "type": "list[int]",
+          "min_items": 2,
+          "max_items": 2,
+          "default": null
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "eject_berthed_ship",
+      "group": "nav",
+      "scope": "nav",
+      "effect": "act",
+      "max_duration_s": 20.0,
+      "requires": [
+        "SPACE"
+      ],
+      "untrusted": [
+        "/berthed_ship/name"
+      ],
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "fly_to",
+      "group": "nav",
+      "scope": "nav",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "SYSTEM_LOADED",
+        "SHIP_POWERED",
+        "CAN_MOVE",
+        "NOT_LEAPING",
+        "NOT_WARPING"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int",
+          "default": 0
+        },
+        "x": {
+          "type": "float",
+          "default": 0.0
+        },
+        "y": {
+          "type": "float",
+          "default": 0.0
+        },
+        "z": {
+          "type": "float",
+          "default": 0.0
+        },
+        "distance": {
+          "type": "float",
+          "minimum": 0.0,
+          "default": 0.0
+        },
+        "go_around": {
+          "type": "bool",
+          "default": false
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_berth",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE"
+      ],
+      "untrusted": [
+        "/berthed_ship/name"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_cast_quote",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "target_id": {
+          "type": "int",
+          "default": 0
+        },
+        "lanterns": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        },
+        "distance": {
+          "type": "float",
+          "minimum": 0.0,
+          "default": 0.0
+        },
+        "x": {
+          "type": "float",
+          "default": 0.0
+        },
+        "y": {
+          "type": "float",
+          "default": 0.0
+        },
+        "z": {
+          "type": "float",
+          "default": 0.0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_cast_status",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "get_collision_shapes",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE",
+        "UNDOCKED"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "reach": {
+          "type": "float",
+          "minimum": 100.0,
+          "maximum": 20000.0,
+          "default": 5000.0
+        },
+        "max_triangles": {
+          "type": "int",
+          "minimum": 100,
+          "maximum": 15000,
+          "default": 8000
+        },
+        "ball_id": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        },
+        "skip_triangles": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_direction",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_dock_status",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "get_flight_input",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "get_jump_drive_range",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "solar_system_id": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_map_info",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "max_duration_s": 10,
+      "fields": {
+        "system": {
+          "type": "str",
+          "or_id": true,
+          "default": ""
+        },
+        "item_id": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_merge_preview",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_route",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "get_ship_state",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/ship_name"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "get_system_map",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "max_duration_s": 10,
+      "fields": {
+        "solar_system_id": {
+          "type": "int",
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "initiate_static_cast",
+      "group": "nav",
+      "scope": "nav",
+      "effect": "act",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "jump",
+      "group": "nav",
+      "scope": "nav",
+      "effect": "act",
+      "max_duration_s": 40.0,
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "SYSTEM_LOADED",
+        "NOT_WARPING"
+      ],
+      "wallet_when": true,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "jump_drive",
+      "group": "nav",
+      "scope": "nav",
+      "effect": "act",
+      "max_duration_s": 40.0,
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "SYSTEM_LOADED",
+        "NOT_WARPING"
+      ],
+      "fields": {
+        "solar_system_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "jump_gate",
+      "group": "nav",
+      "scope": "nav",
+      "effect": "act",
+      "max_duration_s": 55.0,
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "NOT_WARPING"
+      ],
+      "wallet_when": true,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "launch_berthed_ship",
+      "group": "nav",
+      "scope": "nav",
+      "effect": "act",
+      "max_duration_s": 20.0,
+      "requires": [
+        "SPACE"
+      ],
+      "untrusted": [
+        "/berthed_ship/name"
+      ],
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_beacons",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "list_cast_targets",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "offset": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_collision_objects",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE",
+        "UNDOCKED"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "reach": {
+          "type": "float",
+          "minimum": 100.0,
+          "maximum": 20000.0,
+          "default": 5000.0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_dock_ports",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE",
+        "UNDOCKED"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_known_systems",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "max_duration_s": 10,
+      "fields": {
+        "query": {
+          "type": "str",
+          "max_length": 64,
+          "default": ""
+        },
+        "max_jumps": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        },
+        "reachable_only": {
+          "type": "bool",
+          "default": false
+        },
+        "limit": {
+          "type": "int",
+          "minimum": 0,
+          "maximum": 25,
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_landmarks",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/landmarks/*/name"
+      ],
+      "requires": [
+        "SYSTEM_LOADED"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "kind": {
+          "type": "str",
+          "default": ""
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_nearby",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/objects/*/name",
+        "/objects/*/owner_name"
+      ],
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "distance": {
+          "type": "float",
+          "minimum": 1.0,
+          "default": 100000.0
+        },
+        "category_ids": {
+          "type": "list[int]",
+          "max_items": 50,
+          "unique": true,
+          "default": null
+        },
+        "skip_category_ids": {
+          "type": "list[int]",
+          "max_items": 50,
+          "unique": true,
+          "default": null
+        },
+        "group_ids": {
+          "type": "list[int]",
+          "max_items": 50,
+          "unique": true,
+          "default": null
+        },
+        "skip_group_ids": {
+          "type": "list[int]",
+          "max_items": 50,
+          "unique": true,
+          "default": null
+        },
+        "mine": {
+          "type": "bool",
+          "default": false
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_overview",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/objects/*/name"
+      ],
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "query": {
+          "type": "str",
+          "max_length": 100,
+          "default": ""
+        },
+        "lootable_only": {
+          "type": "bool",
+          "default": false
+        },
+        "limit": {
+          "type": "int",
+          "minimum": 1,
+          "maximum": 500,
+          "default": 25
+        },
+        "ball_id": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        },
+        "offset": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        },
+        "ships_first": {
+          "type": "bool",
+          "default": false
+        },
+        "ball_ids": {
+          "type": "list[int]",
+          "minimum": 1,
+          "min_items": 1,
+          "max_items": 500,
+          "unique": true,
+          "default": null
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_ships",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/ships/*/name",
+        "/ships/*/owner_name",
+        "/ships/*/pilot_name"
+      ],
+      "requires": [
+        "SYSTEM_LOADED"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "distance": {
+          "type": "float",
+          "minimum": 1.0,
+          "default": 10000000000000.0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_sites",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SYSTEM_LOADED"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "list_visible_structures",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE"
+      ],
+      "untrusted": [
+        "/structures/*/name"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "look_around",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE",
+        "UNDOCKED"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "directions": {
+          "type": "str",
+          "default": "six"
+        },
+        "reach": {
+          "type": "float",
+          "minimum": 100.0,
+          "maximum": 50000.0,
+          "default": 5000.0
+        },
+        "width": {
+          "type": "float",
+          "minimum": 0.0,
+          "default": 0.0
+        },
+        "ball_id": {
+          "type": "int",
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "merge_section",
+      "group": "nav",
+      "scope": "ship",
+      "effect": "act",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "remove_waypoint",
+      "group": "nav",
+      "scope": "nav",
+      "effect": "act",
+      "max_duration_s": 10,
+      "fields": {
+        "system": {
+          "type": "str",
+          "or_id": true
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "set_flight_input",
+      "group": "nav",
+      "scope": "nav",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "SHIP_POWERED",
+        "NOT_WARPING"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "pitch": {
+          "type": "float",
+          "minimum": -1.0,
+          "maximum": 1.0,
+          "default": 0.0
+        },
+        "yaw": {
+          "type": "float",
+          "minimum": -1.0,
+          "maximum": 1.0,
+          "default": 0.0
+        },
+        "roll": {
+          "type": "float",
+          "minimum": -1.0,
+          "maximum": 1.0,
+          "default": 0.0
+        },
+        "vertical_strafe": {
+          "type": "float",
+          "minimum": -1.0,
+          "maximum": 1.0,
+          "default": 0.0
+        },
+        "horizontal_strafe": {
+          "type": "float",
+          "minimum": -1.0,
+          "maximum": 1.0,
+          "default": 0.0
+        },
+        "brake": {
+          "type": "float",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "set_flight_mode",
+      "group": "nav",
+      "scope": "nav",
+      "effect": "act",
+      "max_duration_s": 10,
+      "fields": {
+        "assisted": {
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "set_route",
+      "group": "nav",
+      "scope": "nav",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "UNDOCKED"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "system": {
+          "type": "str",
+          "or_id": true
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "set_throttle",
+      "group": "nav",
+      "scope": "nav",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "SHIP_POWERED",
+        "CAN_MOVE",
+        "NOT_LEAPING",
+        "NOT_WARPING"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "fraction": {
+          "type": "float",
+          "minimum": -0.25,
+          "maximum": 1.0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "stop",
+      "group": "nav",
+      "scope": "nav",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "NOT_IN_WARP"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "undock",
+      "group": "nav",
+      "scope": "nav",
+      "effect": "act",
+      "requires": [
+        "DOCKED_ANYWHERE"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "undock_berth",
+      "group": "nav",
+      "scope": "nav",
+      "effect": "act",
+      "max_duration_s": 20.0,
+      "requires": [
+        "SPACE"
+      ],
+      "untrusted": [
+        "/berthed_ship/name"
+      ],
+      "fields": {
+        "ball_id": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "warp_to",
+      "group": "nav",
+      "scope": "nav",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "SYSTEM_LOADED",
+        "SHIP_POWERED",
+        "NOT_SCRAMBLED",
+        "WARP_ALLOWED",
+        "WARP_ENGINE",
+        "HAS_FUEL",
+        "NOT_OVERLOADED",
+        "NOT_WARPING"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        },
+        "distance": {
+          "type": "float",
+          "minimum": 0.0,
+          "maximum": 100000.0,
+          "default": 0.0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "warp_to_beacon",
+      "group": "nav",
+      "scope": "nav",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "SYSTEM_LOADED",
+        "SHIP_POWERED",
+        "NOT_SCRAMBLED",
+        "WARP_ALLOWED",
+        "WARP_ENGINE",
+        "HAS_FUEL",
+        "NOT_OVERLOADED",
+        "NOT_WARPING"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "beacon_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "warp_to_structure",
+      "group": "nav",
+      "scope": "nav",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "UNDOCKED",
+        "SYSTEM_LOADED",
+        "SHIP_POWERED",
+        "NOT_SCRAMBLED",
+        "WARP_ALLOWED",
+        "WARP_ENGINE",
+        "HAS_FUEL",
+        "NOT_OVERLOADED",
+        "NOT_WARPING"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "item_id": {
+          "type": "int",
+          "default": 0
+        },
+        "ball_id": {
+          "type": "int",
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_guidance",
+      "group": "objectives",
+      "scope": "observe",
+      "effect": "read",
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "list_markers",
+      "group": "objectives",
+      "scope": "observe",
+      "effect": "read",
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "list_objectives",
+      "group": "objectives",
+      "scope": "observe",
+      "effect": "read",
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "restart_tutorial",
+      "group": "objectives",
+      "scope": "observe",
+      "effect": "act",
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "skip_objective",
+      "group": "objectives",
+      "scope": "observe",
+      "effect": "act",
+      "max_duration_s": 10,
+      "fields": {
+        "key": {
+          "type": "str"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "skip_tutorial",
+      "group": "objectives",
+      "scope": "observe",
+      "effect": "act",
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "ask_player",
+      "group": "player",
+      "scope": "player",
+      "effect": "act",
+      "max_duration_s": 120.0,
+      "detached": true,
+      "fields": {
+        "question": {
+          "type": "str",
+          "max_length": 300
+        },
+        "options": {
+          "type": "list[str]",
+          "min_items": 2,
+          "max_items": 4,
+          "max_length": 40,
+          "unique": true,
+          "default": null
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "notify_player",
+      "group": "player",
+      "scope": "player",
+      "effect": "act",
+      "max_duration_s": 10,
+      "fields": {
+        "text": {
+          "type": "str",
+          "max_length": 500
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "answer_prompt",
+      "group": "prompts",
+      "scope": "observe",
+      "effect": "act",
+      "max_duration_s": 10,
+      "fields": {
+        "prompt_id": {
+          "type": "str"
+        },
+        "option": {
+          "type": "str"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_prompts",
+      "group": "prompts",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/prompts/*/text"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "get_respawn_state",
+      "group": "respawn",
+      "scope": "observe",
+      "effect": "read",
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "respawn_at",
+      "group": "respawn",
+      "scope": "character",
+      "effect": "act",
+      "requires": [
+        "RESPAWN_MAP"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "solar_system_id": {
+          "type": "int"
+        },
+        "spawn_index": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        },
+        "method_index": {
+          "type": "int",
+          "minimum": -1,
+          "default": -1
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "sever_connection",
+      "group": "respawn",
+      "scope": "character",
+      "effect": "act",
+      "requires": [
+        "DEATH_SCREEN"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "directional_scan",
+      "group": "scan",
+      "scope": "ship",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "DIRECTIONAL_SCAN",
+        "NOT_WARPING"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "angle": {
+          "type": "float",
+          "minimum": 2.5,
+          "maximum": 45.0,
+          "default": 45.0
+        },
+        "scan_id": {
+          "type": "int",
+          "default": 0
+        },
+        "x": {
+          "type": "float",
+          "default": 0.0
+        },
+        "y": {
+          "type": "float",
+          "default": 0.0
+        },
+        "z": {
+          "type": "float",
+          "default": 0.0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_signatures",
+      "group": "scan",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "activate_shell",
+      "group": "shell",
+      "scope": "character",
+      "effect": "act",
+      "max_duration_s": 20.0,
+      "requires": [
+        "SPACE"
+      ],
+      "untrusted": [
+        "/shells/*/name",
+        "/active_shell/name",
+        "/nest/shells/*/name",
+        "/nest/active_shell/name"
+      ],
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "item_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "ascend",
+      "group": "shell",
+      "scope": "character",
+      "effect": "act",
+      "max_duration_s": 30.0,
+      "requires": [
+        "SPACE"
+      ],
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "awaken_shell",
+      "group": "shell",
+      "scope": "character",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "NEST_OFFERS_IT"
+      ],
+      "untrusted": [
+        "/shells/*/name",
+        "/active_shell/name",
+        "/nest/shells/*/name",
+        "/nest/active_shell/name"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "item_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "create_crown",
+      "group": "shell",
+      "scope": "character",
+      "effect": "act",
+      "max_duration_s": 30.0,
+      "requires": [
+        "SHIP"
+      ],
+      "fields": {
+        "memory_ids": {
+          "type": "list[int]",
+          "max_items": 6,
+          "unique": true,
+          "default": null
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "crown_shell",
+      "group": "shell",
+      "scope": "character",
+      "effect": "act",
+      "max_duration_s": 20.0,
+      "requires": [
+        "SPACE"
+      ],
+      "untrusted": [
+        "/shells/*/name",
+        "/active_shell/name",
+        "/nest/shells/*/name",
+        "/nest/active_shell/name"
+      ],
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "item_id": {
+          "type": "int"
+        },
+        "crown_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "delete_crown",
+      "group": "shell",
+      "scope": "character",
+      "effect": "value",
+      "max_duration_s": 20.0,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "delete_memory",
+      "group": "shell",
+      "scope": "character",
+      "effect": "value",
+      "max_duration_s": 20.0,
+      "fields": {
+        "memory_id": {
+          "type": "int"
+        },
+        "tab": {
+          "type": "str",
+          "choices": [
+            "",
+            "shell",
+            "character"
+          ],
+          "default": ""
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "delete_raiment",
+      "group": "shell",
+      "scope": "character",
+      "effect": "value",
+      "max_duration_s": 20.0,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "fit_crown",
+      "group": "shell",
+      "scope": "character",
+      "effect": "act",
+      "max_duration_s": 20.0,
+      "requires": [
+        "SHIP"
+      ],
+      "fields": {
+        "item_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "fit_raiment",
+      "group": "shell",
+      "scope": "character",
+      "effect": "act",
+      "max_duration_s": 20.0,
+      "requires": [
+        "SHIP"
+      ],
+      "fields": {
+        "item_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_character_sheet",
+      "group": "shell",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/incarnation"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "get_shell_status",
+      "group": "shell",
+      "scope": "observe",
+      "effect": "read",
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "get_temperature",
+      "group": "shell",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "list_nest",
+      "group": "shell",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SPACE"
+      ],
+      "untrusted": [
+        "/shells/*/name",
+        "/active_shell/name",
+        "/nest/shells/*/name",
+        "/nest/active_shell/name"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "rename_shell",
+      "group": "shell",
+      "scope": "character",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "NEST_OFFERS_IT"
+      ],
+      "untrusted": [
+        "/shells/*/name",
+        "/active_shell/name",
+        "/nest/shells/*/name",
+        "/nest/active_shell/name"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "item_id": {
+          "type": "int"
+        },
+        "name": {
+          "type": "str",
+          "max_length": 100
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "sedate_shell",
+      "group": "shell",
+      "scope": "character",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "NEST_OFFERS_IT"
+      ],
+      "untrusted": [
+        "/shells/*/name",
+        "/active_shell/name",
+        "/nest/shells/*/name",
+        "/nest/active_shell/name"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "item_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "store_shell_in_nest",
+      "group": "shell",
+      "scope": "cargo",
+      "effect": "act",
+      "max_duration_s": 20.0,
+      "requires": [
+        "SPACE"
+      ],
+      "untrusted": [
+        "/shells/*/name",
+        "/active_shell/name",
+        "/nest/shells/*/name",
+        "/nest/active_shell/name"
+      ],
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "item_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "take_shell_from_nest",
+      "group": "shell",
+      "scope": "cargo",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "NEST_OFFERS_IT"
+      ],
+      "untrusted": [
+        "/shells/*/name",
+        "/active_shell/name",
+        "/nest/shells/*/name",
+        "/nest/active_shell/name"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "item_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "uncrown_shell",
+      "group": "shell",
+      "scope": "character",
+      "effect": "value",
+      "max_duration_s": 20.0,
+      "requires": [
+        "SPACE"
+      ],
+      "untrusted": [
+        "/shells/*/name",
+        "/active_shell/name",
+        "/nest/shells/*/name",
+        "/nest/active_shell/name"
+      ],
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "item_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "abort_self_destruct",
+      "group": "ship",
+      "scope": "ship",
+      "effect": "act",
+      "requires": [
+        "SHIP",
+        "SELF_DESTRUCTING"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "clear_spent_charges",
+      "group": "ship",
+      "scope": "ship",
+      "effect": "act",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "deploy",
+      "group": "ship",
+      "scope": "ship",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "DEPLOY",
+        "NOT_WARPING"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "detach_section",
+      "group": "ship",
+      "scope": "ship",
+      "effect": "value",
+      "requires": [
+        "SPACE",
+        "NOT_WARPING"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "section_id": {
+          "type": "int"
+        },
+        "connector_id": {
+          "type": "int"
+        },
+        "confirm": {
+          "type": "bool",
+          "default": false
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_room_ammo",
+      "group": "ship",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_ship_stats",
+      "group": "ship",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "get_transponder_mode",
+      "group": "ship",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SHIP",
+        "TRANSPONDER"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_vitals",
+      "group": "ship",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "install_exterior_module",
+      "group": "ship",
+      "scope": "ship",
+      "effect": "act",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "item_id": {
+          "type": "int"
+        },
+        "section_id": {
+          "type": "int"
+        },
+        "x": {
+          "type": "int"
+        },
+        "y": {
+          "type": "int"
+        },
+        "level": {
+          "type": "int"
+        },
+        "facing": {
+          "type": "str"
+        },
+        "quarter_turns": {
+          "type": "int",
+          "minimum": 0,
+          "maximum": 3,
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "install_module",
+      "group": "ship",
+      "scope": "ship",
+      "effect": "act",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "item_id": {
+          "type": "int"
+        },
+        "section_id": {
+          "type": "int"
+        },
+        "x": {
+          "type": "int"
+        },
+        "y": {
+          "type": "int"
+        },
+        "rotation": {
+          "type": "int",
+          "default": 0
+        },
+        "level": {
+          "type": "int",
+          "default": 0
+        },
+        "tip_x": {
+          "type": "int",
+          "default": 0
+        },
+        "tip_y": {
+          "type": "int",
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "link_modules",
+      "group": "ship",
+      "scope": "ship",
+      "effect": "act",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "source_id": {
+          "type": "int"
+        },
+        "target_id": {
+          "type": "int"
+        },
+        "swap_off": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_abilities",
+      "group": "ship",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "list_charges",
+      "group": "ship",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SHIP",
+        "CHARGES"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_exterior_spots",
+      "group": "ship",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "item_id": {
+          "type": "int"
+        },
+        "section_id": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        },
+        "offset": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_fit_spots",
+      "group": "ship",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "item_id": {
+          "type": "int"
+        },
+        "section_id": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        },
+        "level": {
+          "type": "int",
+          "minimum": -1,
+          "default": -1
+        },
+        "offset": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        },
+        "tipped": {
+          "type": "bool",
+          "default": false
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_hardpoints",
+      "group": "ship",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "HARDPOINTS"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "item_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_module_links",
+      "group": "ship",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "source_id": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_modules",
+      "group": "ship",
+      "scope": "observe",
+      "effect": "read",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "list_sections",
+      "group": "ship",
+      "scope": "observe",
+      "effect": "read",
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "load_charge",
+      "group": "ship",
+      "scope": "ship",
+      "effect": "act",
+      "requires": [
+        "SHIP",
+        "module_command(load_charge)"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "type_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "load_turret_from_rack",
+      "group": "ship",
+      "scope": "ship",
+      "effect": "act",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "move_module",
+      "group": "ship",
+      "scope": "ship",
+      "effect": "act",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "section_id": {
+          "type": "int"
+        },
+        "x": {
+          "type": "int"
+        },
+        "y": {
+          "type": "int"
+        },
+        "rotation": {
+          "type": "int",
+          "default": 0
+        },
+        "level": {
+          "type": "int",
+          "default": 0
+        },
+        "tip_x": {
+          "type": "int",
+          "default": 0
+        },
+        "tip_y": {
+          "type": "int",
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "refuel",
+      "group": "ship",
+      "scope": "ship",
+      "effect": "act",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "item_id": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        },
+        "amount": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        },
+        "type_id": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "rename_ship",
+      "group": "ship",
+      "scope": "ship",
+      "effect": "act",
+      "max_duration_s": 10,
+      "fields": {
+        "name": {
+          "type": "str",
+          "max_length": 20
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "self_destruct",
+      "group": "ship",
+      "scope": "ship",
+      "effect": "value",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "confirm": {
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "set_module_online",
+      "group": "ship",
+      "scope": "ship",
+      "effect": "act",
+      "requires": [
+        "SHIP",
+        "SHIP_POWERED"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "online": {
+          "type": "bool",
+          "default": true
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "set_room_ammo",
+      "group": "ship",
+      "scope": "ship",
+      "effect": "act",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "type_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "set_root_section",
+      "group": "ship",
+      "scope": "ship",
+      "effect": "act",
+      "requires": [
+        "SPACE",
+        "NOT_WARPING"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "section_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "set_ship_power",
+      "group": "ship",
+      "scope": "ship",
+      "effect": "act",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "on": {
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "set_transponder_mode",
+      "group": "ship",
+      "scope": "ship",
+      "effect": "act",
+      "requires": [
+        "SHIP",
+        "TRANSPONDER"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "channel": {
+          "type": "str"
+        },
+        "code": {
+          "type": "str",
+          "default": ""
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "show_info",
+      "group": "ship",
+      "scope": "observe",
+      "effect": "read",
+      "max_duration_s": 10,
+      "fields": {
+        "type_id": {
+          "type": "int",
+          "default": 0
+        },
+        "item_id": {
+          "type": "int",
+          "default": 0
+        },
+        "ball_id": {
+          "type": "int",
+          "default": 0
+        },
+        "storage_id": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "swap_worn_charges",
+      "group": "ship",
+      "scope": "ship",
+      "effect": "act",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "uninstall_module",
+      "group": "ship",
+      "scope": "ship",
+      "effect": "act",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "unlink_modules",
+      "group": "ship",
+      "scope": "ship",
+      "effect": "act",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "source_id": {
+          "type": "int"
+        },
+        "target_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "unload_charge",
+      "group": "ship",
+      "scope": "ship",
+      "effect": "act",
+      "requires": [
+        "SHIP",
+        "module_command(unload_charge)"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "module_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "use_item",
+      "group": "ship",
+      "scope": "ship",
+      "effect": "value",
+      "requires": [
+        "SHIP"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "item_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "answer_tribe_application",
+      "group": "tribe",
+      "scope": "social",
+      "effect": "act",
+      "max_duration_s": 30.0,
+      "untrusted": [
+        "/mine/*/text",
+        "/tribe/*/text",
+        "/mine/*/character_name",
+        "/tribe/*/character_name",
+        "/mine/*/tribe_name",
+        "/tribe/*/tribe_name"
+      ],
+      "fields": {
+        "application_id": {
+          "type": "int"
+        },
+        "answer": {
+          "type": "str",
+          "choices": [
+            "accept",
+            "reject",
+            "accept_invitation",
+            "decline_invitation",
+            "withdraw"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "apply_to_tribe",
+      "group": "tribe",
+      "scope": "social",
+      "effect": "act",
+      "max_duration_s": 20.0,
+      "untrusted": [
+        "/mine/*/text",
+        "/tribe/*/text",
+        "/mine/*/character_name",
+        "/tribe/*/character_name",
+        "/mine/*/tribe_name",
+        "/tribe/*/tribe_name"
+      ],
+      "fields": {
+        "tribe_id": {
+          "type": "int"
+        },
+        "text": {
+          "type": "str",
+          "max_length": 1000,
+          "default": ""
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "audit_tribe_member",
+      "group": "tribe",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/entries/*/action"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "character_id": {
+          "type": "int"
+        },
+        "days": {
+          "type": "int",
+          "minimum": 1,
+          "maximum": 365,
+          "default": 7
+        },
+        "end_days_ago": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "create_tribe",
+      "group": "tribe",
+      "scope": "social",
+      "effect": "value",
+      "max_duration_s": 30.0,
+      "untrusted": [
+        "/name",
+        "/description",
+        "/url"
+      ],
+      "fields": {
+        "name": {
+          "type": "str",
+          "max_length": 50
+        },
+        "ticker": {
+          "type": "str",
+          "max_length": 5
+        },
+        "description": {
+          "type": "str",
+          "max_length": 1000,
+          "default": ""
+        },
+        "url": {
+          "type": "str",
+          "max_length": 200,
+          "default": ""
+        },
+        "applications": {
+          "type": "bool",
+          "default": true
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "edit_tribe_details",
+      "group": "tribe",
+      "scope": "social",
+      "effect": "act",
+      "max_duration_s": 20.0,
+      "untrusted": [
+        "/name",
+        "/description",
+        "/url"
+      ],
+      "fields": {
+        "description": {
+          "type": "str",
+          "max_length": 1000,
+          "default": ""
+        },
+        "url": {
+          "type": "str",
+          "max_length": 200,
+          "default": ""
+        },
+        "applications": {
+          "type": "bool",
+          "default": true
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "edit_tribe_title",
+      "group": "tribe",
+      "scope": "social",
+      "effect": "act",
+      "max_duration_s": 20.0,
+      "untrusted": [
+        "/titles/*/name"
+      ],
+      "fields": {
+        "title_id": {
+          "type": "int"
+        },
+        "name": {
+          "type": "str",
+          "max_length": 100,
+          "default": ""
+        },
+        "roles": {
+          "type": "list[str]",
+          "max_items": 20,
+          "default": null
+        },
+        "clear_roles": {
+          "type": "bool",
+          "default": false
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "expel_tribe_member",
+      "group": "tribe",
+      "scope": "social",
+      "effect": "act",
+      "max_duration_s": 30.0,
+      "untrusted": [
+        "/members/*/name",
+        "/members/*/title"
+      ],
+      "fields": {
+        "character_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_tribe",
+      "group": "tribe",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/name",
+        "/description",
+        "/url"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "list_tribe_applications",
+      "group": "tribe",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/mine/*/text",
+        "/tribe/*/text",
+        "/mine/*/character_name",
+        "/tribe/*/character_name",
+        "/mine/*/tribe_name",
+        "/tribe/*/tribe_name"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "list_tribe_members",
+      "group": "tribe",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/members/*/name",
+        "/members/*/title"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "list_tribe_pending_expulsions",
+      "group": "tribe",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/pending/*/name",
+        "/pending/*/expelled_by_name"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "list_tribe_titles",
+      "group": "tribe",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/titles/*/name"
+      ],
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "quit_tribe",
+      "group": "tribe",
+      "scope": "social",
+      "effect": "act",
+      "max_duration_s": 30.0,
+      "untrusted": [
+        "/name",
+        "/description",
+        "/url"
+      ],
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "send_tribe_invitation",
+      "group": "tribe",
+      "scope": "social",
+      "effect": "act",
+      "max_duration_s": 20.0,
+      "untrusted": [
+        "/mine/*/text",
+        "/tribe/*/text",
+        "/mine/*/character_name",
+        "/tribe/*/character_name",
+        "/mine/*/tribe_name",
+        "/tribe/*/tribe_name"
+      ],
+      "fields": {
+        "character_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "set_tribe_member",
+      "group": "tribe",
+      "scope": "social",
+      "effect": "act",
+      "max_duration_s": 20.0,
+      "untrusted": [
+        "/members/*/name",
+        "/members/*/title"
+      ],
+      "fields": {
+        "character_id": {
+          "type": "int"
+        },
+        "title": {
+          "type": "str",
+          "max_length": 100,
+          "default": ""
+        },
+        "clear_title": {
+          "type": "bool",
+          "default": false
+        },
+        "clear_roles": {
+          "type": "bool",
+          "default": false
+        },
+        "roles": {
+          "type": "list[str]",
+          "max_items": 20,
+          "default": null
+        },
+        "titles": {
+          "type": "list[int]",
+          "max_items": 16,
+          "default": null
+        },
+        "clear_titles": {
+          "type": "bool",
+          "default": false
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "exchange_currency",
+      "group": "wallet",
+      "scope": "wallet",
+      "effect": "value",
+      "max_duration_s": 60.0,
+      "fields": {
+        "to": {
+          "type": "str"
+        },
+        "amount": {
+          "type": "float",
+          "minimum": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "get_wallet",
+      "group": "wallet",
+      "scope": "observe",
+      "effect": "read",
+      "max_duration_s": 10,
+      "fields": {}
+    },
+    {
+      "kind": "command",
+      "name": "get_wallet_overview",
+      "group": "wallet",
+      "scope": "observe",
+      "effect": "read",
+      "max_duration_s": 10,
+      "fields": {
+        "group_id": {
+          "type": "int",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "give_money",
+      "group": "wallet",
+      "scope": "wallet",
+      "effect": "value",
+      "max_duration_s": 20.0,
+      "fields": {
+        "character_id": {
+          "type": "int"
+        },
+        "amount": {
+          "type": "float",
+          "minimum": 0.1
+        },
+        "reason": {
+          "type": "str",
+          "max_length": 40,
+          "default": ""
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "give_shares",
+      "group": "wallet",
+      "scope": "wallet",
+      "effect": "value",
+      "max_duration_s": 20.0,
+      "fields": {
+        "tribe_id": {
+          "type": "int"
+        },
+        "to_id": {
+          "type": "int"
+        },
+        "count": {
+          "type": "int",
+          "minimum": 1
+        },
+        "from_tribe": {
+          "type": "bool",
+          "default": false
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_shares",
+      "group": "wallet",
+      "scope": "wallet",
+      "effect": "read",
+      "untrusted": [
+        "/shares/*/owner_name",
+        "/shares/*/tribe_name"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "view": {
+          "type": "str",
+          "choices": [
+            "mine",
+            "tribe",
+            "shareholders"
+          ],
+          "default": "mine"
+        }
+      }
+    },
+    {
+      "kind": "command",
+      "name": "list_wallet_transactions",
+      "group": "wallet",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/transactions/*/description",
+        "/transactions/*/note"
+      ],
+      "max_duration_s": 10,
+      "fields": {
+        "months_ago": {
+          "type": "int",
+          "minimum": 0,
+          "maximum": 5,
+          "default": 0
+        },
+        "limit": {
+          "type": "int",
+          "minimum": 1,
+          "maximum": 500,
+          "default": 50
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "chat_message",
+      "group": "chat",
+      "scope": "chat",
+      "effect": "read",
+      "untrusted": [
+        "/sender",
+        "/text"
+      ],
+      "fields": {
+        "channel": {
+          "type": "str"
+        },
+        "sender_id": {
+          "type": "int"
+        },
+        "sender": {
+          "type": "str"
+        },
+        "text": {
+          "type": "str"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "attacked_by",
+      "group": "combat",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "hull_critical",
+      "group": "combat",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "hull": {
+          "type": "float"
+        },
+        "hull_max": {
+          "type": "float"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "hull_low",
+      "group": "combat",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "hull": {
+          "type": "float"
+        },
+        "hull_max": {
+          "type": "float"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "lock_released",
+      "group": "combat",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "locked_by",
+      "group": "combat",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "target_locked",
+      "group": "combat",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "target_lost",
+      "group": "combat",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "fleet_broadcast",
+      "group": "fleet",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/char_name"
+      ],
+      "fields": {
+        "name": {
+          "type": "str"
+        },
+        "char_id": {
+          "type": "int"
+        },
+        "char_name": {
+          "type": "str"
+        },
+        "solar_system_id": {
+          "type": "int"
+        },
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "fleet_invite",
+      "group": "fleet",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/inviter_name"
+      ],
+      "fields": {
+        "inviter_id": {
+          "type": "int"
+        },
+        "inviter_name": {
+          "type": "str"
+        },
+        "expires_at": {
+          "type": "float"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "fleet_invite_declined",
+      "group": "fleet",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/char_name"
+      ],
+      "fields": {
+        "char_id": {
+          "type": "int"
+        },
+        "char_name": {
+          "type": "str"
+        },
+        "reason": {
+          "type": "str"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "fleet_joined",
+      "group": "fleet",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "fleet_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "fleet_left",
+      "group": "fleet",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "fleet_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "fleet_member_changed",
+      "group": "fleet",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/char_name"
+      ],
+      "fields": {
+        "char_id": {
+          "type": "int"
+        },
+        "char_name": {
+          "type": "str"
+        },
+        "changed": {
+          "type": "list[str]"
+        },
+        "role": {
+          "type": "str"
+        },
+        "old_role": {
+          "type": "str"
+        },
+        "wing_id": {
+          "type": "int"
+        },
+        "squad_id": {
+          "type": "int"
+        },
+        "boss": {
+          "type": "bool"
+        },
+        "takes_fleet_warp": {
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "fleet_member_joined",
+      "group": "fleet",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/char_name"
+      ],
+      "fields": {
+        "char_id": {
+          "type": "int"
+        },
+        "char_name": {
+          "type": "str"
+        },
+        "role": {
+          "type": "str"
+        },
+        "wing_id": {
+          "type": "int"
+        },
+        "squad_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "fleet_member_left",
+      "group": "fleet",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/char_name"
+      ],
+      "fields": {
+        "char_id": {
+          "type": "int"
+        },
+        "char_name": {
+          "type": "str"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "industry_job_ready",
+      "group": "industry",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "job_id": {
+          "type": "int"
+        },
+        "module_id": {
+          "type": "int"
+        },
+        "runs": {
+          "type": "float"
+        },
+        "runs_made": {
+          "type": "float"
+        },
+        "ended_early": {
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "keeper_message",
+      "group": "keeper",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "message": {
+          "type": "str"
+        },
+        "action": {
+          "type": "str"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "game_message",
+      "group": "messages",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/text"
+      ],
+      "fields": {
+        "kind": {
+          "type": "str"
+        },
+        "text": {
+          "type": "str"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "notification",
+      "group": "messages",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/subject",
+        "/body"
+      ],
+      "fields": {
+        "subject": {
+          "type": "str"
+        },
+        "body": {
+          "type": "str"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "server_shutdown",
+      "group": "messages",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "at": {
+          "type": "float"
+        },
+        "seconds_left": {
+          "type": "float"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "beam_failed",
+      "group": "mining",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "reason": {
+          "type": "str"
+        },
+        "module_id": {
+          "type": "int"
+        },
+        "cause": {
+          "type": "str"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "beam_hit_changed",
+      "group": "mining",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "hitting": {
+          "type": "bool"
+        },
+        "hit_ball_id": {
+          "type": "int"
+        },
+        "reach": {
+          "type": "float"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "came_to_rest",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "speed": {
+          "type": "float"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "cast_arrived",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/text"
+      ],
+      "fields": {
+        "outcome": {
+          "type": "str"
+        },
+        "where": {
+          "type": "str"
+        },
+        "solar_system_id": {
+          "type": "int"
+        },
+        "short": {
+          "type": "float"
+        },
+        "off_m": {
+          "type": "float"
+        },
+        "text": {
+          "type": "str"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "collision",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "intensity": {
+          "type": "float"
+        },
+        "ball_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "dock_changed",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "docked": {
+          "type": "bool"
+        },
+        "point_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "jumped",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "from_solar_system_id": {
+          "type": "int"
+        },
+        "to_solar_system_id": {
+          "type": "int"
+        },
+        "to_solar_system_name": {
+          "type": "str"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "object_added",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        },
+        "item_id": {
+          "type": "int"
+        },
+        "type_id": {
+          "type": "int"
+        },
+        "type_name": {
+          "type": "str"
+        },
+        "group_name": {
+          "type": "str"
+        },
+        "category_name": {
+          "type": "str"
+        },
+        "owner_id": {
+          "type": "int"
+        },
+        "distance": {
+          "type": "float"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "object_removed",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "ball_id": {
+          "type": "int"
+        },
+        "type_id": {
+          "type": "int"
+        },
+        "type_name": {
+          "type": "str"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "speed_reached",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "target": {
+          "type": "float"
+        },
+        "speed": {
+          "type": "float"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "warp_finished",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "solar_system_id": {
+          "type": "int"
+        },
+        "solar_system_name": {
+          "type": "str"
+        },
+        "target_id": {
+          "type": "int"
+        },
+        "distance": {
+          "type": "float"
+        },
+        "requested_distance": {
+          "type": "float"
+        },
+        "lands_at_warp_in": {
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "warp_started",
+      "group": "nav",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "solar_system_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "prompt_opened",
+      "group": "prompts",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/text"
+      ],
+      "fields": {
+        "prompt_id": {
+          "type": "str"
+        },
+        "title": {
+          "type": "str"
+        },
+        "text": {
+          "type": "str"
+        },
+        "options": {
+          "type": "str"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "death_screen",
+      "group": "respawn",
+      "scope": "observe",
+      "effect": "read",
+      "untrusted": [
+        "/cause"
+      ],
+      "fields": {
+        "title": {
+          "type": "str"
+        },
+        "solar_system_name": {
+          "type": "str"
+        },
+        "cause": {
+          "type": "str"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "respawn_map",
+      "group": "respawn",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "available": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "scan_finished",
+      "group": "scan",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "outcome": {
+          "type": "str"
+        },
+        "reason": {
+          "type": "str"
+        },
+        "signatures": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "shell_injured",
+      "group": "shell",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "shell_points": {
+          "type": "int"
+        },
+        "shell_points_cap": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "status_effect_armed",
+      "group": "shell",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "key": {
+          "type": "str"
+        },
+        "name": {
+          "type": "str"
+        },
+        "grace": {
+          "type": "float"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "status_effect_disarmed",
+      "group": "shell",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "key": {
+          "type": "str"
+        },
+        "name": {
+          "type": "str"
+        },
+        "grace": {
+          "type": "float"
+        },
+        "triggered": {
+          "type": "bool"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "status_effect_triggered",
+      "group": "shell",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "key": {
+          "type": "str"
+        },
+        "name": {
+          "type": "str"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "fuel_low",
+      "group": "ship",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "fuel": {
+          "type": "float"
+        },
+        "fuel_capacity": {
+          "type": "float"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "module_empty",
+      "group": "ship",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "module_id": {
+          "type": "int"
+        },
+        "charge_type_id": {
+          "type": "int"
+        }
+      }
+    },
+    {
+      "kind": "event",
+      "name": "ship_lost",
+      "group": "ship",
+      "scope": "observe",
+      "effect": "read",
+      "fields": {
+        "ship_item_id": {
+          "type": "int"
+        }
+      }
+    }
+  ]
+}

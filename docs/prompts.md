@@ -2,7 +2,7 @@
 
 [Player tools](../reference/player.md) · [Game prompts](../reference/prompts.md) · [Permissions](permissions.md)
 
-**Static evidence · 3862672.** The caller's notification, a question it asks the player and a decision the game has already presented are separate workflows. An application should not treat them as interchangeable.
+**Static evidence · 3869583.** The caller's notification, a question it asks the player and a decision the game has already presented are separate workflows. An application should not treat them as interchangeable.
 
 | Command | Scope and effect | What a result establishes |
 | --- | --- | --- |

@@ -1,5 +1,9 @@
 # Change history
 
+## 2026-12-18 · Stillness 3869583
+
+Updated the [reference](reference/README.md), wire schema and examples for [3869583](docs/builds.md#what-we-checked). The reviewed game API matches 3862672. The [companion handshake](docs/companion-rpc.md) now reports `1.0.0+613`. Earlier snapshots remain available.
+
 ## 2026-12-17 · Independent client documentation
 
 Added the [direct JSON-RPC walkthrough](docs/direct-client.md) and five checked synthetic sessions covering all ten local methods, mixed batch outcomes, interleaved notifications and failures. No live independent client is claimed.

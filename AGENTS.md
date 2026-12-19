@@ -8,8 +8,8 @@ This repository contains unofficial, build-specific reference material. Work off
 2. From the repository root, use Python 3.10+ with no dependencies. Substitute the requested build and exact name.
 
 ```sh
-python3 tools/lookup.py --build 3862672 command get_direction
-python3 tools/lookup.py --build 3862672 event cast_arrived
+python3 tools/lookup.py --build 3869583 command get_direction
+python3 tools/lookup.py --build 3869583 event cast_arrived
 python3 tools/lookup.py list --kind command --group nav --scope observe --effect read
 ```
 
@@ -18,7 +18,7 @@ python3 tools/lookup.py list --kind command --group nav --scope observe --effect
 
 ## Before generating an integration
 
-For an independent client, start with the [direct guide](docs/direct-client.md) and [synthetic exchanges](data/3862672-rpc-examples.json). The game speaks local JSON-RPC. MCP is optional.
+For an independent client, start with the [direct guide](docs/direct-client.md) and [synthetic exchanges](data/3869583-rpc-examples.json). The game speaks local JSON-RPC. MCP is optional.
 
 - [Arguments](docs/catalog.md) describe inputs. [Result notes](docs/results.md) include possible branches. Preserve omitted values, nulls and large decimal IDs. Avoid constructing one required response type from a union of keys.
 - For an observer require [scope and effect](docs/permissions.md), an explicit allowlist and current availability. `answer_prompt` has observe scope and an action effect. Availability can still end in refusal.
